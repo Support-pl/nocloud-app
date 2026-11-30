@@ -39,110 +39,46 @@
       class="mondoo__alert"
     />
 
-    <a-row :gutter="[12, 12]">
-      <a-col :xs="12" :sm="6">
-        <div class="stat">
-          <div class="stat__value">{{ summary.assets ?? "-" }}</div>
-          <div class="stat__label">{{ $t("mondoo.hosts") }}</div>
-        </div>
-      </a-col>
-      <a-col :xs="12" :sm="6">
-        <div class="stat">
-          <div class="stat__value">{{ summary.findings ?? "-" }}</div>
-          <div class="stat__label">{{ $t("mondoo.open findings") }}</div>
-        </div>
-      </a-col>
-      <a-col :xs="12" :sm="6">
-        <div class="stat">
-          <div class="stat__value" :style="{ color: gradeColor(worst?.grade) }">
-            {{ worst?.grade ?? "-" }}
-          </div>
-          <div class="stat__label">
-            {{ $t("mondoo.grade") }}
-            <template v-if="worst?.score !== undefined">({{ worst.score }}/100)</template>
-          </div>
-        </div>
-      </a-col>
-      <a-col :xs="12" :sm="6">
-        <div class="stat">
-          <div class="stat__value stat__value--small">{{ syncedAt }}</div>
-          <div class="stat__label">{{ $t("mondoo.last sync") }}</div>
-        </div>
-      </a-col>
-    </a-row>
-
-    <div class="mondoo__ratings">
-      <a-tag
-        v-for="rating in ratings"
-        :key="rating.key"
-        :color="rating.color"
-        class="mondoo__rating"
-        :class="{ 'mondoo__rating--dim': !byRating[rating.key] }"
-        @click="filterRating(rating.key)"
-      >
-        {{ $t(`mondoo.rating.${rating.key}`) }}: {{ byRating[rating.key] ?? 0 }}
-      </a-tag>
-    </div>
-
-    <div v-if="namespaces.length" class="mondoo__namespaces">
-      <a-tag v-for="ns in namespaces" :key="ns.name">
-        {{ ns.name }}
-        <template v-if="ns.grade"> · {{ ns.grade }}</template>
-        <template v-if="ns.configured === false"> · {{ $t("mondoo.discovered") }}</template>
-      </a-tag>
-    </div>
-
-    <a-empty
-      v-if="!summary.synced_at"
-      :description="$t('mondoo.first scan pending')"
-      class="mondoo__empty"
-    />
-
-    <template v-else>
-      <div class="mondoo__toolbar">
-        <a-radio-group v-model:value="tab" button-style="solid">
-          <a-radio-button value="findings">
-            {{ $t("mondoo.findings") }} ({{ findings.total }})
-          </a-radio-button>
-          <a-radio-button value="assets">
-            {{ $t("mondoo.assets") }} ({{ assets.total }})
-          </a-radio-button>
-        </a-radio-group>
-
-        <template v-if="tab === 'findings'">
-          <a-select v-model:value="filter.rating" style="width: 140px">
-            <a-select-option value="">{{ $t("mondoo.any rating") }}</a-select-option>
-            <a-select-option v-for="rating in ratings" :key="rating.key" :value="rating.key">
-              {{ $t(`mondoo.rating.${rating.key}`) }}
-            </a-select-option>
-          </a-select>
-          <a-select v-model:value="filter.state" style="width: 140px">
-            <a-select-option value="">{{ $t("mondoo.state.open") }}</a-select-option>
-            <a-select-option value="CLOSED">{{ $t("mondoo.state.passing") }}</a-select-option>
-            <a-select-option value="ALL">{{ $t("mondoo.state.all") }}</a-select-option>
-          </a-select>
-          <a-input-search
-            v-model:value="searchText"
-            allow-clear
-            :placeholder="$t('mondoo.search')"
-            style="width: 200px"
+    <div class="hero">
+      <div class="hero__grade" :style="{ '--grade-color': gradeColor(worst?.grade) }">
+        <svg viewBox="0 0 80 80" class="hero__ring" aria-hidden="true">
+          <circle cx="40" cy="40" r="34" class="hero__ring-track" />
+          <circle
+            cx="40"
+            cy="40"
+            r="34"
+            class="hero__ring-value"
+            :stroke-dasharray="`${ringLength} ${ringCircumference}`"
           />
-          <a-select
-            v-if="namespaces.length > 1"
-            v-model:value="filter.namespace"
-            style="width: 190px"
-          >
-            <a-select-option value="">{{ $t("mondoo.all domains") }}</a-select-option>
-            <a-select-option v-for="ns in namespaces" :key="ns.name" :value="ns.name">
-              {{ ns.name }}
-            </a-select-option>
-          </a-select>
-        </template>
+        </svg>
+        <div class="hero__letter">{{ worst?.grade ?? "–" }}</div>
+      </div>
 
+      <div class="hero__main">
+        <div class="hero__kind">
+          {{ $t(isSsh ? "mondoo.kind.ssh" : "mondoo.kind.attack_surface") }}
+          <a-tag v-if="state !== 'RUNNING'" :color="statusColor" class="hero__status">
+            {{ $t(`cloudStateItem.${state}`) }}
+          </a-tag>
+        </div>
+        <div class="hero__title">{{ target }}</div>
+        <div v-if="worst?.grade" class="hero__verdict" :style="{ color: gradeColor(worst.grade) }">
+          {{ $t(`mondoo.verdict.${gradeLetter}`) }}
+          <span v-if="worst.score !== undefined" class="hero__score">
+            · {{ $t("mondoo.score", { n: worst.score }) }}
+          </span>
+        </div>
+        <div class="hero__meta">
+          <span>{{ $t("mondoo.last scan") }}: {{ syncedAt }}</span>
+          <span v-if="summary.assets > 1">{{ $t("mondoo.hosts count", { n: summary.assets }) }}</span>
+        </div>
+      </div>
+
+      <div v-if="canScan" class="hero__actions">
         <a-dropdown-button
-          v-if="canScan && summary.accepts_login"
+          v-if="summary.accepts_login"
+          type="primary"
           :loading="scanning"
-          style="margin-left: auto; width: auto"
           @click="scan()"
         >
           {{ $t("mondoo.scan now") }}
@@ -152,14 +88,94 @@
             </a-menu>
           </template>
         </a-dropdown-button>
-        <a-button
-          v-else-if="canScan"
-          :loading="scanning"
-          style="margin-left: auto"
-          @click="scan()"
-        >
+        <a-button v-else type="primary" :loading="scanning" @click="scan()">
           {{ $t("mondoo.scan now") }}
         </a-button>
+      </div>
+    </div>
+
+    <div v-if="summary.synced_at" class="severity">
+      <div class="severity__head">
+        <span class="severity__total">
+          {{ $t("mondoo.open findings") }}: <b>{{ openTotal }}</b>
+        </span>
+        <span v-if="openTotal === 0" class="severity__clean">
+          {{ $t("mondoo.no open findings") }}
+        </span>
+      </div>
+      <div v-if="openTotal > 0" class="severity__bar">
+        <div
+          v-for="rating in ratings.filter(({ key }) => byRating[key])"
+          :key="rating.key"
+          class="severity__segment"
+          :style="{ flexGrow: byRating[rating.key], background: rating.color }"
+          :title="`${$t(`mondoo.rating.${rating.key}`)}: ${byRating[rating.key]}`"
+        />
+      </div>
+      <div class="severity__legend">
+        <button
+          v-for="rating in ratings"
+          :key="rating.key"
+          type="button"
+          class="severity__item"
+          :class="{
+            'severity__item--active': filter.rating === rating.key,
+            'severity__item--empty': !byRating[rating.key],
+          }"
+          @click="filterRating(rating.key)"
+        >
+          <span class="severity__dot" :style="{ background: rating.color }" />
+          {{ $t(`mondoo.rating.${rating.key}`) }}
+          <b>{{ byRating[rating.key] ?? 0 }}</b>
+        </button>
+      </div>
+    </div>
+
+    <a-empty
+      v-if="!summary.synced_at"
+      :description="$t(isActive ? 'mondoo.first scan pending' : 'mondoo.inactive')"
+      class="mondoo__empty"
+    />
+
+    <template v-else>
+      <div v-if="!showAssets" class="mondoo__heading">
+        {{ $t("mondoo.findings") }} ({{ findings.total }})
+      </div>
+      <div v-else class="mondoo__toolbar">
+        <a-radio-group v-model:value="tab" button-style="solid">
+          <a-radio-button value="findings">
+            {{ $t("mondoo.findings") }} ({{ findings.total }})
+          </a-radio-button>
+          <a-radio-button value="assets">
+            {{ $t(isSsh ? "mondoo.assets" : "mondoo.objects") }} ({{ assets.total }})
+          </a-radio-button>
+        </a-radio-group>
+      </div>
+
+      <div v-if="tab === 'findings'" class="mondoo__filters">
+        <a-input-search
+          v-model:value="searchText"
+          allow-clear
+          :placeholder="$t('mondoo.search')"
+          class="mondoo__search"
+        />
+        <a-select v-model:value="filter.state" class="mondoo__select">
+          <a-select-option value="">{{ $t("mondoo.state.open") }}</a-select-option>
+          <a-select-option value="CLOSED">{{ $t("mondoo.state.passing") }}</a-select-option>
+          <a-select-option value="ALL">{{ $t("mondoo.state.all") }}</a-select-option>
+        </a-select>
+        <a-select
+          v-if="namespaces.length > 1"
+          v-model:value="filter.namespace"
+          class="mondoo__select"
+        >
+          <a-select-option value="">{{ $t("mondoo.all domains") }}</a-select-option>
+          <a-select-option v-for="ns in namespaces" :key="ns.name" :value="ns.name">
+            {{ ns.name }}
+            <template v-if="ns.grade"> · {{ ns.grade }}</template>
+            <template v-if="ns.configured === false"> · {{ $t("mondoo.discovered") }}</template>
+          </a-select-option>
+        </a-select>
       </div>
 
       <mondoo-findings-table
@@ -171,6 +187,7 @@
         :search="filter.search"
         :page-size="pageSize"
         :refresh-key="refreshKey"
+        :single-host="(summary.assets ?? 0) <= 1"
         @total="findings.total = $event"
         @fix="watchFix"
       />
@@ -193,8 +210,13 @@
             </span>
             <span v-else>-</span>
           </template>
+          <template v-else-if="column.key === 'platform'">
+            <a-tag v-if="record.type === 'domain-namespace'">{{ $t("mondoo.columns.domain") }}</a-tag>
+            <template v-else-if="record.platform === 'host'">{{ $t("mondoo.columns.host") }}</template>
+            <template v-else>{{ record.platform || "-" }}</template>
+          </template>
           <template v-else-if="column.key === 'updated_at'">
-            {{ shortDate(record.updated_at) }}
+            {{ shortDate(record.updated_at, locale) }}
           </template>
         </template>
       </a-table>
@@ -221,14 +243,22 @@ import { useI18n } from "vue-i18n";
 import api from "@/api.js";
 import MondooFindingsTable from "./findingsTable.vue";
 import MondooLoginForm from "./loginForm.vue";
-import { emptyLogin, gradeColor, loginParams, ratings, shortDate } from "./shared.js";
+import { getInstStatusColor } from "@/functions.js";
+import {
+  dateTime,
+  emptyLogin,
+  gradeColor,
+  loginParams,
+  ratings,
+  shortDate,
+} from "./shared.js";
 
 const props = defineProps({
   service: { type: Object, required: true },
 });
 
-const { t } = useI18n();
-const pageSize = 10;
+const { t, locale } = useI18n();
+const pageSize = 25;
 
 const tab = ref("findings");
 const page = ref(1);
@@ -290,9 +320,46 @@ const worst = computed(() => {
     .sort((a, b) => (a.score ?? 0) - (b.score ?? 0))[0];
 });
 
-const formatTs = (seconds) =>
-  seconds ? new Date(seconds * 1000).toLocaleString() : "";
-const syncedAt = computed(() => formatTs(+summary.value.synced_at) || "-");
+const formatTs = (seconds) => dateTime(seconds, locale.value);
+const syncedAt = computed(
+  () => formatTs(+summary.value.synced_at) || t("mondoo.never")
+);
+
+const state = computed(() => props.service.state?.state || "UNKNOWN");
+const statusColor = computed(() => getInstStatusColor(state.value));
+const isActive = computed(() => ["RUNNING", "SUSPENDED"].includes(state.value));
+const isSsh = computed(
+  () =>
+    summary.value.kind === "ssh" ||
+    props.service.billingPlan?.products?.[props.service.product]?.meta?.kind === "ssh"
+);
+// What is scanned: the domain, or the server for an SSH scan.
+const target = computed(() =>
+  isSsh.value
+    ? props.service.title ?? props.service.name
+    : props.service.config?.domains?.join(", ") || props.service.title
+);
+// With one domain and one host the list would hold the domain twice, as a
+// domain and as its host: it says nothing the header does not.
+const showAssets = computed(
+  () => (summary.value.assets ?? 0) > 1 || namespaces.value.length > 1
+);
+watch(showAssets, (value) => {
+  if (!value) tab.value = "findings";
+});
+
+const openTotal = computed(() =>
+  Object.values(byRating.value).reduce((sum, n) => sum + (+n || 0), 0)
+);
+
+// The ring around the grade shows the score out of 100.
+const ringCircumference = 2 * Math.PI * 34;
+const ringLength = computed(
+  () => (Math.min(Math.max(+worst.value?.score || 0, 0), 100) / 100) * ringCircumference
+);
+const gradeLetter = computed(() =>
+  String(worst.value?.grade ?? "").charAt(0).toUpperCase()
+);
 const trialEnds = computed(() => formatTs(+props.service.config?.trial_ends));
 const trialActive = computed(
   () => +props.service.config?.trial_ends * 1000 > Date.now()
@@ -305,7 +372,7 @@ const canScan = computed(
 const assetColumns = computed(() => [
   { title: t("mondoo.columns.host"), dataIndex: "name", key: "name" },
   { title: t("mondoo.columns.grade"), key: "grade", width: 80 },
-  { title: t("mondoo.columns.type"), dataIndex: "platform", key: "platform" },
+  { title: t("mondoo.columns.type"), key: "platform" },
   { title: t("mondoo.columns.updated"), key: "updated_at", width: 110 },
 ]);
 
@@ -413,51 +480,205 @@ export default { name: "MondooDraw" };
   margin-bottom: 12px;
 }
 
-.stat {
-  height: 100%;
-  padding: 12px;
-  border: 1px solid var(--border_color, #e5e5e5);
-  border-radius: 12px;
-  text-align: center;
-}
-
-.stat__value {
-  font-size: 1.8rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.stat__value--small {
-  font-size: 1rem;
-  line-height: 2.16rem;
-}
-
-.stat__label {
-  color: var(--gray);
-}
-
-.mondoo__ratings,
-.mondoo__namespaces {
+.hero {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 12px;
+  gap: 20px;
+  align-items: center;
+  padding: 4px 0 20px;
 }
 
-.mondoo__rating {
-  cursor: pointer;
+.hero__grade {
+  position: relative;
+  flex: none;
+  width: 96px;
+  height: 96px;
 }
 
-.mondoo__rating--dim {
-  opacity: 0.45;
+.hero__ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
 }
 
-.mondoo__toolbar {
+.hero__ring-track,
+.hero__ring-value {
+  fill: none;
+  stroke-width: 7;
+}
+
+.hero__ring-track {
+  stroke: var(--border_color, #ececec);
+}
+
+.hero__ring-value {
+  stroke: var(--grade-color);
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.4s;
+}
+
+.hero__letter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--grade-color);
+}
+
+.hero__main {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.hero__kind {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
-  margin: 16px 0 10px;
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.hero__status {
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.hero__title {
+  margin: 2px 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+  word-break: break-all;
+}
+
+.hero__verdict {
+  font-weight: 600;
+}
+
+.hero__score {
+  color: var(--gray);
+  font-weight: 400;
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 6px;
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.hero__actions {
+  flex: none;
+  margin-left: auto;
+}
+
+.severity {
+  padding: 16px;
+  border: 1px solid var(--border_color, #ececec);
+  border-radius: 12px;
+}
+
+.severity__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.severity__clean {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.severity__bar {
+  display: flex;
+  gap: 3px;
+  height: 10px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.severity__segment {
+  flex-basis: 0;
+  min-width: 6px;
+}
+
+.severity__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.severity__item {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1px solid var(--border_color, #e5e5e5);
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.severity__item:hover,
+.severity__item--active {
+  border-color: var(--main);
+}
+
+.severity__item--active {
+  background: color-mix(in srgb, var(--main) 10%, transparent);
+}
+
+.severity__item--empty {
+  color: var(--gray);
+}
+
+.severity__item--empty b {
+  font-weight: 400;
+}
+
+.severity__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.mondoo__toolbar {
+  margin: 20px 0 10px;
+}
+
+.mondoo__heading {
+  margin: 24px 0 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.mondoo__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mondoo__search {
+  flex: 1 1 220px;
+}
+
+.mondoo__select {
+  flex: 0 1 190px;
+  min-width: 150px;
 }
 
 .mondoo__empty {

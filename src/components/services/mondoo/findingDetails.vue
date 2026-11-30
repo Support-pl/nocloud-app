@@ -26,7 +26,10 @@
     <template v-if="details.description || details.message">
       <div class="finding__title">{{ $t("mondoo.details.meaning") }}</div>
       <!-- eslint-disable-next-line vue/no-v-html -- rendered with HTML disabled -->
-      <div class="finding__text" v-html="render(details.description || details.message)" />
+      <div class="finding__text" v-html="render(meaning.shown)" />
+      <a v-if="meaning.more" class="finding__more" @click="showAll = !showAll">
+        {{ $t(showAll ? "mondoo.details.less" : "mondoo.details.more") }}
+      </a>
     </template>
 
     <div class="finding__title">{{ $t("mondoo.details.fix") }}</div>
@@ -112,6 +115,17 @@ const render = (text) => md.render(String(text ?? ""));
 
 const loading = ref(true);
 const details = ref({});
+
+// Mondoo's explanations run to many paragraphs; the first says what is wrong,
+// the rest is there on request.
+const showAll = ref(false);
+const meaning = computed(() => {
+  const text = String(details.value.description || details.value.message || "");
+  const parts = text.split(/\n\s*\n/);
+  const more = parts.length > 1 && text.length > 400;
+
+  return { more, shown: more && !showAll.value ? parts[0] : text };
+});
 
 const emit = defineEmits(["fix"]);
 const confirmFix = ref(false);
@@ -215,8 +229,15 @@ export default { name: "MondooFindingDetails" };
 }
 
 .finding {
+  min-width: 0;
   padding: 4px 0 8px;
   white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.finding__more {
+  display: inline-block;
+  margin: -4px 0 12px;
 }
 
 .finding__facts {
@@ -278,7 +299,9 @@ ul.finding__text {
 }
 
 .finding__text :deep(pre) {
+  max-width: 100%;
   margin: 0 0 8px;
+  white-space: pre-wrap;
   padding: 8px 10px;
   border-radius: 6px;
   background: rgba(128, 128, 128, 0.14);
