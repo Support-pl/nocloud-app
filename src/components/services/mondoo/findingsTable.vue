@@ -8,21 +8,23 @@
     row-key="mrn"
     size="small"
     expand-row-by-click
-    :scroll="{ x: 640 }"
+    table-layout="fixed"
+    :scroll="singleHost ? undefined : { x: 640 }"
     @change="({ current }) => (page = current)"
   >
     <template #bodyCell="{ column, record }">
       <template v-if="column.key === 'rating'">
-        <a-tag :color="ratingColor(record.rating)">
+        <span class="rating">
+          <span class="rating__dot" :style="{ background: ratingColor(record.rating) }" />
           {{ $t(`mondoo.rating.${record.rating}`) }}
-        </a-tag>
+        </span>
       </template>
       <template v-else-if="column.key === 'title'">
         {{ record.title }}
         <span v-if="record.id" class="finding-id">{{ record.id }}</span>
       </template>
       <template v-else-if="column.key === 'last_updated'">
-        {{ shortDate(record.last_updated) }}
+        {{ shortDate(record.last_updated, locale) }}
       </template>
     </template>
     <template #expandedRowRender="{ record }">
@@ -57,10 +59,13 @@ const props = defineProps({
   pageSize: { type: Number, default: 10 },
   // Changing it reloads the current page.
   refreshKey: { type: Number, default: 0 },
+  // With one host every finding has 1 affected host and the same date, so
+  // those columns are left out.
+  singleHost: { type: Boolean, default: false },
 });
 const emit = defineEmits(["total", "fix"]);
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 const page = ref(1);
 const loading = ref(false);
@@ -69,10 +74,14 @@ const total = ref(0);
 const expanded = ref([]);
 
 const columns = computed(() => [
-  { title: t("mondoo.columns.rating"), key: "rating", width: 110 },
+  { title: t("mondoo.columns.rating"), key: "rating", width: 140 },
   { title: t("mondoo.columns.finding"), key: "title" },
-  { title: t("mondoo.columns.affected"), dataIndex: "assets", key: "assets", width: 130 },
-  { title: t("mondoo.columns.updated"), key: "last_updated", width: 110 },
+  ...(props.singleHost
+    ? []
+    : [
+        { title: t("mondoo.columns.affected"), dataIndex: "assets", key: "assets", width: 130 },
+        { title: t("mondoo.columns.updated"), key: "last_updated", width: 110 },
+      ]),
 ]);
 
 const pagination = computed(() => ({
@@ -128,6 +137,20 @@ export default { name: "MondooFindingsTable" };
 </script>
 
 <style scoped>
+.rating {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.rating__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
 .finding-id {
   margin-left: 6px;
   color: var(--gray);

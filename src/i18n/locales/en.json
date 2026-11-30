@@ -2076,7 +2076,9 @@
         "no fix": "No fix instructions are available for this finding.",
         "verify": "How to verify",
         "references": "References",
-        "affected": "Affected hosts"
+        "affected": "Affected hosts",
+        "more": "Read more",
+        "less": "Show less"
       },
       "first scan pending": "The first scan is running. Results appear here when it finishes.",
       "trial until": "Free trial until {date}",
@@ -2104,7 +2106,86 @@
         "updated": "Updated",
         "grade": "Grade",
         "type": "Type"
-      }
+      },
+      "kind": {
+        "attack_surface": "Domain security scan",
+        "ssh": "Server security scan"
+      },
+      "verdict": {
+        "A": "Excellent protection",
+        "B": "Good protection",
+        "C": "Room for improvement",
+        "D": "Serious issues found",
+        "F": "Critical condition"
+      },
+      "score": "{n} of 100",
+      "last scan": "Last scan",
+      "never": "not yet",
+      "hosts count": "Hosts: {n}",
+      "no open findings": "No open issues",
+      "objects": "Hosts and domains",
+      "inactive": "Scanning starts once the service is active.",
+      "subscription": "Subscription",
+      "badge": {
+        "title": "Domain security",
+        "open": "Report",
+        "pending": "First scan in progress",
+        "suspended": "Scanning is suspended",
+        "offer": "Check this domain's security",
+        "offer hint": "Find vulnerabilities, misconfigurations and weak spots of the site",
+        "offer button": "Check"
+      },
+      "landing": {
+        "title": "Domain security scan",
+        "subtitle": "We check your site from the outside, the way an attacker would. Nothing to install.",
+        "ssh title": "Server security scan",
+        "ssh subtitle": "We check the server from the inside over SSH: vulnerable packages, system and access settings.",
+        "features": {
+          "exposure": {
+            "title": "Exposed services",
+            "text": "What is reachable from the internet, and known vulnerabilities (CVE) in it."
+          },
+          "tls": {
+            "title": "SSL/TLS and headers",
+            "text": "Certificate, encryption protocols, HSTS and CSP security headers."
+          },
+          "mail": {
+            "title": "DNS and email",
+            "text": "SPF, DMARC, DNSSEC: whether the domain is protected from spoofed mail and DNS."
+          },
+          "subdomains": {
+            "title": "Subdomains",
+            "text": "We find forgotten subdomains and check each of them."
+          },
+          "packages": {
+            "title": "Vulnerable packages",
+            "text": "Installed software with known vulnerabilities, and available updates."
+          },
+          "hardening": {
+            "title": "System settings",
+            "text": "SSH, users, network and system settings against security benchmarks."
+          },
+          "schedule": {
+            "title": "Regular scans",
+            "text": "The server is checked on a schedule and on demand."
+          }
+        },
+        "your domains": "Your domains",
+        "already scanned": "This domain is already scanned by {domain}",
+        "no domain": "Enter a domain",
+        "free": "Free",
+        "trial for": "for the first {n} days",
+        "then": "then",
+        "cancel note": "You can delete it any time on the service page",
+        "sample": "Sample report",
+        "sample findings": {
+          "dmarc": "DMARC policy does not stop spoofed mail",
+          "hsts": "HSTS header is not set",
+          "dnssec": "DNSSEC is not enabled"
+        }
+      },
+      "trial line": "Free trial until {date}",
+      "renews": "Renews on {date}"
     }
   }
 }

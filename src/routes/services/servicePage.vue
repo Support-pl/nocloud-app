@@ -3,7 +3,50 @@
     <div class="container">
       <div class="service-page-card">
         <template v-if="service">
-          <div class="service-page__header">
+          <!-- A Mondoo scan leads with its results; billing follows below. -->
+          <template v-if="isMondoo">
+            <component :is="getModuleButtons" :service="service" />
+            <div class="service-page__section">
+              {{ t("mondoo.subscription") }}
+            </div>
+            <div class="subscription">
+              <div class="subscription__facts">
+                <span v-if="mondooTrialEnds" class="subscription__trial">
+                  {{ t("mondoo.trial line", { date: mondooTrialEnds }) }}
+                </span>
+                <span>
+                  <template v-if="mondooTrialEnds">{{ t("mondoo.landing.then") }}</template>
+                  <b>{{ service.recurringamount }} {{ currency.title }}</b>
+                  / {{ service.billingcycle?.toLowerCase() }}
+                </span>
+                <span v-if="service.nextduedate !== '0000-00-00'">
+                  {{ t("mondoo.renews", { date: localDate(service.nextduedate) }) }}
+                </span>
+              </div>
+              <div v-if="isActionsActive" class="subscription__actions">
+                <a-button
+                  v-if="
+                    service.nextduedate !== '0000-00-00' &&
+                    authStore.can('invoice')
+                  "
+                  size="small"
+                  @click="sendRenew"
+                >
+                  {{ capitalize(t("renew")) }}
+                </a-button>
+                <a-button
+                  v-if="!authStore.isMember"
+                  danger
+                  size="small"
+                  @click="sendDelete"
+                >
+                  {{ t("Delete") }}
+                </a-button>
+              </div>
+            </div>
+          </template>
+
+          <div v-else class="service-page__header">
             <div class="service-page__title">
               {{ service.name }}
             </div>
@@ -21,7 +64,11 @@
           </div>
 
           <div
-            v-if="service.domain && service.groupname !== 'b24-apps'"
+            v-if="
+              service.domain &&
+              service.groupname !== 'b24-apps' &&
+              !isMondoo
+            "
             class="service-page__info"
           >
             <div class="service-page__info-title">
@@ -66,6 +113,7 @@
           </div>
 
           <div
+            v-if="!isMondoo"
             class="service-page__info"
             :style="
               service.groupname === 'OpenAI'
@@ -82,7 +130,7 @@
           </div>
 
           <div
-            v-if="isActionsActive"
+            v-if="isActionsActive && !isMondoo"
             class="service-page__info"
             :style="
               service.groupname === 'OpenAI'
@@ -182,11 +230,15 @@
           </div>
 
           <service-info
-            v-if="service.groupname !== 'OpenAI'"
+            v-if="service.groupname !== 'OpenAI' && !isMondoo"
             :service="service"
             :info="info"
           />
-          <a-collapse v-else class="service-page__collapse" :bordered="false">
+          <a-collapse
+            v-else-if="service.groupname === 'OpenAI'"
+            class="service-page__collapse"
+            :bordered="false"
+          >
             <template #expandIcon="{ isActive }">
               <caret-right-icon :rotate="isActive ? 90 : 0" />
             </template>
@@ -197,7 +249,7 @@
           </a-collapse>
 
           <div
-            v-if="description"
+            v-if="description && !isMondoo"
             class="service-page__info"
             style="margin-top: 10px"
           >
@@ -235,7 +287,16 @@
             </div>
           </div>
 
-          <component :is="getModuleButtons" :service="service" />
+          <component
+            :is="getModuleButtons"
+            v-if="!isMondoo"
+            :service="service"
+          />
+
+          <mondoo-badge
+            v-if="hasDomainScan && service.domain"
+            :domain="service.domain"
+          />
         </template>
 
         <loading v-else />
@@ -253,7 +314,7 @@ import {
   ref,
   watch,
 } from "vue";
-import { useNotification, usePeriod } from "@/hooks/utils";
+import { useCurrency, useNotification, usePeriod } from "@/hooks/utils";
 import config from "@/appconfig.js";
 
 import { useAuthStore } from "@/stores/auth.js";
@@ -274,6 +335,9 @@ import { getInstStatusColor } from "@/functions";
 const caretRightIcon = defineAsyncComponent(() =>
   import("@ant-design/icons-vue/CaretRightOutlined")
 );
+const mondooBadge = defineAsyncComponent(() =>
+  import("@/components/services/mondoo/badge.vue")
+);
 
 const authStore = useAuthStore();
 const instancesStore = useInstancesStore();
@@ -283,9 +347,10 @@ const chatsStore = useChatsStore();
 const invoicesStore = useInvoicesStore();
 
 const { getPeriod } = usePeriod();
+const { currency } = useCurrency();
 const route = useRoute();
 const router = useRouter();
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const notification = useNotification();
 
 const info = ref([
@@ -361,12 +426,28 @@ const getModuleButtons = computed(() => {
 
   if (!components[component]) return;
   if (serviceType === undefined) return;
-  // Mondoo results are a local copy: they stay readable while suspended.
-  const readable =
-    serviceType === "mondoo" && state?.state === "SUSPENDED";
-  if (!(status === "Active" || state?.state === "RUNNING" || readable)) return;
+  // A Mondoo scan page is its results block, in every state: it says itself
+  // when there is nothing to show yet, and a suspended scan keeps its copy.
+  const always = serviceType === "mondoo";
+  if (!(status === "Active" || state?.state === "RUNNING" || always)) return;
   return defineAsyncComponent(() => components[component]());
 });
+const isMondoo = computed(() => service.value?.groupname === "Mondoo");
+// A Mondoo trial runs until config.trial_ends (unix seconds); billing starts then.
+const mondooTrialEnds = computed(() => {
+  const ends = +service.value?.config?.trial_ends * 1000;
+
+  return ends > Date.now() ? localDate(ends) : "";
+});
+function localDate(value) {
+  const date = new Date(value);
+
+  return isNaN(date) ? "-" : date.toLocaleDateString(locale.value);
+}
+// Services that live on a domain show the Mondoo scan of that domain, or offer one.
+const hasDomainScan = computed(() =>
+  ["Shared Hosting", "SSL", "Domains"].includes(service.value?.groupname)
+);
 const isActionsActive = computed(() => {
   const key = service.value.product ?? service.value.config?.product;
   const { meta } = service.value.billingPlan?.products[key] ?? {};
@@ -760,6 +841,33 @@ export default {
   padding-top: 20px;
 }
 
+.service-page__section {
+  margin: 24px 0 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border_color, #ececec);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.subscription {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.subscription__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.subscription__trial {
+  color: var(--success);
+  font-weight: 600;
+}
+.subscription__actions {
+  display: flex;
+  gap: 8px;
+}
 .service-page__preparing {
   display: flex;
   flex-direction: column;

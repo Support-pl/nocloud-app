@@ -54,11 +54,32 @@ export const gradeColor = (grade) =>
   ] ?? "#757575";
 
 // Mondoo dates come as RFC 3339 strings, the driver's own as unix seconds.
-export function shortDate(value) {
-  if (!value) return "-";
+// Formatted in the app's language, not the browser's.
+function toDate(value) {
+  if (!value) return null;
   const date = new Date(typeof value === "number" ? value * 1000 : value);
 
-  return isNaN(date) ? "-" : date.toLocaleDateString();
+  return isNaN(date) ? null : date;
+}
+
+export function shortDate(value, locale) {
+  const date = toDate(value);
+
+  return date ? date.toLocaleDateString(locale || undefined) : "-";
+}
+
+export function dateTime(value, locale) {
+  const date = toDate(value);
+
+  return date
+    ? date.toLocaleString(locale || undefined, {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      })
+    : "";
 }
 
 // The login typed into the form, as the driver takes it; nothing when the
@@ -76,4 +97,50 @@ export function loginParams(login) {
       ...(key && { key }),
     },
   };
+}
+
+// Whether a scan of `scanned` covers `host`: a domain scan finds and checks
+// subdomains, so example.com covers shop.example.com.
+export const covers = (host, scanned) =>
+  !!host && (host === scanned || host.endsWith(`.${scanned}`));
+
+// The Mondoo domain scan among instances that covers a domain, the closest
+// match first (a scan of shop.example.com before one of example.com).
+export function scanFor(instances, domain) {
+  const host = cleanDomains([domain])[0];
+  const closest = (inst) =>
+    Math.max(
+      0,
+      ...cleanDomains(inst.config?.domains)
+        .filter((scanned) => covers(host, scanned))
+        .map((scanned) => scanned.length)
+    );
+
+  return (instances ?? [])
+    .filter(
+      (inst) =>
+        inst.type === "mondoo" &&
+        !["DELETED", "DELETING"].includes(inst.state?.state) &&
+        closest(inst) > 0
+    )
+    .sort((a, b) => closest(b) - closest(a))[0];
+}
+
+// The domains the customer's other services live on: hosting, SSL, domains.
+export function ownDomains(instances) {
+  const domains = (instances ?? [])
+    .filter((inst) => !["DELETED", "DELETING"].includes(inst.state?.state))
+    .map((inst) => {
+      switch (inst.type) {
+        case "cpanel":
+          return inst.config?.domain;
+        case "goget":
+        case "opensrs":
+          return inst.resources?.domain;
+      }
+      return undefined;
+    })
+    .filter(Boolean);
+
+  return cleanDomains(domains).filter(isDomain);
 }
