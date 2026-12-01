@@ -57,6 +57,7 @@ import {
   cleanDomains,
   covers as coversDomain,
   gradeColor,
+  mondooShowcase,
   ratings,
   scanFor,
   shortDate,
@@ -76,7 +77,7 @@ const props = defineProps({
 
 const spStore = useSpStore();
 const { instances } = storeToRefs(useInstancesStore());
-const { servicesProviders } = storeToRefs(spStore);
+const { servicesProviders, showcases } = storeToRefs(spStore);
 
 const host = computed(() => cleanDomains([props.domain])[0] ?? "");
 
@@ -115,16 +116,15 @@ const serious = computed(() => {
   return top.length ? top : pick(["MEDIUM"]);
 });
 
-// Offer a scan only where Mondoo is sold; providers are not loaded on every page.
+// Offer a scan only to accounts that see a Mondoo showcase: in beta that is
+// the testers. Showcases are loaded for the whole app, providers are not.
 onMounted(() => {
   if (!scan.value && !servicesProviders.value.length && !spStore.isLoading) {
     spStore.fetch().catch(() => {});
   }
 });
 const canOrder = computed(
-  () =>
-    !!host.value &&
-    servicesProviders.value.some(({ type }) => type === "mondoo")
+  () => !!host.value && !!mondooShowcase(showcases.value, servicesProviders.value)
 );
 </script>
 

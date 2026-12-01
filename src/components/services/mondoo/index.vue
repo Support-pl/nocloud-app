@@ -10,6 +10,7 @@
             <div>
               <h1 class="intro__title">
                 {{ $t(isSsh ? "mondoo.landing.ssh title" : "mondoo.landing.title") }}
+                <span v-if="showcase?.meta?.beta" class="intro__beta">Beta</span>
               </h1>
               <div class="intro__subtitle">
                 {{ $t(isSsh ? "mondoo.landing.ssh subtitle" : "mondoo.landing.subtitle") }}
@@ -626,6 +627,20 @@ export default { name: "MondooComponent" };
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.25;
+}
+
+.intro__beta {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #7b61ff, #4a6cf7);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  vertical-align: middle;
 }
 
 .intro__subtitle {

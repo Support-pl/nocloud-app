@@ -144,3 +144,19 @@ export function ownDomains(instances) {
 
   return cleanDomains(domains).filter(isDomain);
 }
+
+// The Mondoo showcase this account sees, if any. While Mondoo is in beta the
+// API lists its showcase to beta testers only, so this is what decides
+// whether Mondoo is offered at all. A showcase is Mondoo's when one of its
+// items is sold by a Mondoo provider, or when the admin typed it so.
+export function mondooShowcase(showcases, providers) {
+  const mondoo = new Set(
+    (providers ?? []).filter(({ type }) => type === "mondoo").map(({ uuid }) => uuid)
+  );
+
+  return (showcases ?? []).find(
+    (showcase) =>
+      showcase.meta?.type === "mondoo" ||
+      showcase.items?.some(({ servicesProvider }) => mondoo.has(servicesProvider))
+  );
+}

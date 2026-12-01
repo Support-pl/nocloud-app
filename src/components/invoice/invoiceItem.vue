@@ -236,6 +236,20 @@ async function openInvoiceDocument(invoice) {
   window.open(paymentLink, "_blank");
 }
 
+function payErrorText(error) {
+  const raw = String(
+    error?.rawMessage || error?.response?.data?.message || error?.message || error || "",
+  );
+  const text = raw
+    .replace(/^\[[a-z0-9_]+\]\s*/i, "")
+    .replace(/^rpc error:\s*code\s*=\s*\w+\s*desc\s*=\s*/i, "")
+    .trim();
+  if (/not enough balance|enough funds on your balance/i.test(text)) {
+    return i18n.t("You do not have enough funds on your balance");
+  }
+  return text;
+}
+
 async function payByBalance() {
   isBalanceLoading.value = true;
   try {
@@ -256,9 +270,7 @@ async function payByBalance() {
 
     openNotification("success", { message: i18n.t("Done") });
   } catch (error) {
-    openNotification("error", {
-      message: error.response?.data?.message ?? error.message ?? error,
-    });
+    openNotification("error", { message: payErrorText(error) });
     console.error(error);
   } finally {
     isBalanceLoading.value = false;
