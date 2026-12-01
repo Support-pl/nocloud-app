@@ -33,7 +33,12 @@
         </div>
       </div>
 
-      <span v-if="service.meta?.isNew" class="badge-new badge-new--horizontal"
+      <span
+        v-if="service.meta?.beta"
+        class="badge-new badge-new--beta badge-new--horizontal"
+        >Beta</span
+      >
+      <span v-else-if="service.meta?.isNew" class="badge-new badge-new--horizontal"
         >New</span
       >
     </template>
@@ -66,7 +71,12 @@
         <div class="service__title">{{ translatedName }}</div>
       </div>
 
-      <span v-if="service.meta?.isNew" class="badge-new badge-new--vertical"
+      <span
+        v-if="service.meta?.beta"
+        class="badge-new badge-new--beta badge-new--vertical"
+        >Beta</span
+      >
+      <span v-else-if="service.meta?.isNew" class="badge-new badge-new--vertical"
         >New</span
       >
     </template>
@@ -273,6 +283,13 @@ export default { name: "ServiceItem" };
   &:hover {
     background: linear-gradient(135deg, #ff4b2b, #ff416c);
     cursor: default;
+  }
+
+  // A showcase only beta testers see (meta.beta, set by the API).
+  &--beta,
+  &--beta:hover {
+    background: linear-gradient(135deg, #7b61ff, #4a6cf7);
+    box-shadow: 0 2px 6px rgba(74, 108, 247, 0.45);
   }
 
   &--vertical {
