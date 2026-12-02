@@ -63,6 +63,12 @@
             </div>
           </div>
 
+          <!-- The domain's security, right under the title: its Mondoo scan or an offer. -->
+          <mondoo-badge
+            v-if="hasDomainScan && service.domain"
+            :domain="service.domain"
+          />
+
           <div
             v-if="
               service.domain &&
@@ -291,11 +297,6 @@
             :is="getModuleButtons"
             v-if="!isMondoo"
             :service="service"
-          />
-
-          <mondoo-badge
-            v-if="hasDomainScan && service.domain"
-            :domain="service.domain"
           />
         </template>
 

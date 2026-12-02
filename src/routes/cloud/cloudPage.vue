@@ -268,6 +268,11 @@
               </div>
             </div>
           </template>
+
+          <!-- The server's security: its Mondoo scan, or an offer of one. -->
+          <template #security>
+            <mondoo-badge v-if="VM.uuid" :server="VM.uuid" class="Fcloud__mondoo" />
+          </template>
         </component>
       </div>
       <loading
@@ -306,6 +311,9 @@ const leftIcon = defineAsyncComponent(() =>
 const moreIcon = defineAsyncComponent(() =>
   import("@ant-design/icons-vue/MoreOutlined")
 );
+const mondooBadge = defineAsyncComponent(() =>
+  import("@/components/services/mondoo/badge.vue")
+);
 
 export default {
   name: "OpenCloud",
@@ -316,6 +324,7 @@ export default {
     accessManager,
     leftIcon,
     moreIcon,
+    mondooBadge,
   },
   setup() {
     const { openNotification } = useNotification();
@@ -1070,6 +1079,9 @@ export default {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+}
+.Fcloud__mondoo {
+  margin: 10px 0 4px;
 }
 .Fcloud__header {
   position: sticky;
