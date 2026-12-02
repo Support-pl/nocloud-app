@@ -94,40 +94,52 @@
       </div>
     </div>
 
-    <div v-if="summary.synced_at" class="severity">
-      <div class="severity__head">
-        <span class="severity__total">
-          {{ $t("mondoo.open findings") }}: <b>{{ openTotal }}</b>
-        </span>
-        <span v-if="openTotal === 0" class="severity__clean">
-          {{ $t("mondoo.no open findings") }}
-        </span>
+    <!-- Synced, but nothing came back yet: no hosts, no grade. Not "all clear". -->
+    <div v-if="showCounts && !hasResults" class="severity">
+      <div class="severity__title">{{ $t("mondoo.no results") }}</div>
+      <div class="severity__text">{{ $t("mondoo.no results text") }}</div>
+    </div>
+
+    <!-- Nothing open: say so plainly, with what was looked at. -->
+    <div v-else-if="showCounts && openTotal === 0" class="severity severity--clean">
+      <span class="severity__ok">✓</span>
+      <div>
+        <div class="severity__title">{{ $t("mondoo.no open findings") }}</div>
+        <div class="severity__text">
+          {{ $t(isSsh ? "mondoo.card.clean server" : "mondoo.card.clean domain") }}
+        </div>
       </div>
-      <div v-if="openTotal > 0" class="severity__bar">
+    </div>
+
+    <!-- What is open, by how serious: a click on a level filters the list. -->
+    <div v-else-if="showCounts" class="severity">
+      <div class="severity__title">
+        {{ $t("mondoo.open findings") }}: {{ openTotal }}
+      </div>
+      <div class="severity__bar">
         <div
-          v-for="rating in ratings.filter(({ key }) => byRating[key])"
+          v-for="rating in openRatings"
           :key="rating.key"
           class="severity__segment"
           :style="{ flexGrow: byRating[rating.key], background: rating.color }"
-          :title="`${$t(`mondoo.rating.${rating.key}`)}: ${byRating[rating.key]}`"
         />
       </div>
       <div class="severity__legend">
         <button
-          v-for="rating in ratings"
+          v-for="rating in openRatings"
           :key="rating.key"
           type="button"
           class="severity__item"
-          :class="{
-            'severity__item--active': filter.rating === rating.key,
-            'severity__item--empty': !byRating[rating.key],
-          }"
+          :class="{ 'severity__item--active': filter.rating === rating.key }"
           @click="filterRating(rating.key)"
         >
           <span class="severity__dot" :style="{ background: rating.color }" />
-          {{ $t(`mondoo.rating.${rating.key}`) }}
-          <b>{{ byRating[rating.key] ?? 0 }}</b>
+          <b>{{ byRating[rating.key] }}</b>
+          {{ $t(`mondoo.rating.${rating.key}`).toLowerCase() }}
         </button>
+      </div>
+      <div v-if="worstRating" class="severity__text">
+        {{ $t(`mondoo.card.explain.${worstRating}`) }}
       </div>
     </div>
 
@@ -283,8 +295,27 @@ const data = computed(() => props.service.data ?? {});
 // The copy in instance data is refreshed by the driver's monitoring pass and
 // can lag a sync; ask the driver directly and fall back to the copy.
 const liveSummary = ref(null);
+// The counts wait for the driver's live summary: the copy in the instance's
+// data can be older, and showing it first made the numbers jump.
+const countsLoaded = ref(false);
 const summary = computed(() => liveSummary.value ?? data.value.summary ?? {});
 const byRating = computed(() => summary.value.findings_by_rating ?? {});
+const showCounts = computed(() => !!summary.value.synced_at && countsLoaded.value);
+// Whether the scan brought anything back: hosts, domains or findings.
+const hasResults = computed(
+  () =>
+    (summary.value.assets ?? 0) > 0 ||
+    (summary.value.namespaces?.length ?? 0) > 0 ||
+    openTotal.value > 0
+);
+
+// The levels with open findings, most serious first.
+const openRatings = computed(() =>
+  ratings.filter(({ key }) => +byRating.value[key] > 0)
+);
+const worstRating = computed(
+  () => openRatings.value.find(({ key }) => key !== "NONE")?.key
+);
 const namespaces = computed(() => summary.value.namespaces ?? []);
 // An SSH scan has one machine and no domains; its grade comes with the summary.
 const scanInfo = computed(() => summary.value.scan ?? {});
@@ -425,6 +456,8 @@ async function loadCounts() {
     liveSummary.value = live;
   } catch {
     // the table's own load reports errors
+  } finally {
+    countsLoaded.value = true;
   }
 }
 
@@ -579,29 +612,47 @@ export default { name: "MondooDraw" };
 }
 
 .severity {
-  padding: 16px;
-  border: 1px solid var(--border_color, #ececec);
-  border-radius: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--main) 5%, transparent);
 }
 
-.severity__head {
+.severity--clean {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  align-items: baseline;
-  margin-bottom: 10px;
+  gap: 14px;
+  align-items: center;
+  background: color-mix(in srgb, var(--success, #2e7d32) 8%, transparent);
 }
 
-.severity__clean {
-  color: var(--success);
-  font-weight: 600;
+.severity__ok {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--success, #2e7d32);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.severity__title {
+  font-weight: 700;
+}
+
+.severity__text {
+  margin-top: 4px;
+  color: var(--gray);
+  font-size: 0.9rem;
 }
 
 .severity__bar {
   display: flex;
   gap: 3px;
   height: 10px;
-  margin-bottom: 12px;
+  margin: 10px 0 8px;
   overflow: hidden;
   border-radius: 5px;
 }
@@ -614,39 +665,31 @@ export default { name: "MondooDraw" };
 .severity__legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px 6px;
 }
 
 .severity__item {
   display: inline-flex;
   gap: 6px;
   align-items: center;
-  padding: 3px 10px;
-  border: 1px solid var(--border_color, #e5e5e5);
+  padding: 2px 10px;
+  border: 1px solid transparent;
   border-radius: 14px;
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   cursor: pointer;
   transition: border-color 0.2s, background 0.2s;
 }
 
-.severity__item:hover,
+.severity__item:hover {
+  background: color-mix(in srgb, var(--main) 8%, transparent);
+}
+
 .severity__item--active {
   border-color: var(--main);
-}
-
-.severity__item--active {
   background: color-mix(in srgb, var(--main) 10%, transparent);
-}
-
-.severity__item--empty {
-  color: var(--gray);
-}
-
-.severity__item--empty b {
-  font-weight: 400;
 }
 
 .severity__dot {

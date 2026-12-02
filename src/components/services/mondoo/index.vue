@@ -1,7 +1,10 @@
 <template>
   <div class="order_wrapper">
     <div v-if="!fetchLoading && !plansLoading" class="order">
-      <a-empty v-if="products.length === 0" :description="$t('mondoo.unavailable')" />
+      <a-empty
+        v-if="!domainProduct && !serverProduct"
+        :description="$t('mondoo.unavailable')"
+      />
 
       <template v-else>
         <section class="intro">
@@ -9,12 +12,10 @@
             <div class="intro__icon"><shield-icon /></div>
             <div>
               <h1 class="intro__title">
-                {{ $t(isSsh ? "mondoo.landing.ssh title" : "mondoo.landing.title") }}
+                {{ $t("mondoo.landing.title") }}
                 <span v-if="showcase?.meta?.beta" class="intro__beta">Beta</span>
               </h1>
-              <div class="intro__subtitle">
-                {{ $t(isSsh ? "mondoo.landing.ssh subtitle" : "mondoo.landing.subtitle") }}
-              </div>
+              <div class="intro__subtitle">{{ $t(subtitleKey) }}</div>
             </div>
           </div>
 
@@ -35,132 +36,184 @@
 
         <div class="order__columns">
           <div class="order__form">
-            <section v-if="products.length > 1" class="card">
-              <div class="card__title">
-                <span class="card__step">1</span>{{ $t("mondoo.choose plan") }}
-              </div>
-              <a-row :gutter="[12, 12]">
-                <a-col v-for="item in products" :key="item.key" :xs="24" :sm="12">
-                  <div
-                    class="product"
-                    :class="{ 'product--active': item.key === product }"
-                    @click="product = item.key"
-                  >
-                    <div class="product__head">
-                      <span class="product__title">{{ item.title }}</span>
-                      <a-tag v-if="item.trialDays && !trialUsed(item)" color="green">
-                        {{ $t("mondoo.trial days", { n: item.trialDays }) }}
-                      </a-tag>
-                    </div>
-                    <div class="product__limit">
-                      {{ item.isSsh ? $t("mondoo.per server") : $t("mondoo.per domain") }}
-                    </div>
-                    <div class="product__price">
-                      {{ item.price }} {{ userCurrency?.code }}
-                      <span class="product__period">/ {{ item.period }}</span>
-                    </div>
-                  </div>
-                </a-col>
-              </a-row>
-            </section>
-
             <section class="card">
-              <div class="card__title">
-                <span class="card__step">{{ products.length > 1 ? 2 : 1 }}</span>
-                {{ $t(isSsh ? "mondoo.machine" : "mondoo.domain") }}
+              <div class="card__title">{{ $t("mondoo.pick.title") }}</div>
+              <a-alert
+                v-if="route.query.instance && !serverProduct"
+                type="info"
+                show-icon
+                class="pick__alert"
+                :message="$t('mondoo.pick.no server product')"
+              />
+
+              <!-- Servers: scanned from the inside, over SSH. -->
+              <div v-if="serverProduct" class="group">
+                <div class="group__head">
+                  <cloud-server-icon class="group__icon" />
+                  <div>
+                    <div class="group__title">{{ $t("mondoo.pick.servers") }}</div>
+                    <div class="group__hint">{{ $t("mondoo.pick.servers hint") }}</div>
+                  </div>
+                  <span class="group__price">
+                    {{ serverProduct.price }} {{ userCurrency?.code }} / {{ serverProduct.period }}
+                  </span>
+                </div>
+
+                <div v-if="!authStore.isLogged" class="group__empty">
+                  {{ $t("mondoo.pick.login for servers") }}
+                </div>
+                <div v-else-if="!servers.length" class="group__empty">
+                  {{ $t("mondoo.no machines") }}
+                </div>
+                <div v-else class="targets">
+                  <template v-for="server in servers" :key="server.uuid">
+                    <router-link
+                      v-if="server.scan"
+                      class="target target--done"
+                      :to="{ name: 'service', params: { id: server.scan.uuid } }"
+                    >
+                      <check-icon class="target__mark target__mark--done" />
+                      <span class="target__main">
+                        <span class="target__name">{{ server.title }}</span>
+                        <span class="target__sub">{{ server.ip }}</span>
+                      </span>
+                      <span class="target__status">{{ $t("mondoo.pick.scanning") }} →</span>
+                    </router-link>
+                    <button
+                      v-else
+                      type="button"
+                      class="target"
+                      :class="{ 'target--on': isPicked('server', server.uuid) }"
+                      @click="toggle('server', server.uuid)"
+                    >
+                      <span class="target__mark" />
+                      <span class="target__main">
+                        <span class="target__name">{{ server.title }}</span>
+                        <span class="target__sub">{{ server.ip }}</span>
+                      </span>
+                    </button>
+                  </template>
+                </div>
               </div>
 
-              <template v-if="isSsh">
-                <a-select
-                  v-model:value="machine"
-                  size="large"
-                  style="width: 100%"
-                  :placeholder="$t('mondoo.machine placeholder')"
-                  :not-found-content="$t('mondoo.no machines')"
-                  :options="machines"
-                />
-                <div class="card__hint">{{ $t("mondoo.machine hint") }}</div>
-              </template>
-
-              <template v-else>
-                <a-input
-                  v-model:value="domainInput"
-                  size="large"
-                  allow-clear
-                  :placeholder="$t('mondoo.domain placeholder')"
-                  :status="domainError ? 'error' : ''"
-                >
-                  <template #prefix><global-icon class="card__input-icon" /></template>
-                </a-input>
-                <div class="card__hint" :class="{ 'card__hint--error': domainError }">
-                  {{ domainError || $t("mondoo.domain hint") }}
-                </div>
-
-                <div v-if="suggestions.length" class="suggest">
-                  <div class="suggest__label">{{ $t("mondoo.landing.your domains") }}</div>
-                  <div class="suggest__list">
-                    <button
-                      v-for="item in suggestions"
-                      :key="item"
-                      type="button"
-                      class="suggest__item"
-                      :class="{ 'suggest__item--active': item === domain }"
-                      @click="domainInput = item"
-                    >
-                      {{ item }}
-                    </button>
+              <!-- Domains: scanned from the outside, subdomains included. -->
+              <div v-if="domainProduct" class="group">
+                <div class="group__head">
+                  <global-icon class="group__icon" />
+                  <div>
+                    <div class="group__title">{{ $t("mondoo.pick.domains") }}</div>
+                    <div class="group__hint">{{ $t("mondoo.pick.domains hint") }}</div>
                   </div>
+                  <span class="group__price">
+                    {{ domainProduct.price }} {{ userCurrency?.code }} / {{ domainProduct.period }}
+                  </span>
                 </div>
 
-                <a-alert
-                  v-if="existingScan"
-                  type="info"
-                  show-icon
-                  class="card__alert"
-                  :message="$t('mondoo.landing.already scanned', { domain: scanDomainOf(existingScan) })"
-                >
-                  <template #action>
-                    <router-link :to="{ name: 'service', params: { id: existingScan.uuid } }">
-                      <a-button size="small">{{ $t("mondoo.badge.open") }}</a-button>
+                <div v-if="domainOptions.length" class="targets">
+                  <template v-for="item in domainOptions" :key="item.name">
+                    <router-link
+                      v-if="item.scan"
+                      class="target target--done"
+                      :to="{ name: 'service', params: { id: item.scan.uuid } }"
+                    >
+                      <check-icon class="target__mark target__mark--done" />
+                      <span class="target__main">
+                        <span class="target__name">{{ item.name }}</span>
+                      </span>
+                      <span class="target__status">{{ $t("mondoo.pick.scanning") }} →</span>
                     </router-link>
+                    <button
+                      v-else
+                      type="button"
+                      class="target"
+                      :class="{ 'target--on': isPicked('domain', item.name) }"
+                      @click="toggle('domain', item.name)"
+                    >
+                      <span class="target__mark" />
+                      <span class="target__main">
+                        <span class="target__name">{{ item.name }}</span>
+                      </span>
+                    </button>
                   </template>
-                </a-alert>
-              </template>
+                </div>
+
+                <div class="add-domain">
+                  <a-input
+                    v-model:value="domainInput"
+                    allow-clear
+                    :placeholder="$t('mondoo.pick.other domain')"
+                    :status="domainError ? 'error' : ''"
+                    @press-enter="addDomain"
+                  >
+                    <template #prefix><plus-icon class="card__input-icon" /></template>
+                  </a-input>
+                  <a-button :disabled="!domain || !!domainError" @click="addDomain">
+                    {{ $t("mondoo.pick.add") }}
+                  </a-button>
+                </div>
+                <div class="card__hint" :class="{ 'card__hint--error': domainError }">
+                  {{ domainError || $t("mondoo.pick.other domain hint") }}
+                </div>
+              </div>
             </section>
 
-            <section v-if="selected?.description" class="card">
+            <section v-for="item in descriptions" :key="item.key" class="card">
               <!-- eslint-disable-next-line vue/no-v-html -- written by the admin -->
-              <div class="order__description" v-html="selected.description" />
+              <div class="order__description" v-html="item.description" />
             </section>
           </div>
 
           <aside class="order__aside">
             <section class="card summary">
-              <div class="summary__product">{{ selected?.title }}</div>
-              <div class="summary__target">
-                {{ (isSsh ? machineTitle : domain) || $t(isSsh ? "mondoo.machine placeholder" : "mondoo.landing.no domain") }}
-              </div>
+              <div class="summary__head">{{ $t("mondoo.pick.summary") }}</div>
 
-              <div v-if="onTrial" class="summary__trial">
-                <div class="summary__trial-price">{{ $t("mondoo.landing.free") }}</div>
-                <div>{{ $t("mondoo.landing.trial for", { n: selected.trialDays }) }}</div>
-                <div class="summary__then">
-                  {{ $t("mondoo.landing.then") }} {{ selected?.price }} {{ userCurrency?.code }} / {{ selected?.period }}
-                </div>
+              <div v-if="!lines.length" class="summary__empty">
+                {{ $t("mondoo.pick.nothing") }}
               </div>
-              <div v-else class="summary__price">
-                {{ selected?.price }} {{ userCurrency?.code }}
-                <span class="product__period">/ {{ selected?.period }}</span>
+              <ul v-else class="summary__lines">
+                <li v-for="line in lines" :key="line.key" class="summary__line">
+                  <component
+                    :is="line.kind === 'server' ? cloudServerIcon : globalIcon"
+                    class="summary__icon"
+                  />
+                  <span class="summary__name">{{ line.label }}</span>
+                  <span v-if="line.trial" class="summary__free">
+                    {{ $t("mondoo.trial days", { n: line.product.trialDays }) }}
+                  </span>
+                  <span v-else class="summary__cost">
+                    {{ line.product.price }} {{ userCurrency?.code }}
+                  </span>
+                  <button
+                    type="button"
+                    class="summary__remove"
+                    :title="$t('Cancel')"
+                    @click="toggle(line.kind, line.value)"
+                  >
+                    ×
+                  </button>
+                </li>
+              </ul>
+
+              <div v-if="lines.length" class="summary__total">
+                <span>{{ $t("mondoo.pick.total") }}</span>
+                <span v-if="total > 0" class="summary__price">
+                  {{ total }} {{ userCurrency?.code }}
+                </span>
+                <span v-else class="summary__trial-price">{{ $t("mondoo.landing.free") }}</span>
+              </div>
+              <div v-if="trialLines.length" class="summary__then">
+                {{ $t("mondoo.pick.then", { price: renewal, currency: userCurrency?.code, period: lines[0].product.period }) }}
               </div>
 
               <a-button
                 type="primary"
                 size="large"
                 block
-                :disabled="!canOrder"
+                class="summary__button"
+                :disabled="!lines.length"
                 @click="modal.confirmCreate = true"
               >
-                {{ onTrial ? $t("mondoo.start trial") : $t("mondoo.order") }}
+                {{ orderLabel }}
               </a-button>
               <div class="summary__note">{{ $t("mondoo.landing.cancel note") }}</div>
             </section>
@@ -194,11 +247,13 @@
           @ok="orderClickHandler"
           @cancel="modal.confirmCreate = false"
         >
-          <p>
-            {{ $t("order_services.Do you want to order") }}:
-            {{ selected?.title }} ({{ isSsh ? machineTitle : domain }})
+          <p>{{ $t("order_services.Do you want to order") }}:</p>
+          <ul class="confirm__list">
+            <li v-for="line in lines" :key="line.key">{{ line.label }}</li>
+          </ul>
+          <p v-if="trialLines.length">
+            {{ $t("mondoo.trial confirm", { n: trialLines[0].product.trialDays }) }}
           </p>
-          <p v-if="onTrial">{{ $t("mondoo.trial confirm", { n: selected.trialDays }) }}</p>
         </a-modal>
       </template>
     </div>
@@ -229,9 +284,11 @@ import {
   cleanDomains,
   isDomain,
   ownDomains,
+  ownServers,
   periodLabel,
   ratings,
   scanFor,
+  serverScan,
   trialGroup,
 } from "./shared.js";
 
@@ -240,6 +297,15 @@ const shieldIcon = defineAsyncComponent(() =>
 );
 const globalIcon = defineAsyncComponent(() =>
   import("@ant-design/icons-vue/GlobalOutlined")
+);
+const cloudServerIcon = defineAsyncComponent(() =>
+  import("@ant-design/icons-vue/CloudServerOutlined")
+);
+const checkIcon = defineAsyncComponent(() =>
+  import("@ant-design/icons-vue/CheckCircleFilled")
+);
+const plusIcon = defineAsyncComponent(() =>
+  import("@ant-design/icons-vue/PlusOutlined")
 );
 const apiIcon = defineAsyncComponent(() =>
   import("@ant-design/icons-vue/ApiOutlined")
@@ -300,11 +366,7 @@ const { createInstance } = useCreateInstance(spStore);
 
 const { serviceId } = useServiceId("mondoo");
 
-const plan = ref(null);
 const provider = ref(null);
-const product = ref(null);
-// A link from a service on a domain (hosting, SSL) brings that domain along.
-const domainInput = ref(String(route.query.domain ?? ""));
 
 const cachedPlans = reactive({});
 const fetchLoading = ref(false);
@@ -337,17 +399,19 @@ const plans = computed(
     ) ?? []
 );
 
-const planItem = computed(() =>
-  plans.value.find(({ uuid }) => uuid === plan.value)
-);
-
 const products = computed(() =>
-  Object.entries(planItem.value?.products ?? {})
+  // Every plan of the showcase: the domain and the server products may sit
+  // in one plan or in two.
+  plans.value
+    .flatMap((plan) =>
+      Object.entries(plan.products ?? {}).map(([key, item]) => [key, item, plan])
+    )
     .filter(([, item]) => item.public !== false)
     .sort(([, a], [, b]) => (a.sorter ?? 0) - (b.sorter ?? 0))
-    .map(([key, item]) => ({
+    .map(([key, item, plan]) => ({
       ...item,
       key,
+      plan,
       isSsh: item.meta?.kind === "ssh",
       // The admin's description editor keeps it apart, by descriptionId.
       description:
@@ -358,17 +422,63 @@ const products = computed(() =>
     }))
 );
 
-const selected = computed(() =>
-  products.value.find(({ key }) => key === product.value)
+// The customer buys "a security check" and picks what to check: domains,
+// servers or both. Behind it the plan has a product per kind of scan, and
+// each picked target becomes its own service.
+const domainProduct = computed(() => products.value.find((p) => !p.isSsh));
+const serverProduct = computed(() => products.value.find((p) => p.isSsh));
+const productOf = (kind) =>
+  kind === "server" ? serverProduct.value : domainProduct.value;
+
+const descriptions = computed(() =>
+  [domainProduct.value, serverProduct.value].filter((p) => p?.description)
 );
 
-watch(products, (value) => {
-  if (!value.find(({ key }) => key === product.value)) {
-    product.value = value[0]?.key ?? null;
+const subtitleKey = computed(() => {
+  if (domainProduct.value && serverProduct.value) return "mondoo.pick.subtitle";
+  return serverProduct.value
+    ? "mondoo.landing.ssh subtitle"
+    : "mondoo.landing.subtitle";
+});
+const features = computed(() => {
+  if (domainProduct.value && serverProduct.value) {
+    return [domainFeatures[0], domainFeatures[1], sshFeatures[0], sshFeatures[1]];
   }
+  return serverProduct.value ? sshFeatures : domainFeatures;
 });
 
-// One domain per order: each further domain is ordered on its own.
+// What to scan. A key is "server:<uuid>" or "domain:<name>".
+const picked = ref([]);
+const keyOf = (kind, value) => `${kind}:${value}`;
+const isPicked = (kind, value) => picked.value.includes(keyOf(kind, value));
+function toggle(kind, value) {
+  const key = keyOf(kind, value);
+
+  picked.value = picked.value.includes(key)
+    ? picked.value.filter((item) => item !== key)
+    : [...picked.value, key];
+}
+
+const servers = computed(() =>
+  ownServers(instancesStore.getInstances).map((server) => ({
+    ...server,
+    scan: serverScan(instancesStore.getInstances, server.uuid),
+  }))
+);
+
+// Domains typed in by hand, besides the ones of the customer's services.
+const customDomains = ref([]);
+const domainOptions = computed(() =>
+  cleanDomains([
+    ...ownDomains(instancesStore.getInstances),
+    ...customDomains.value,
+  ]).map((name) => ({
+    name,
+    scan: scanFor(instancesStore.getInstances, name),
+  }))
+);
+
+const domainInput = ref("");
 const domain = computed(() => cleanDomains([domainInput.value])[0] ?? "");
 const domainError = computed(() => {
   if (/[\s,;]/.test(domainInput.value.trim())) return t("mondoo.one domain");
@@ -378,60 +488,89 @@ const domainError = computed(() => {
   return "";
 });
 
-// A trial is once per account and kind (its group). Only instances still
+function addDomain() {
+  if (!domain.value || domainError.value) return;
+  pickDomain(domain.value);
+  domainInput.value = "";
+}
+
+function pickDomain(name) {
+  if (!customDomains.value.includes(name)) {
+    customDomains.value = [...customDomains.value, name];
+  }
+  if (!isPicked("domain", name)) toggle("domain", name);
+}
+
+// A link from a service brings what to scan along: ?domain= from a hosting,
+// SSL or domain page (several, comma separated, after a login), ?instance=
+// from a server's page.
+cleanDomains(String(route.query.domain ?? "").split(","))
+  .filter(isDomain)
+  .forEach(pickDomain);
+if (route.query.instance) toggle("server", String(route.query.instance));
+
+// A free trial is once per account and kind (its group). Only instances still
 // listed are known here; billing has the final word and issues an invoice
 // for an order whose trial was already used.
 function trialUsed(item) {
-  const group = trialGroup(item, planItem.value);
+  const group = trialGroup(item, item.plan);
   return instancesStore.getInstances.some(
     (inst) =>
       inst.config?.trial_ends &&
       trialGroup(inst.billingPlan?.products?.[inst.product], inst.billingPlan) === group
   );
 }
-const onTrial = computed(
-  () => !!selected.value?.trialDays && !trialUsed(selected.value)
+
+// The picked targets that can be ordered, in the order shown: servers first.
+const lines = computed(() => {
+  const result = [];
+
+  if (serverProduct.value) {
+    servers.value
+      .filter((server) => !server.scan && isPicked("server", server.uuid))
+      .forEach((server) =>
+        result.push({ kind: "server", value: server.uuid, label: server.title })
+      );
+  }
+  if (domainProduct.value) {
+    domainOptions.value
+      .filter((item) => !item.scan && isPicked("domain", item.name))
+      .forEach((item) =>
+        result.push({ kind: "domain", value: item.name, label: item.name })
+      );
+  }
+
+  // Only the first of each trial group gets the trial.
+  const trialTaken = new Set();
+  return result.map((line) => {
+    const product = productOf(line.kind);
+    const group = trialGroup(product, product.plan);
+    const trial =
+      !!product.trialDays && !trialUsed(product) && !trialTaken.has(group);
+
+    if (trial) trialTaken.add(group);
+    return { ...line, key: keyOf(line.kind, line.value), product, trial };
+  });
+});
+
+const trialLines = computed(() => lines.value.filter((line) => line.trial));
+const round = (n) => Math.round(n * 100) / 100;
+const total = computed(() =>
+  round(
+    lines.value
+      .filter((line) => !line.trial)
+      .reduce((sum, line) => sum + +line.product.price, 0)
+  )
+);
+const renewal = computed(() =>
+  round(lines.value.reduce((sum, line) => sum + +line.product.price, 0))
 );
 
-// A product of kind "ssh" scans one of the customer's machines over SSH
-// instead of a set of domains.
-const isSsh = computed(() => selected.value?.meta?.kind === "ssh");
-const machine = ref(null);
-const machines = computed(() =>
-  instancesStore.getInstances
-    // a scan of a machine is not itself a machine, and neither is a domain scan
-    .filter(
-      (inst) =>
-        (inst.type !== "mondoo" || inst.config?.host) &&
-        !inst.config?.instance &&
-        !["DELETED", "INIT"].includes(inst.state?.state)
-    )
-    .map((inst) => ({ value: inst.uuid, label: inst.title }))
-);
-const machineTitle = computed(
-  () => machines.value.find(({ value }) => value === machine.value)?.label ?? ""
-);
+const orderLabel = computed(() => {
+  const n = lines.value.length;
 
-const features = computed(() => (isSsh.value ? sshFeatures : domainFeatures));
-
-// The customer's own domains that have no scan yet, to pick with one click.
-const suggestions = computed(() =>
-  ownDomains(instancesStore.getInstances)
-    .filter((item) => !scanFor(instancesStore.getInstances, item))
-    .slice(0, 8)
-);
-// A scan the customer already has that covers the typed domain.
-const existingScan = computed(() =>
-  domain.value && !domainError.value
-    ? scanFor(instancesStore.getInstances, domain.value)
-    : undefined
-);
-const scanDomainOf = (inst) => cleanDomains(inst?.config?.domains).join(", ");
-
-const canOrder = computed(() => {
-  if (!selected.value) return false;
-  if (isSsh.value) return !!machine.value;
-  return !!domain.value && !domainError.value;
+  if (n && trialLines.value.length === n) return t("mondoo.start trial");
+  return n > 1 ? t("mondoo.pick.order n", { n }) : t("mondoo.order");
 });
 
 const sp = computed(() => {
@@ -455,7 +594,6 @@ async function fetchPlans(sp) {
   const cacheKey = `${sp}_${userCurrency.value?.code}`;
 
   if (cachedPlans[cacheKey]) {
-    plan.value = plans.value[0]?.uuid;
     return;
   }
   plansLoading.value = true;
@@ -474,7 +612,6 @@ async function fetchPlans(sp) {
     );
 
     cachedPlans[cacheKey] = pool;
-    plan.value = plans.value[0]?.uuid;
   } catch (error) {
     const message = error.response?.data?.message ?? error.message ?? error;
 
@@ -487,30 +624,40 @@ async function fetchPlans(sp) {
 watch(provider, (uuid) => fetchPlans(uuid), { immediate: true });
 watch(userCurrency, () => fetchPlans(provider.value));
 
-function orderClickHandler() {
-  if (!canOrder.value) return;
+// One service per target: the driver scans one domain or one server each.
+function instanceFor(line) {
+  const server = line.kind === "server";
 
-  const instance = {
-    config: isSsh.value
-      ? { instance: machine.value, auto_renew: false }
-      : { domains: [domain.value], auto_renew: false },
-    title: isSsh.value
-      ? `${machineTitle.value} ${t("mondoo.scan title suffix")}`
-      : `${domain.value} ${t("mondoo.title suffix")}`,
-    billing_plan: planItem.value,
-    product: product.value,
+  return {
+    config: server
+      ? { instance: line.value, auto_renew: false }
+      : { domains: [line.value], auto_renew: false },
+    title: server
+      ? `${line.label} ${t("mondoo.scan title suffix")}`
+      : `${line.label} ${t("mondoo.title suffix")}`,
+    billing_plan: line.product.plan,
+    product: line.product.key,
   };
+}
+
+function orderClickHandler() {
+  if (!lines.value.length) return;
 
   if (!authStore.userdata.uuid) {
+    // Only typed domains can be picked before a login: keep them in the link.
+    const domains = lines.value
+      .filter((line) => line.kind === "domain")
+      .map((line) => line.value);
+
     appStore.onLogin.redirect = route.name;
-    appStore.onLogin.redirectQuery = route.query;
+    appStore.onLogin.redirectQuery = { ...route.query, domain: domains.join(",") };
     appStore.onLogin.info = {
       type: "mondoo",
       title:
         showcase.value?.promo?.[locale.value]?.title ??
         showcase.value?.title ??
         "Mondoo",
-      cost: selected.value.price,
+      cost: total.value,
       currency: userCurrency.value.code,
     };
     appStore.onLogin.action = () => {
@@ -521,22 +668,31 @@ function orderClickHandler() {
     return;
   }
 
-  create(instance);
+  create();
 }
 
-async function create(instance) {
+async function create() {
   modal.value.confirmLoading = true;
+  let created = 0;
 
   try {
-    await createInstance(instance, {
-      provider: provider.value,
-      instancesGroupType: "mondoo",
-    });
+    // One after another: each order updates the same service.
+    for (const line of lines.value) {
+      await createInstance(instanceFor(line), {
+        provider: provider.value,
+        instancesGroupType: "mondoo",
+      });
+      created++;
+      await instancesStore.fetch(true);
+    }
     router.push({ path: "/services" });
   } catch (error) {
     const message = error.response?.data?.message ?? error.message ?? error;
 
-    openNotification("error", { message });
+    openNotification("error", {
+      message,
+      description: created ? t("mondoo.pick.partial", { n: created }) : undefined,
+    });
     console.error(error);
   } finally {
     modal.value.confirmLoading = false;
@@ -716,18 +872,6 @@ export default { name: "MondooComponent" };
   font-weight: 700;
 }
 
-.card__step {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--main);
-  color: #fff;
-  font-size: 0.85rem;
-}
-
 .card__hint {
   margin-top: 6px;
   color: var(--gray);
@@ -742,112 +886,14 @@ export default { name: "MondooComponent" };
   color: var(--gray);
 }
 
-.card__alert {
-  margin-top: 12px;
-}
-
-.suggest {
-  margin-top: 14px;
-}
-
-.suggest__label {
-  margin-bottom: 6px;
-  color: var(--gray);
-  font-size: 0.85rem;
-}
-
-.suggest__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.suggest__item {
-  padding: 3px 12px;
-  border: 1px solid var(--border_color, #e5e5e5);
-  border-radius: 14px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
-}
-
-.suggest__item:hover,
-.suggest__item--active {
-  border-color: var(--main);
-}
-
-.suggest__item--active {
-  background: color-mix(in srgb, var(--main) 10%, transparent);
-}
-
 .order__description {
   color: var(--gray);
-}
-
-.product {
-  height: 100%;
-  padding: 14px 16px;
-  border: 2px solid var(--border_color, #e5e5e5);
-  border-radius: 14px;
-  cursor: pointer;
-  transition: border-color 0.2s;
-}
-
-.product--active {
-  border-color: var(--main);
-}
-
-.product__head {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-  justify-content: space-between;
-}
-
-.product__title {
-  font-weight: 600;
-}
-
-.product__limit {
-  margin-top: 2px;
-  color: var(--gray);
-  font-size: 0.9rem;
-}
-
-.product__price {
-  margin-top: 10px;
-  font-size: 1.3rem;
-  font-weight: 700;
-}
-
-.product__period {
-  font-size: 0.9rem;
-  font-weight: 400;
-  color: var(--gray);
-}
-
-.summary__product {
-  color: var(--gray);
-  font-size: 0.9rem;
-}
-
-.summary__target {
-  margin-bottom: 14px;
-  font-size: 1.15rem;
-  font-weight: 600;
-  word-break: break-all;
 }
 
 .summary__price {
   margin-bottom: 14px;
   font-size: 1.6rem;
   font-weight: 700;
-}
-
-.summary__trial {
-  margin-bottom: 14px;
 }
 
 .summary__trial-price {
@@ -922,5 +968,230 @@ export default { name: "MondooComponent" };
   padding-left: 18px;
   color: var(--gray);
   font-size: 0.85rem;
+}
+.group + .group {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border_color, #ececec);
+}
+
+.group__head {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.group__icon {
+  flex: none;
+  margin-top: 3px;
+  color: var(--main);
+  font-size: 20px;
+}
+
+.group__title {
+  font-weight: 600;
+}
+
+.group__hint,
+.group__empty {
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.group__price {
+  flex: none;
+  margin-left: auto;
+  color: var(--gray);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.targets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.target {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border_color, #e5e5e5);
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.target:hover {
+  border-color: var(--main);
+  color: inherit;
+}
+
+.target--on {
+  border-color: var(--main);
+  background: color-mix(in srgb, var(--main) 8%, transparent);
+}
+
+.target--done {
+  border-style: dashed;
+}
+
+.target__mark {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--border_color, #c9c9c9);
+  border-radius: 5px;
+}
+
+.target--on .target__mark {
+  border-color: var(--main);
+  background: var(--main);
+}
+
+.target--on .target__mark::after {
+  position: absolute;
+  top: 1px;
+  left: 5px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  content: "";
+}
+
+.target__mark--done {
+  width: auto;
+  height: auto;
+  border: none;
+  color: var(--success);
+  font-size: 18px;
+}
+
+.target__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.target__name {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.target__sub {
+  color: var(--gray);
+  font-size: 0.8rem;
+}
+
+.target__status {
+  flex: none;
+  color: var(--main);
+  font-size: 0.8rem;
+}
+
+.pick__alert {
+  margin-bottom: 16px;
+}
+
+.add-domain {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.summary__head {
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.summary__empty {
+  margin-bottom: 14px;
+  color: var(--gray);
+}
+
+.summary__lines {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.summary__line {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border_color, #f0f0f0);
+}
+
+.summary__icon {
+  flex: none;
+  color: var(--gray);
+}
+
+.summary__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.summary__free {
+  color: var(--success);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.summary__cost {
+  white-space: nowrap;
+}
+
+.summary__remove {
+  padding: 0 2px;
+  border: none;
+  background: none;
+  color: var(--gray);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.summary__remove:hover {
+  color: var(--err);
+}
+
+.summary__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.summary__total .summary__price,
+.summary__total .summary__trial-price {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.summary__button {
+  margin-top: 14px;
+}
+
+.confirm__list {
+  padding-left: 18px;
 }
 </style>

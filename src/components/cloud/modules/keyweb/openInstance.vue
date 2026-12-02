@@ -4,6 +4,8 @@
     <keyweb-actions :vm="VM" />
 
     <div class="Fcloud__info">
+      <!-- The server's security: its Mondoo scan, or an offer of one. -->
+      <slot name="security" />
       <div class="Fcloud__info-header">
         <div class="Fcloud__info-title">
           {{ $t("Information") }}

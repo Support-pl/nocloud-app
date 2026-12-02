@@ -160,3 +160,34 @@ export function mondooShowcase(showcases, providers) {
       showcase.items?.some(({ servicesProvider }) => mondoo.has(servicesProvider))
   );
 }
+
+const gone = (inst) => ["DELETED", "DELETING"].includes(inst.state?.state);
+
+// The customer's servers with us that a scan can reach over SSH: VDS and
+// dedicated servers (proxmox is listed as ione). A server of another
+// provider is not one: the scan only takes a server the account has here.
+const serverTypes = ["ione", "ovh", "keyweb"];
+
+export function ownServers(instances) {
+  return (instances ?? [])
+    .filter(
+      (inst) =>
+        serverTypes.includes(inst.type) &&
+        !gone(inst) &&
+        !["INIT", "PENDING"].includes(inst.state?.state)
+    )
+    .map((inst) => ({
+      uuid: inst.uuid,
+      title: inst.title,
+      ip: inst.state?.meta?.networking?.public?.[0] ?? "",
+    }));
+}
+
+// The Mondoo scan of a server (its instance uuid), if the account has one.
+export function serverScan(instances, uuid) {
+  if (!uuid) return undefined;
+  return (instances ?? []).find(
+    (inst) =>
+      inst.type === "mondoo" && !gone(inst) && inst.config?.instance === uuid
+  );
+}
