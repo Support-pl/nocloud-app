@@ -33,6 +33,7 @@
         <template v-if="summary.synced_at">
           · {{ $t("mondoo.card.checked", { date: dateTime(+summary.synced_at, $i18n.locale) }) }}
         </template>
+        <template v-if="reading">· {{ $t("mondoo.card.updating") }}</template>
       </div>
 
       <template v-if="mode === 'pending'">
@@ -144,7 +145,7 @@
 </template>
 
 <script setup>
-import { computed, defineAsyncComponent, onMounted, ref, watch } from "vue";
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
 import { useI18n } from "vue-i18n";
 import api from "@/api.js";
@@ -203,20 +204,47 @@ const liveSummary = ref(null);
 const summary = computed(
   () => liveSummary.value ?? scan.value?.data?.summary ?? {}
 );
-async function loadSummary() {
-  liveSummary.value = null;
-  if (!scan.value?.uuid) return;
+// What a scan changed in the findings is read when somebody looks, and a
+// view waits a few seconds for it. A read that takes longer goes on behind
+// the answer, which says so (refreshing): ask again until it is through.
+const reading = ref(false);
+// An ask waits up to 10 seconds on the other side, so this is a few minutes.
+const maxAsks = 12;
+let asks = 0;
+let askTimer;
+let unmounted = false;
+async function loadSummary(again = false) {
+  clearTimeout(askTimer);
+  const uuid = scan.value?.uuid;
+  if (!again) {
+    liveSummary.value = null;
+    // Until the live summary comes, the copy in the instance's data tells
+    // whether there is anything to read.
+    reading.value = !!uuid && +scan.value?.data?.summary?.stale_assets > 0;
+    asks = 0;
+  }
+  if (!uuid) return;
   try {
-    const { meta } = await api.instances.action({
-      uuid: scan.value.uuid,
-      action: "summary",
-    });
+    const { meta } = await api.instances.action({ uuid, action: "summary" });
+    if (unmounted || uuid !== scan.value?.uuid) return;
     liveSummary.value = meta ?? null;
+    reading.value = !!meta?.refreshing && ++asks < maxAsks;
+    clearTimeout(askTimer);
+    if (reading.value) {
+      askTimer = setTimeout(() => loadSummary(true), 2000);
+    } else if (again) {
+      loadTop();
+    }
   } catch {
     // the copy in the instance's data will do
+    reading.value = false;
   }
 }
-watch(() => scan.value?.uuid, loadSummary, { immediate: true });
+watch(() => scan.value?.uuid, () => loadSummary(), { immediate: true });
+onBeforeUnmount(() => {
+  unmounted = true;
+  clearTimeout(askTimer);
+});
 
 const grade = computed(() => {
   if (summary.value.grade) {
