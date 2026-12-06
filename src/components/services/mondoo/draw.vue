@@ -72,6 +72,13 @@
           <span>{{ $t("mondoo.last scan") }}: {{ syncedAt }}</span>
           <span v-if="summary.assets > 1">{{ $t("mondoo.hosts count", { n: summary.assets }) }}</span>
         </div>
+        <div v-if="reading" class="hero__fresh">
+          <a-spin size="small" />
+          {{ $t("mondoo.updating") }}
+        </div>
+        <div v-else-if="staleHosts" class="hero__fresh">
+          {{ $t("mondoo.stale hosts", { n: staleHosts }) }}
+        </div>
       </div>
 
       <div v-if="canScan" class="hero__actions">
@@ -341,7 +348,11 @@ function watchFix() {
     }
   }, 5000);
 }
-onBeforeUnmount(() => clearInterval(fixTimer));
+onBeforeUnmount(() => {
+  unmounted = true;
+  clearInterval(fixTimer);
+  clearTimeout(askTimer);
+});
 const worst = computed(() => {
   if (summary.value.grade) {
     return { grade: summary.value.grade, score: summary.value.score };
@@ -445,17 +456,45 @@ async function load() {
   }
 }
 
-async function loadCounts() {
+// What a scan changed in a host's findings is read when somebody looks, and
+// a view waits a few seconds for it. A read that takes longer goes on behind
+// the answer, which says so (refreshing): ask again until it is through, then
+// show what it brought. Hosts that could not be read this time are counted
+// in stale_assets.
+const reading = ref(false);
+const staleHosts = computed(() => +liveSummary.value?.stale_assets || 0);
+// An ask waits up to 10 seconds on the other side, so this is a few minutes.
+const maxAsks = 12;
+let asks = 0;
+let askTimer;
+let unmounted = false;
+
+async function loadCounts(again = false) {
+  clearTimeout(askTimer);
+  if (!again) asks = 0;
+  // Until the live summary comes, the copy in the instance's data tells
+  // whether there is anything to read.
+  if (!liveSummary.value) reading.value = +data.value.summary?.stale_assets > 0;
   try {
     const [meta, live] = await Promise.all([
       invoke("assets", { limit: 1 }),
       invoke("summary"),
     ]);
+    if (unmounted) return;
 
     assets.total = +meta.total || 0;
     liveSummary.value = live;
+    reading.value = !!live.refreshing && ++asks < maxAsks;
+    clearTimeout(askTimer);
+    if (reading.value) {
+      askTimer = setTimeout(() => loadCounts(true), 2000);
+    } else if (again) {
+      load();
+      refreshKey.value++;
+    }
   } catch {
     // the table's own load reports errors
+    reading.value = false;
   } finally {
     countsLoaded.value = true;
   }
@@ -497,7 +536,7 @@ watch(tab, () => {
   else load();
 });
 watch(page, load);
-onMounted(loadCounts);
+onMounted(() => loadCounts());
 </script>
 
 <script>
@@ -602,6 +641,15 @@ export default { name: "MondooDraw" };
   flex-wrap: wrap;
   gap: 4px 16px;
   margin-top: 6px;
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.hero__fresh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
   color: var(--gray);
   font-size: 0.9rem;
 }
