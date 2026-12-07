@@ -33,7 +33,7 @@
     </template>
 
     <div class="finding__title">{{ $t("mondoo.details.fix") }}</div>
-    <div v-if="details.ansible_fix && details.can_fix" class="finding__fix">
+    <div v-if="!preset && details.ansible_fix && details.can_fix" class="finding__fix">
       <a-button type="primary" :disabled="fixRequested" :loading="fixing" @click="confirmFix = true">
         {{ $t("mondoo.fix.button") }}
       </a-button>
@@ -93,8 +93,10 @@ import MondooLoginForm from "./loginForm.vue";
 import { emptyLogin, loginParams } from "./shared.js";
 
 const props = defineProps({
-  uuid: { type: String, required: true },
+  uuid: { type: String, default: "" },
   mrn: { type: String, required: true },
+  // The finding itself, from a sample report: nothing is loaded.
+  preset: { type: Object, default: null },
   rating: { type: String, default: "" },
   state: { type: String, default: "" },
   namespace: { type: String, default: "" },
@@ -183,6 +185,11 @@ const facts = computed(() => {
 });
 
 onMounted(async () => {
+  if (props.preset) {
+    details.value = props.preset;
+    loading.value = false;
+    return;
+  }
   try {
     const { meta = {} } = await api.instances.action({
       uuid: props.uuid,

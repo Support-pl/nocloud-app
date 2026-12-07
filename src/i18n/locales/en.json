@@ -2043,7 +2043,7 @@
       "machine placeholder": "Choose one of your servers",
       "machine hint": "The server is checked over SSH from our scanner. Nothing is installed on it.",
       "no machines": "You have no servers to scan yet",
-      "scan title suffix": "SSH scanning",
+      "scan title suffix": "server check (SSH)",
       "scan failed": "The last scan failed",
       "search": "Title or CVE",
       "choose plan": "Choose a plan",
@@ -2059,7 +2059,7 @@
       "trial confirm": "The first {n} days are free if this account has not used its free trial yet. Otherwise an invoice is issued for the first period.",
       "start trial": "Start free trial",
       "order": "Order",
-      "title suffix": "domain scanning",
+      "title suffix": "domain check",
       "unavailable": "This service is not available right now",
       "hosts": "Hosts",
       "open findings": "Open findings",
@@ -2108,8 +2108,8 @@
         "type": "Type"
       },
       "kind": {
-        "attack_surface": "Domain security scan",
-        "ssh": "Server security scan"
+        "attack_surface": "Domain check (no SSH access)",
+        "ssh": "Server check (with SSH access)"
       },
       "verdict": {
         "A": "Excellent protection",
@@ -2191,9 +2191,9 @@
       "pick": {
         "title": "What to check",
         "subtitle": "We check websites from the outside, as an attacker would, and servers from the inside over SSH. Nothing to install.",
-        "servers": "Servers",
+        "servers": "Server check (with SSH access)",
         "servers hint": "From the inside over SSH: vulnerable packages, system and access settings",
-        "domains": "Domains",
+        "domains": "Domain check (no SSH access)",
         "domains hint": "From the outside: open ports, certificates, mail. Subdomains too",
         "login for servers": "Log in to pick your servers",
         "scanning": "Already checked",
@@ -2209,27 +2209,48 @@
         "no server product": "Server checks are not on sale yet: only domains can be checked."
       },
       "card": {
-        "server": "Server security",
-        "domain": "Domain security",
+        "server": "Server check (with SSH access)",
+        "domain": "Domain check (no SSH access)",
         "checked": "checked {date}",
         "open": "Details",
         "found": "Issues found",
         "pending text": "This usually takes 10–30 minutes. The result will show here.",
         "clean server": "No vulnerable packages or risky settings found. We keep checking and will tell you if something turns up.",
         "clean domain": "All good from the outside: certificates, mail and exposed services. We keep checking.",
-        "offer server": "How secure is this server?",
-        "offer server text": "We check it from the inside over SSH: vulnerable packages, SSH and system settings, and show what to fix and how. Nothing to install.",
-        "offer domain": "How secure is this website?",
-        "offer domain text": "We look at it from the outside, as an attacker would: open ports, certificates, mail, forgotten subdomains, and show what to fix.",
+        "offer server": "This server has never been checked for vulnerabilities",
+        "offer server text": "Bots scan every address on the internet around the clock and try to guess SSH passwords. Find out what they could find on your server before they do.",
+        "offer domain": "This site has never been checked for vulnerabilities",
+        "offer domain text": "Attackers automatically look for open ports, weak certificates and forgotten subdomains. Find out what they could find before they do.",
         "explain": {
           "CRITICAL": "Fix critical issues right away: they can be used to break in.",
           "HIGH": "Fix high ones soon: they are a real risk of a break-in.",
           "MEDIUM": "Medium ones are not urgent but weaken protection. Fix them when you can.",
           "LOW": "Only minor things left: they barely affect security."
+        },
+        "unchecked": "Not checked",
+        "offer button": "Check now",
+        "threat": {
+          "server": {
+            "1": "SSH password guessing",
+            "2": "Vulnerable packages",
+            "3": "Insecure settings"
+          },
+          "domain": {
+            "1": "Emails forged in your name",
+            "2": "Open ports",
+            "3": "Forgotten subdomains"
+          }
         }
       },
       "no results": "No results yet",
-      "no results text": "The check ran, but its data has not come in yet. It usually shows up within minutes. If it stays empty, run the check again."
+      "no results text": "The check ran, but its data has not come in yet. It usually shows up within minutes. If it stays empty, run the check again.",
+      "daily": "Checked automatically once a day",
+      "sample": {
+        "title": "A real report",
+        "subtitle": "This is a real report from one of our checks, uncut. Click any finding to read why it is dangerous and how to fix it step by step.",
+        "domain": "Domain check",
+        "server": "Server check (SSH)"
+      }
     }
   }
 }

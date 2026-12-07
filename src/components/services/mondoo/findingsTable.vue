@@ -31,6 +31,7 @@
       <mondoo-finding-details
         :uuid="uuid"
         :mrn="record.mrn"
+        :preset="sample?.details?.[record.mrn] ?? null"
         :rating="rating"
         :state="state"
         :namespace="namespace"
@@ -49,7 +50,10 @@ import MondooFindingDetails from "./findingDetails.vue";
 import { ratingColor, shortDate } from "./shared.js";
 
 const props = defineProps({
-  uuid: { type: String, required: true },
+  // Empty for a sample report.
+  uuid: { type: String, default: "" },
+  // A saved report ({ items, details }) shown instead of a live one.
+  sample: { type: Object, default: null },
   rating: { type: String, default: "" },
   state: { type: String, default: "" },
   // Limits the list to one domain namespace; all of them when empty.
@@ -92,7 +96,25 @@ const pagination = computed(() => ({
   hideOnSinglePage: true,
 }));
 
+// A sample is filtered and paged here; the first finding is open, to show
+// what an explanation looks like.
+function loadSample() {
+  const search = props.search.trim().toLowerCase();
+  const found = (props.sample.items ?? []).filter(
+    (item) =>
+      (!props.rating || item.rating === props.rating) &&
+      (!search || `${item.title} ${item.id ?? ""}`.toLowerCase().includes(search))
+  );
+  const from = (page.value - 1) * props.pageSize;
+
+  items.value = found.slice(from, from + props.pageSize);
+  expanded.value = page.value === 1 && items.value[0] ? [items.value[0].mrn] : [];
+  total.value = found.length;
+  emit("total", total.value);
+}
+
 async function load() {
+  if (props.sample) return loadSample();
   loading.value = true;
   try {
     const { meta = {} } = await api.instances.action({
@@ -120,6 +142,7 @@ async function load() {
 }
 
 watch(page, load);
+watch(() => props.sample, () => (page.value !== 1 ? (page.value = 1) : load()));
 watch(() => props.refreshKey, load);
 watch(
   () => [props.rating, props.state, props.namespace, props.search],
