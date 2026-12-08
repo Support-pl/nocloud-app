@@ -311,6 +311,7 @@ function nextStep() {
     activeKey.value = panelsKeys.value.find(
       (key) => cloudStore.validationPanels[key]
     );
+    cloudStore.revealErrors++;
   }
 }
 

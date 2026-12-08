@@ -1,4 +1,4 @@
-import { watch } from "vue";
+import { nextTick, watch } from "vue";
 import { storeToRefs } from "pinia";
 import { useCloudStore } from "@/stores/cloud.js";
 
@@ -10,8 +10,20 @@ import { useCloudStore } from "@/stores/cloud.js";
 //
 // activeRules() returns the rules that apply right now, since some fields are
 // only rendered for logged in users and an unrendered field must not be checked.
-function usePanelValidity(panel, activeRules, sources) {
-  const { validationPanels } = storeToRefs(useCloudStore());
+//
+// Field errors only show once a field's own trigger fires, so a field the user
+// never touched stays plain. formRef lets the "next" button reveal them: when it
+// finds an invalid panel it bumps revealErrors and the form validates itself.
+function usePanelValidity(panel, activeRules, sources, formRef) {
+  const { validationPanels, revealErrors } = storeToRefs(useCloudStore());
+
+  watch(revealErrors, async () => {
+    if (!validationPanels.value[panel]) return;
+
+    // wait for the panel the button just opened to render
+    await nextTick();
+    formRef?.value?.validate().catch(() => {});
+  });
   let lastRun = 0;
 
   watch(

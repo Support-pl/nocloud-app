@@ -124,7 +124,7 @@ watch(
 );
 if (props.productSize) setImages();
 
-usePanelValidity("os", () => rules, [activeKey, authData]);
+usePanelValidity("os", () => rules, [activeKey, authData], ovhVpsForm);
 
 // the plan holds one product per billing period, keyed "<duration> <planCode>"
 function durationMode(duration) {
