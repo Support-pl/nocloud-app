@@ -42,6 +42,32 @@ function useVpsAvailability() {
     plans.value = result;
   }
 
+  // the last word before an order is placed: the page may have shown its stock
+  // for a long while, so ask OVH again past the cache. Unknown means orderable,
+  // as above. Out of stock also greys the tariff out on the page.
+  async function checkOrderable(sp, datacenter, planCode, osName) {
+    if (!sp || !datacenter || !planCode) return true;
+
+    try {
+      const { meta } = await api.servicesProviders.action({
+        uuid: sp,
+        action: "get_vps_availability",
+        params: { datacenter, planCodes: [planCode] },
+      });
+      const fresh = meta?.plans?.[planCode];
+
+      if (!fresh) return true;
+
+      plans.value = { ...plans.value, [planCode]: fresh };
+      cache.clear();
+    } catch (error) {
+      console.error(error);
+      return true;
+    }
+
+    return isCodeOrderable(planCode) && isOsAvailable(planCode, osName);
+  }
+
   function isPlanAvailable(planCode) {
     return plans.value[planCode]?.available !== false;
   }
@@ -98,6 +124,7 @@ function useVpsAvailability() {
     isOsAvailable,
     hasOrderableOs,
     isCodeOrderable,
+    checkOrderable,
   };
 }
 

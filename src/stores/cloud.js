@@ -42,6 +42,9 @@ export const useCloudStore = defineStore("cloud", () => {
   });
 
   const validationPanels = reactive({});
+  // bumped when the user presses "next" while a panel is still invalid: the
+  // panels listen for it and run their form's validate() to show field errors
+  const revealErrors = ref(0);
 
   const deployMessage = i18n.t("VM created successfully");
 
@@ -293,6 +296,7 @@ export const useCloudStore = defineStore("cloud", () => {
     locations,
 
     validationPanels,
+    revealErrors,
 
     createOrder,
     $reset: () => {

@@ -70,6 +70,7 @@
         </div>
         <div class="hero__meta">
           <span>{{ $t("mondoo.last scan") }}: {{ syncedAt }}</span>
+          <span v-if="!isSsh">{{ $t("mondoo.daily") }}</span>
           <span v-if="summary.assets > 1">{{ $t("mondoo.hosts count", { n: summary.assets }) }}</span>
         </div>
         <div v-if="reading" class="hero__fresh">
@@ -407,8 +408,13 @@ const trialActive = computed(
   () => +props.service.config?.trial_ends * 1000 > Date.now()
 );
 // An imported integration is read-only for the driver.
+// Only a server scan is run by hand. A domain is checked once a day on its
+// own, so a button there would promise more than it gives.
 const canScan = computed(
-  () => !data.value.imported && props.service.state?.state === "RUNNING"
+  () =>
+    isSsh.value &&
+    !data.value.imported &&
+    props.service.state?.state === "RUNNING"
 );
 
 const assetColumns = computed(() => [

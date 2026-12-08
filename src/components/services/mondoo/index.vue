@@ -218,26 +218,11 @@
               <div class="summary__note">{{ $t("mondoo.landing.cancel note") }}</div>
             </section>
 
-            <section class="card sample">
-              <div class="sample__label">{{ $t("mondoo.landing.sample") }}</div>
-              <div class="sample__head">
-                <div class="sample__grade">B</div>
-                <div>
-                  <div class="sample__domain">example.com</div>
-                  <div class="sample__verdict">{{ $t("mondoo.verdict.B") }} · {{ $t("mondoo.score", { n: 78 }) }}</div>
-                </div>
-              </div>
-              <div class="sample__bar">
-                <span v-for="part in sample" :key="part.key" :style="{ flexGrow: part.n, background: part.color }" />
-              </div>
-              <ul class="sample__list">
-                <li v-for="key in sampleFindings" :key="key">
-                  {{ $t(`mondoo.landing.sample findings.${key}`) }}
-                </li>
-              </ul>
-            </section>
           </aside>
         </div>
+
+        <!-- A real report, so the customer sees what they will get. -->
+        <mondoo-sample-report :prefer="samplePrefer" class="order__sample" />
 
         <a-modal
           :title="$t('Confirm')"
@@ -286,7 +271,6 @@ import {
   ownDomains,
   ownServers,
   periodLabel,
-  ratings,
   scanFor,
   serverScan,
   trialGroup,
@@ -341,12 +325,7 @@ const sshFeatures = [
   { key: "schedule", icon: timeIcon },
 ];
 
-// The made-up report beside the order button, to show what one looks like.
-const sampleCounts = { HIGH: 2, MEDIUM: 5, LOW: 3, NONE: 2 };
-const sample = ratings
-  .filter(({ key }) => sampleCounts[key])
-  .map(({ key, color }) => ({ key, color, n: sampleCounts[key] }));
-const sampleFindings = ["dmarc", "hsts", "dnssec"];
+const MondooSampleReport = defineAsyncComponent(() => import("./sampleReport.vue"));
 
 const router = useRouter();
 const route = useRoute();
@@ -427,6 +406,10 @@ const products = computed(() =>
 // each picked target becomes its own service.
 const domainProduct = computed(() => products.value.find((p) => !p.isSsh));
 const serverProduct = computed(() => products.value.find((p) => p.isSsh));
+// The sample opens on the kind of check the customer came for.
+const samplePrefer = computed(() =>
+  serverProduct.value && (!domainProduct.value || route.query.instance) ? "server" : "domain"
+);
 const productOf = (kind) =>
   kind === "server" ? serverProduct.value : domainProduct.value;
 
@@ -509,15 +492,28 @@ cleanDomains(String(route.query.domain ?? "").split(","))
   .forEach(pickDomain);
 if (route.query.instance) toggle("server", String(route.query.instance));
 
-// A free trial is once per account and kind (its group). Only instances still
-// listed are known here; billing has the final word and issues an invoice
-// for an order whose trial was already used.
-function trialUsed(item) {
-  const group = trialGroup(item, item.plan);
+// A product's free trial is counted, as billing counts it, per account
+// (scope "account", the default) or per target (scope "config:<key>": one
+// trial per domain, or per server, whoever orders it). Only this account's
+// instances are known here; billing has the final word and issues an
+// invoice for an order whose trial was already used.
+const trialScope = (product) => product?.meta?.trial?.scope || "account";
+const trialKey = (product) =>
+  trialScope(product).startsWith("config:")
+    ? trialScope(product).slice("config:".length)
+    : "";
+const sameTrial = (inst, product) =>
+  inst.config?.trial_ends &&
+  trialGroup(inst.billingPlan?.products?.[inst.product], inst.billingPlan) ===
+    trialGroup(product, product.plan);
+
+function trialUsed(product, value) {
+  const key = trialKey(product);
+
   return instancesStore.getInstances.some(
     (inst) =>
-      inst.config?.trial_ends &&
-      trialGroup(inst.billingPlan?.products?.[inst.product], inst.billingPlan) === group
+      sameTrial(inst, product) &&
+      (!key || String(inst.config?.[key] ?? "").toLowerCase() === value)
   );
 }
 
@@ -540,13 +536,17 @@ const lines = computed(() => {
       );
   }
 
-  // Only the first of each trial group gets the trial.
+  // A trial per account goes to the first target of its group only; a trial
+  // per target goes to each target that has not had one.
   const trialTaken = new Set();
   return result.map((line) => {
     const product = productOf(line.kind);
+    const perTarget = !!trialKey(product);
     const group = trialGroup(product, product.plan);
     const trial =
-      !!product.trialDays && !trialUsed(product) && !trialTaken.has(group);
+      !!product.trialDays &&
+      !trialUsed(product, line.value) &&
+      (perTarget || !trialTaken.has(group));
 
     if (trial) trialTaken.add(group);
     return { ...line, key: keyOf(line.kind, line.value), product, trial };
@@ -631,7 +631,9 @@ function instanceFor(line) {
   return {
     config: server
       ? { instance: line.value, auto_renew: false }
-      : { domains: [line.value], auto_renew: false },
+      : // domain repeats the one domain as a plain value: billing ties a
+        // per-domain free trial to it (trial scope "config:domain").
+        { domains: [line.value], domain: line.value, auto_renew: false },
     title: server
       ? `${line.label} ${t("mondoo.scan title suffix")}`
       : `${line.label} ${t("mondoo.title suffix")}`,
@@ -913,61 +915,8 @@ export default { name: "MondooComponent" };
   text-align: center;
 }
 
-.sample__label {
-  margin-bottom: 10px;
-  color: var(--gray);
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.sample__head {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-
-.sample__grade {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 3px solid #689f38;
-  border-radius: 50%;
-  color: #689f38;
-  font-size: 1.3rem;
-  font-weight: 800;
-}
-
-.sample__domain {
-  font-weight: 600;
-}
-
-.sample__verdict {
-  color: var(--gray);
-  font-size: 0.85rem;
-}
-
-.sample__bar {
-  display: flex;
-  gap: 3px;
-  height: 8px;
-  margin: 14px 0 10px;
-  overflow: hidden;
-  border-radius: 4px;
-}
-
-.sample__bar span {
-  flex-basis: 0;
-}
-
-.sample__list {
-  margin: 0;
-  padding-left: 18px;
-  color: var(--gray);
-  font-size: 0.85rem;
+.order__sample {
+  margin-top: 16px;
 }
 .group + .group {
   margin-top: 22px;
