@@ -12,6 +12,7 @@
         block
         type="primary"
         shape="round"
+        :disabled="nextButtonOptions.disabled"
         @click="nextButtonOptions.onClick"
       >
         {{ capitalize($t("next")) }}

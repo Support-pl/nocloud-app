@@ -116,8 +116,11 @@ const modalOptions = computed(() => {
     okProps: { disabled: isWeakPass },
     onOk: async () => {
       modal.confirmLoading = true;
-      await props.createOrder();
+      const result = await props.createOrder();
       modal.confirmLoading = false;
+
+      // the order was refused (e.g. out of stock): nothing left to confirm
+      if (result === false) modal.confirmCreate = false;
     },
     onCancel: () => {
       modal.confirmCreate = false;
@@ -171,6 +174,8 @@ const createButtonOptions = computed(() => {
 });
 
 const nextButtonOptions = computed(() => ({
+  // an out-of-stock tariff cannot be ordered, so there is no next step to it
+  disabled: isOutOfStock.value,
   visible:
     activeKey.value !== props.panels.at(-1) ||
     Object.keys(validationPanels.value).some(

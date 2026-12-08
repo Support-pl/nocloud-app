@@ -10,6 +10,27 @@ import { useCloudStore } from "@/stores/cloud.js";
 // ponytail: module-level state, both the plan and the os panel read the same slice
 const plans = ref({});
 const cache = new Map();
+// OVH stock moves during a session: an answer older than this is asked again,
+// so a tab left open does not keep selling a tariff that has run out since
+const CACHE_TTL = 2 * 60 * 1000;
+let lastRequest = 0;
+
+async function requestAvailability(sp, datacenter, planCodes) {
+  try {
+    const { meta } = await api.servicesProviders.action({
+      uuid: sp,
+      action: "get_vps_availability",
+      params: { datacenter, planCodes },
+    });
+
+    return meta?.plans ?? {};
+  } catch (error) {
+    // no answer means no greying: an unknown planCode, an expired token or a
+    // sulking OVH must never block an order that would actually go through
+    console.error(error);
+    return {};
+  }
+}
 
 function useVpsAvailability() {
   async function fetchAvailability(sp, datacenter, planCodes) {
@@ -18,28 +39,38 @@ function useVpsAvailability() {
     if (!useAuthStore().isLogged) return;
 
     const key = `${sp}|${datacenter}|${planCodes.join(",")}`;
-    if (cache.has(key)) {
-      plans.value = cache.get(key);
+    const cached = cache.get(key);
+    const request = ++lastRequest;
+
+    if (cached && Date.now() - cached.at < CACHE_TTL) {
+      plans.value = cached.plans;
       return;
     }
 
-    let result = {};
-    try {
-      const { meta } = await api.servicesProviders.action({
-        uuid: sp,
-        action: "get_vps_availability",
-        params: { datacenter, planCodes },
-      });
+    // the previous datacenter's stock must not stand in for this one while
+    // the answer is on its way
+    plans.value = {};
 
-      result = meta?.plans ?? {};
-    } catch (error) {
-      // no answer means no greying: an unknown planCode, an expired token or a
-      // sulking OVH must never block an order that would actually go through
-      console.error(error);
-    }
+    const result = await requestAvailability(sp, datacenter, planCodes);
 
-    cache.set(key, result);
-    plans.value = result;
+    cache.set(key, { plans: result, at: Date.now() });
+    // a datacenter picked after this request started owns the slice now
+    if (request === lastRequest) plans.value = result;
+  }
+
+  // the last word before an order is placed: asks OVH again, bypassing the
+  // cache, and greys the tariff out on the page if it has run out meanwhile
+  async function checkOrderable(sp, datacenter, planCode, osName) {
+    if (!sp || !datacenter || !planCode) return true;
+
+    const fresh = await requestAvailability(sp, datacenter, [planCode]);
+
+    if (!fresh[planCode]) return true;
+
+    plans.value = { ...plans.value, [planCode]: fresh[planCode] };
+    cache.clear();
+
+    return isCodeOrderable(planCode) && isOsAvailable(planCode, osName);
   }
 
   function isPlanAvailable(planCode) {
@@ -98,6 +129,7 @@ function useVpsAvailability() {
     isOsAvailable,
     hasOrderableOs,
     isCodeOrderable,
+    checkOrderable,
   };
 }
 

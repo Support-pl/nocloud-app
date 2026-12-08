@@ -181,8 +181,9 @@
 </template>
 
 <script setup>
-import { computed, inject, toRefs, ref } from "vue";
+import { capitalize, computed, inject, toRefs, ref } from "vue";
 import { useI18n } from "vue-i18n";
+import { message } from "ant-design-vue";
 import { EditorContainer } from "nocloud-ui";
 
 import { useCloudStore } from "@/stores/cloud.js";
@@ -218,7 +219,7 @@ const [product] = inject("useProduct", () => [])();
 const [options] = inject("useOptions", () => [])();
 const [priceOVH] = inject("usePriceOVH", () => [])();
 
-const { isCodeOrderable } = useVpsAvailability();
+const { isCodeOrderable, checkOrderable } = useVpsAvailability();
 
 // OVH stock: the picked tariff is either out of stock itself or has no image
 // (neither linux nor windows) that can be delivered here
@@ -317,6 +318,23 @@ async function createOrder() {
   const price = startPrice.value;
 
   if (checkPayg(instance) && !checkBalance(price)) return;
+
+  // the page may have been showing stock for minutes: ask OVH once more, so a
+  // tariff that ran out in the meantime is not ordered
+  if (cloudStore.plan?.type === "ovh vps") {
+    const isOrderable = await checkOrderable(
+      cloudStore.provider?.uuid,
+      options.config.configuration?.vps_datacenter,
+      options.config.planCode,
+      options.os.name,
+    );
+
+    if (!isOrderable) {
+      message.error(capitalize(i18n.t("Temporarily out of stock")));
+      return false;
+    }
+  }
+
   await cloudStore.createOrder(options, product);
 }
 </script>
@@ -330,7 +348,7 @@ export default { name: "CalculatorBlock" };
   font-size: 22px;
   font-weight: 600;
   text-align: center;
-  color: var(--gray);
+  color: var(--err);
 }
 
 .price__spin {
