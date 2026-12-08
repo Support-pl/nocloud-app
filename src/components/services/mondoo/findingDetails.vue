@@ -59,8 +59,11 @@
 
     <!-- eslint-disable-next-line vue/no-v-html -->
     <div v-if="details.remediation" class="finding__text" v-html="render(details.remediation)" />
+    <div v-else-if="details.details_loading" class="finding__text finding__text--muted">
+      <a-spin size="small" /> {{ $t("mondoo.details.loading") }}
+    </div>
     <div v-else class="finding__text finding__text--muted">
-      {{ $t("mondoo.details.no fix") }}
+      {{ details.details_error ? $t("mondoo.details.unavailable") : $t("mondoo.details.no fix") }}
     </div>
 
     <a-collapse v-if="details.audit" ghost class="finding__audit">
@@ -85,7 +88,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { message } from "ant-design-vue";
 import markdown from "markdown-it";
 import api from "@/api.js";
@@ -184,12 +187,12 @@ const facts = computed(() => {
   return out;
 });
 
-onMounted(async () => {
-  if (props.preset) {
-    details.value = props.preset;
-    loading.value = false;
-    return;
-  }
+// What a finding means and how to fix it is fetched the first time somebody
+// opens it. When that takes long the answer says so, and is asked for again.
+let retryTimer = null;
+let retries = 0;
+
+async function load() {
   try {
     const { meta = {} } = await api.instances.action({
       uuid: props.uuid,
@@ -203,12 +206,27 @@ onMounted(async () => {
     });
 
     details.value = meta;
+    if (meta.details_loading && retries++ < 12) {
+      retryTimer = setTimeout(load, 5000);
+    }
   } catch (error) {
     message.error(error.response?.data?.message ?? error.message ?? error);
   } finally {
     loading.value = false;
   }
+}
+
+onMounted(() => {
+  // a sample report brings its finding along: nothing to load
+  if (props.preset) {
+    details.value = props.preset;
+    loading.value = false;
+    return;
+  }
+
+  load();
 });
+onBeforeUnmount(() => clearTimeout(retryTimer));
 </script>
 
 <script>
