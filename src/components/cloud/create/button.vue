@@ -55,7 +55,14 @@
 </template>
 
 <script setup>
-import { defineAsyncComponent, computed, reactive, inject, toRefs } from "vue";
+import {
+  capitalize,
+  defineAsyncComponent,
+  computed,
+  reactive,
+  inject,
+  toRefs,
+} from "vue";
 import { useRouter } from "vue-router";
 import { useAppStore } from "@/stores/app.js";
 
@@ -98,7 +105,7 @@ const {
 } = toRefs(cloudStore);
 const currenciesStore = useCurrenciesStore();
 const { addToClipboard } = useClipboard();
-const { locale } = useI18n();
+const { locale, t } = useI18n();
 const spStore = useSpStore();
 const { isCodeOrderable, isOsAvailable } = useVpsAvailability();
 
@@ -143,6 +150,7 @@ const isOutOfStock = computed(() => {
 const createButtonOptions = computed(() => {
   const result = {
     disabled: true,
+    label: outOfStockLabel.value,
     onClick: () => {
       if (isLogged.value) modal.confirmCreate = true;
       else availableLogin("login");
@@ -173,9 +181,15 @@ const createButtonOptions = computed(() => {
   return result;
 });
 
+// an out-of-stock tariff cannot be ordered: the button says so and stays shut,
+// whether it is "next" or "create"
+const outOfStockLabel = computed(() =>
+  isOutOfStock.value ? capitalize(t("Temporarily out of stock")) : undefined,
+);
+
 const nextButtonOptions = computed(() => ({
-  // an out-of-stock tariff cannot be ordered, so there is no next step to it
   disabled: isOutOfStock.value,
+  label: outOfStockLabel.value,
   visible:
     activeKey.value !== props.panels.at(-1) ||
     Object.keys(validationPanels.value).some(

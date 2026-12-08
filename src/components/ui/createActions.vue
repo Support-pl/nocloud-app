@@ -13,9 +13,10 @@
         type="primary"
         shape="round"
         :disabled="nextButtonOptions.disabled"
+        :class="{ 'create-actions__out-of-stock': nextButtonOptions.label }"
         @click="nextButtonOptions.onClick"
       >
-        {{ capitalize($t("next")) }}
+        {{ nextButtonOptions.label ?? capitalize($t("next")) }}
       </a-button>
 
       <a-button
@@ -24,9 +25,10 @@
         type="primary"
         shape="round"
         :disabled="createButtonOptions.disabled"
+        :class="{ 'create-actions__out-of-stock': createButtonOptions.label }"
         @click="createButtonOptions.onClick"
       >
-        {{ $t("Create") }}
+        {{ createButtonOptions.label ?? $t("Create") }}
       </a-button>
 
       <a-modal
@@ -63,3 +65,13 @@ const { modalOptions, createButtonOptions, nextButtonOptions } = toRefs(props);
 <script>
 export default { name: "CreateActions" };
 </script>
+
+<style scoped>
+/* the only place "out of stock" is shown: red, even though it is disabled */
+.create-actions__out-of-stock.ant-btn:disabled {
+  color: var(--err);
+  border-color: var(--err);
+  background: transparent;
+  font-weight: 600;
+}
+</style>

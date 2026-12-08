@@ -156,12 +156,6 @@
       </transition>
     </a-row>
 
-    <a-row v-if="isOutOfStock" justify="center" style="margin-top: 10px">
-      <a-col class="price__out-of-stock">
-        {{ capitalize($t("Temporarily out of stock")) }}
-      </a-col>
-    </a-row>
-
     <promocode-menu
       :is-flavors-loading="isFlavorsLoading"
       :plan-id="cloudStore.planId"
@@ -219,16 +213,7 @@ const [product] = inject("useProduct", () => [])();
 const [options] = inject("useOptions", () => [])();
 const [priceOVH] = inject("usePriceOVH", () => [])();
 
-const { isCodeOrderable, checkOrderable } = useVpsAvailability();
-
-// OVH stock: the picked tariff is either out of stock itself or has no image
-// (neither linux nor windows) that can be delivered here
-const isOutOfStock = computed(
-  () =>
-    cloudStore.plan?.type === "ovh vps" &&
-    !!options.config?.planCode &&
-    !isCodeOrderable(options.config.planCode),
-);
+const { checkOrderable } = useVpsAvailability();
 
 const sumOrder = ref();
 const checkBalance = inject("checkBalance", () => {});
@@ -344,13 +329,6 @@ export default { name: "CalculatorBlock" };
 </script>
 
 <style>
-.price__out-of-stock {
-  font-size: 22px;
-  font-weight: 600;
-  text-align: center;
-  color: var(--err);
-}
-
 .price__spin {
   margin-left: 5px;
   margin-top: 3px;
