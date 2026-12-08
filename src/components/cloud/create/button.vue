@@ -149,7 +149,8 @@ const createButtonOptions = computed(() => {
   if (provider.value?.type === "ovh") {
     result.disabled =
       isOutOfStock.value ||
-      authData.value.vmName === "" ||
+      // same minimum as the field's own error message
+      authData.value.vmName.length < 2 ||
       (!namespaceId.value && isLogged.value) ||
       options.os.name === "" ||
       (plan.value?.type === "ovh cloud" && !options.config.ssh);

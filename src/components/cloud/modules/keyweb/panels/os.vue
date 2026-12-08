@@ -334,6 +334,7 @@ usePanelValidity(
     return authStore.userdata.uuid ? rules : rest;
   },
   [activeKey, authData],
+  keywebForm,
 );
 
 watch(() => addonsStore.addons, setImages);

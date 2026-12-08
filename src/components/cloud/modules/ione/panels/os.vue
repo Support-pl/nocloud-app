@@ -327,6 +327,7 @@ usePanelValidity(
       ? rules
       : { vmName: rules.vmName, username: rules.username },
   [activeKey, authData],
+  ioneForm,
 );
 
 watch(
