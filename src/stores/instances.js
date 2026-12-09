@@ -11,6 +11,19 @@ import { useAddonsStore } from "./addons.js";
 import { UpdateRequest } from "nocloud-proto/proto/es/instances/instances_pb";
 import { aliasEntity, aliasType } from "@/functions.js";
 
+function cpanelLoginMessage(error) {
+  const raw = String(error?.response?.data?.message ?? error?.message ?? error ?? "");
+  const text = raw
+    .replace(/^rpc error:\s*code\s*=\s*\w+\s*desc\s*=\s*/i, "")
+    .replace(/^can't create session:\s*/i, "")
+    .replace(/^api error:\s*/i, "")
+    .trim();
+  if (/do not exist|does not exist/i.test(text)) {
+    return "virtual_product.cpanel_missing";
+  }
+  return text || "virtual_product.cpanel_missing";
+}
+
 export const useInstancesStore = defineStore("instances", () => {
   const authStore = useAuthStore();
   const app = useAppStore();
@@ -286,13 +299,17 @@ export const useInstancesStore = defineStore("instances", () => {
       const instance = instances.value.find(({ uuid }) => uuid === id);
 
       if (instance) {
-        const response = await this.invokeAction({
-          uuid: id,
-          action: "session",
-        });
+        try {
+          const response = await this.invokeAction({
+            uuid: id,
+            action: "session",
+          });
 
-        if (!response.result) throw new Error(response);
-        return response.meta.url;
+          if (!response.result) throw new Error(response);
+          return response.meta.url;
+        } catch (error) {
+          throw new Error(cpanelLoginMessage(error));
+        }
       } else {
         const response = await api.get(authStore.baseURL, {
           params: { run: "shared_start", orderid: id },
