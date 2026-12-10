@@ -575,7 +575,7 @@
     },
     "virtual_product": {
       "enter_cpanel": "Open cPanel",
-      "cpanel_missing": "The hosting panel has not been created yet. The issue is already being handled.",
+      "cpanel_missing": "The hosting panel has not been created yet. Please try again later.",
       "ai_sitebuilder": "AI Sitebuilder",
       "used space": "Used Space",
       "bw": "Used Traffic",
