@@ -87,7 +87,8 @@ async function setProduct(value) {
 
   const osKey = Object.keys(images.value)[0];
   const osName = images.value[osKey].name;
-  setOptions("os.id", +osKey);
+  const osId = Number(osKey);
+  if (Number.isFinite(osId)) setOptions("os.id", osId);
   setOptions("os.name", osName);
 
   const name = `VPN Server ${osName}`;

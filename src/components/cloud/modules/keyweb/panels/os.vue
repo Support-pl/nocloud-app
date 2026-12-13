@@ -375,7 +375,8 @@ async function setImages() {
 
 function setOS(item, index) {
   if (item.warning) return;
-  setOptions("os.id", +index);
+  const id = Number(index);
+  if (Number.isFinite(id)) setOptions("os.id", id);
   setOptions("os.name", item.name);
 
   if (item.price) {

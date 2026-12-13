@@ -201,11 +201,12 @@ export const useCloudStore = defineStore("cloud", () => {
       ({ id }) => id === locationId.value,
     );
 
+    const templateId = Number(options.os.id);
     const instance = {
       title: authData.vmName,
       config: {
         location: locationItem.title,
-        template_id: options.os.id,
+        ...(Number.isFinite(templateId) ? { template_id: templateId } : {}),
         username: authData.username,
         password: authData.password,
         auto_start: plan.value.meta.auto_start,
