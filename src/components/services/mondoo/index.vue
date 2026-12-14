@@ -163,6 +163,9 @@
             </section>
           </div>
 
+          <!-- A real report, so the customer sees what they will get. -->
+          <mondoo-sample-report :prefer="samplePrefer" class="order__sample" />
+
           <aside class="order__aside">
             <section class="card summary">
               <div class="summary__head">{{ $t("mondoo.pick.summary") }}</div>
@@ -194,6 +197,14 @@
                 </li>
               </ul>
 
+              <!-- What the order comes with: fills the card beside the taller ones. -->
+              <ul class="summary__perks">
+                <li v-if="trialDays">{{ $t("mondoo.pick.perks.trial", { n: trialDays }) }}</li>
+                <li>{{ $t("mondoo.pick.perks.install") }}</li>
+                <li>{{ $t("mondoo.pick.perks.daily") }}</li>
+                <li>{{ $t("mondoo.pick.perks.cancel") }}</li>
+              </ul>
+
               <div v-if="lines.length" class="summary__total">
                 <span>{{ $t("mondoo.pick.total") }}</span>
                 <span v-if="total > 0" class="summary__price">
@@ -215,14 +226,10 @@
               >
                 {{ orderLabel }}
               </a-button>
-              <div class="summary__note">{{ $t("mondoo.landing.cancel note") }}</div>
             </section>
 
           </aside>
         </div>
-
-        <!-- A real report, so the customer sees what they will get. -->
-        <mondoo-sample-report :prefer="samplePrefer" class="order__sample" />
 
         <a-modal
           :title="$t('Confirm')"
@@ -267,6 +274,7 @@ import useCreateInstance from "@/hooks/instances/create";
 import useServiceId from "@/hooks/services/serviceId";
 import {
   cleanDomains,
+  domainOwners,
   isDomain,
   ownDomains,
   ownServers,
@@ -407,9 +415,17 @@ const products = computed(() =>
 const domainProduct = computed(() => products.value.find((p) => !p.isSsh));
 const serverProduct = computed(() => products.value.find((p) => p.isSsh));
 // The sample opens on the kind of check the customer came for.
-const samplePrefer = computed(() =>
-  serverProduct.value && (!domainProduct.value || route.query.instance) ? "server" : "domain"
+// The longest trial on offer, for the order card.
+const trialDays = computed(() =>
+  Math.max(domainProduct.value?.trialDays || 0, serverProduct.value?.trialDays || 0)
 );
+// The sample shows the kind of check picked last ("server:..." or
+// "domain:..."), or the one the customer came for.
+const samplePrefer = computed(() => {
+  const last = picked.value.at(-1)?.split(":")[0];
+  if (last === "server" || last === "domain") return last;
+  return serverProduct.value && (!domainProduct.value || route.query.instance) ? "server" : "domain";
+});
 const productOf = (kind) =>
   kind === "server" ? serverProduct.value : domainProduct.value;
 
@@ -673,6 +689,25 @@ function orderClickHandler() {
   create();
 }
 
+// Where the customer goes after ordering: to the service the check is for,
+// which shows its results (their server, their hosting or domain); for a
+// domain they have no service of, to the check itself. Several checks: the
+// services list. Replaced, so "back" skips the order page.
+function afterOrder(ordered) {
+  if (ordered.length !== 1) return { path: "/services" };
+  const [line] = ordered;
+  const instances = instancesStore.getInstances;
+
+  if (line.kind === "server") {
+    return { name: "openCloud", params: { uuid: line.value } };
+  }
+  const owner = domainOwners(instances)[line.value];
+  if (owner) return { name: "service", params: { id: owner } };
+
+  const scan = scanFor(instances, line.value);
+  return scan ? { name: "service", params: { id: scan.uuid } } : { path: "/services" };
+}
+
 async function create() {
   modal.value.confirmLoading = true;
   let created = 0;
@@ -687,7 +722,7 @@ async function create() {
       created++;
       await instancesStore.fetch(true);
     }
-    router.push({ path: "/services" });
+    router.replace(afterOrder(lines.value));
   } catch (error) {
     const message = error.response?.data?.message ?? error.message ?? error;
 
@@ -747,7 +782,7 @@ export default { name: "MondooComponent" };
   flex-direction: column;
   gap: 16px;
   width: 100%;
-  max-width: 1024px;
+  max-width: 1400px;
   margin-top: 15px;
   padding-bottom: 20px;
   transform: translateX(-50%);
@@ -816,6 +851,7 @@ export default { name: "MondooComponent" };
 .feature {
   display: flex;
   gap: 10px;
+  align-items: flex-start;
 }
 
 .feature__icon {
@@ -834,17 +870,60 @@ export default { name: "MondooComponent" };
   font-size: 0.9rem;
 }
 
+/* What to check, a real report, and the order on the right. Narrower: the
+   report goes under what to check; narrower still, everything in one column. */
 .order__columns {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-areas: "pick sample order";
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 300px;
   gap: 16px;
-  align-items: start;
+  align-items: stretch;
+}
+
+/* Side by side the three cards are one height; the order's button sits at
+   its bottom, level with the others. */
+.order__form > .card:first-child,
+.order__aside > .summary {
+  flex: 1;
+}
+
+.order__aside > .summary {
+  display: flex;
+  flex-direction: column;
+}
+
+.summary__perks {
+  margin: 4px 0 16px;
+  padding: 0;
+  list-style: none;
+  color: var(--gray);
+  font-size: 0.85rem;
+}
+
+.summary__perks li {
+  padding: 2px 0;
+}
+
+.summary__perks li::before {
+  margin-right: 6px;
+  color: var(--success);
+  content: "✓";
+}
+
+.order__aside > .summary > .summary__perks {
+  margin-bottom: auto;
+  padding-bottom: 16px;
 }
 
 .order__form {
   display: flex;
   flex-direction: column;
+  grid-area: pick;
   gap: 16px;
+}
+
+.order__sample {
+  grid-area: sample;
 }
 
 .order__aside {
@@ -852,11 +931,24 @@ export default { name: "MondooComponent" };
   top: 15px;
   display: flex;
   flex-direction: column;
+  grid-area: order;
   gap: 16px;
+}
+
+@media (max-width: 1280px) {
+  .order__columns {
+    grid-template-areas: "pick order" "sample order";
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+
+  .order__aside {
+    align-self: start;
+  }
 }
 
 @media (max-width: 860px) {
   .order__columns {
+    grid-template-areas: "pick" "order" "sample";
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -915,9 +1007,7 @@ export default { name: "MondooComponent" };
   text-align: center;
 }
 
-.order__sample {
-  margin-top: 16px;
-}
+
 .group + .group {
   margin-top: 22px;
   padding-top: 18px;
@@ -956,10 +1046,14 @@ export default { name: "MondooComponent" };
   white-space: nowrap;
 }
 
+/* Long lists scroll instead of stretching the cards beside them. */
 .targets {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 8px;
+  max-height: 228px;
+  overflow-y: auto;
+  padding: 2px;
 }
 
 .target {
@@ -1073,8 +1167,10 @@ export default { name: "MondooComponent" };
 }
 
 .summary__lines {
+  max-height: 172px;
   margin: 0 0 12px;
-  padding: 0;
+  padding: 0 4px 0 0;
+  overflow-y: auto;
   list-style: none;
 }
 

@@ -208,6 +208,7 @@
         :page-size="pageSize"
         :refresh-key="refreshKey"
         :single-host="(summary.assets ?? 0) <= 1"
+        :marks="fixMarks"
         @total="findings.total = $event"
         @fix="watchFix"
       />
@@ -334,6 +335,48 @@ const fixAlert = computed(
   () => ({ done: "success", failed: "error" })[fix.value.status] ?? "info"
 );
 
+// Fixes shown on their findings until a scan has run after them: the list
+// itself only changes with that scan. The driver keeps only the last fix, so
+// earlier ones are remembered in the browser.
+const fixesKey = computed(() => `mondoo-fixes:${props.service.uuid}`);
+const rememberedFixes = ref({});
+function readFixes() {
+  try {
+    rememberedFixes.value = JSON.parse(localStorage.getItem(fixesKey.value) || "{}");
+  } catch {
+    rememberedFixes.value = {};
+  }
+}
+readFixes();
+watch(
+  () => [fix.value.mrn, fix.value.status, fix.value.finished_at, scanInfo.value.finished_at],
+  () => {
+    const next = { ...rememberedFixes.value };
+    if (fix.value.mrn && fix.value.status) {
+      next[fix.value.mrn] = {
+        status: fix.value.status,
+        at: +fix.value.finished_at || +fix.value.requested_at || 0,
+      };
+    }
+    // A scan after the fix has the last word: the finding is gone or not.
+    const scanned = +scanInfo.value.finished_at || 0;
+    for (const [mrn, item] of Object.entries(next)) {
+      const active = ["requested", "running"].includes(item.status);
+      if (!active && item.at && scanned >= item.at) delete next[mrn];
+      // A fix that is no longer the driver's current one cannot be running.
+      if (active && mrn !== fix.value.mrn) delete next[mrn];
+    }
+    rememberedFixes.value = next;
+    localStorage.setItem(fixesKey.value, JSON.stringify(next));
+  },
+  { immediate: true }
+);
+const fixMarks = computed(() =>
+  Object.fromEntries(
+    Object.entries(rememberedFixes.value).map(([mrn, item]) => [mrn, item.status])
+  )
+);
+
 // After a fix is requested, follow it: its status first, then the scan that
 // comes after it, and reload the findings once that scan is in.
 let fixTimer;
@@ -345,10 +388,13 @@ function watchFix() {
     const rescanned = +scanInfo.value.finished_at >= +fix.value.finished_at;
     if (++ticks > 72 || (!fixActive.value && fix.value.finished_at && rescanned)) {
       clearInterval(fixTimer);
+      fixTimer = undefined;
       refreshKey.value++;
     }
   }, 5000);
 }
+// A fix already under way when the page opens is followed the same way.
+watch(fixActive, (active) => active && !fixTimer && watchFix(), { immediate: true });
 onBeforeUnmount(() => {
   unmounted = true;
   clearInterval(fixTimer);

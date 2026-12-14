@@ -1,16 +1,16 @@
 <template>
+  <!-- A real report beside the order: its grade and first findings, the
+       whole of it in a dialog. -->
   <section v-if="kinds.length" class="card sample-report">
-    <div class="sample-report__head">
-      <div>
-        <div class="sample-report__title">{{ $t("mondoo.sample.title") }}</div>
-        <div class="sample-report__subtitle">{{ $t("mondoo.sample.subtitle") }}</div>
-      </div>
-      <a-segmented
-        v-if="kinds.length > 1"
-        v-model:value="kind"
-        :options="kinds.map((value) => ({ value, label: $t(`mondoo.sample.${value}`) }))"
-      />
-    </div>
+    <div class="sample-report__title">{{ $t("mondoo.sample.title") }}</div>
+    <a-segmented
+      v-if="kinds.length > 1"
+      v-model:value="kind"
+      block
+      size="small"
+      class="sample-report__kinds"
+      :options="kindOptions"
+    />
 
     <template v-if="report">
       <div class="sample-report__hero">
@@ -23,32 +23,83 @@
             {{ $t(`mondoo.verdict.${grade.grade.charAt(0)}`) }}
             <template v-if="grade.score !== undefined">· {{ $t("mondoo.score", { n: grade.score }) }}</template>
           </div>
-          <div class="sample-report__counts">
-            <button
-              v-for="part in counts"
-              :key="part.key"
-              type="button"
-              class="sample-report__count"
-              :class="{ 'sample-report__count--on': rating === part.key }"
-              @click="rating = rating === part.key ? '' : part.key"
-            >
-              <span class="sample-report__dot" :style="{ background: part.color }" />
-              {{ $t(`mondoo.rating.${part.key}`) }}: <b>{{ part.n }}</b>
-            </button>
-          </div>
         </div>
       </div>
 
-      <mondoo-findings-table :sample="report" :rating="rating" :page-size="8" single-host />
+      <div class="sample-report__bar">
+        <span v-for="part in counts" :key="part.key" :style="{ flexGrow: part.n, background: part.color }" />
+      </div>
+
+      <div class="sample-report__legend">
+        <span v-for="part in counts" :key="part.key">
+          <span class="sample-report__dot" :style="{ background: part.color }" />
+          {{ $t(`mondoo.rating.${part.key}`) }}: {{ part.n }}
+        </span>
+      </div>
+
+      <ul class="sample-report__list">
+        <li v-for="item in top" :key="item.mrn" @click="show(item.mrn)">
+          <span class="sample-report__dot" :style="{ background: ratingColor(item.rating) }" />
+          <span class="sample-report__item">{{ item.title }}</span>
+        </li>
+      </ul>
+
+      <a-button block class="sample-report__open" @click="show()">
+        {{ $t("mondoo.sample.open", { n: report.items?.length ?? 0 }) }}
+      </a-button>
     </template>
     <a-spin v-else />
+
+    <a-modal
+      v-model:open="open"
+      :footer="null"
+      width="960px"
+      destroy-on-close
+      :title="$t('mondoo.sample.title')"
+    >
+      <div class="sample-report__subtitle">{{ $t("mondoo.sample.subtitle") }}</div>
+      <a-segmented v-if="kinds.length > 1" v-model:value="kind" :options="kindOptions" />
+
+      <template v-if="report">
+        <div class="sample-report__hero sample-report__hero--full">
+          <div class="sample-report__grade" :style="{ '--grade': gradeColor(grade.grade) }">
+            {{ grade.grade || "–" }}
+          </div>
+          <div class="sample-report__about">
+            <div class="sample-report__target">{{ report.target }}</div>
+            <div class="sample-report__counts">
+              <button
+                v-for="part in counts"
+                :key="part.key"
+                type="button"
+                class="sample-report__count"
+                :class="{ 'sample-report__count--on': rating === part.key }"
+                @click="rating = rating === part.key ? '' : part.key"
+              >
+                <span class="sample-report__dot" :style="{ background: part.color }" />
+                {{ $t(`mondoo.rating.${part.key}`) }}: <b>{{ part.n }}</b>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <mondoo-findings-table
+          :sample="report"
+          :rating="rating"
+          :open-mrn="focus"
+          :page-size="10"
+          single-host
+        />
+      </template>
+    </a-modal>
   </section>
 </template>
 
 <script setup>
 import { computed, ref, shallowRef, watch } from "vue";
 import MondooFindingsTable from "./findingsTable.vue";
-import { gradeColor, ratings } from "./shared.js";
+import { useI18n } from "vue-i18n";
+import { gradeColor, ratingColor, ratings } from "./shared.js";
 
 const props = defineProps({
   // Which report to open first: "domain" or "server".
@@ -68,6 +119,19 @@ watch(
   () => props.prefer,
   (value) => kinds.includes(value) && (kind.value = value)
 );
+
+const { t } = useI18n();
+const kindOptions = computed(() =>
+  kinds.map((value) => ({ value, label: t(`mondoo.sample.${value}`) }))
+);
+const open = ref(false);
+// The finding clicked in the short list, opened in the full report.
+const focus = ref("");
+function show(mrn = "") {
+  focus.value = mrn;
+  rating.value = "";
+  open.value = true;
+}
 
 const report = shallowRef(null);
 const rating = ref("");
@@ -91,6 +155,9 @@ const grade = computed(() => {
   );
 });
 
+// The worst first: the driver sorts findings by risk.
+const top = computed(() => (report.value?.items ?? []).slice(0, 8));
+
 const counts = computed(() => {
   const by = report.value?.summary?.findings_by_rating ?? {};
   return ratings
@@ -104,32 +171,39 @@ export default { name: "MondooSampleReport" };
 </script>
 
 <style scoped>
-.sample-report__head {
+.sample-report {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 16px;
+  flex-direction: column;
+}
+
+.sample-report__open {
+  margin-top: auto;
 }
 
 .sample-report__title {
-  font-size: 1.15rem;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
   font-weight: 700;
 }
 
+.sample-report__kinds {
+  margin-bottom: 12px;
+}
+
 .sample-report__subtitle {
-  max-width: 720px;
-  margin-top: 4px;
+  margin-bottom: 12px;
   color: var(--gray);
   font-size: 0.9rem;
 }
 
 .sample-report__hero {
   display: flex;
-  gap: 16px;
+  gap: 12px;
   align-items: center;
-  margin-bottom: 14px;
+}
+
+.sample-report__hero--full {
+  margin: 14px 0 10px;
 }
 
 .sample-report__grade {
@@ -137,12 +211,12 @@ export default { name: "MondooSampleReport" };
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
-  border: 4px solid var(--grade);
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--grade);
   border-radius: 50%;
   color: var(--grade);
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   font-weight: 800;
 }
 
@@ -151,15 +225,68 @@ export default { name: "MondooSampleReport" };
 }
 
 .sample-report__verdict {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
+}
+
+.sample-report__bar {
+  display: flex;
+  gap: 3px;
+  height: 6px;
+  margin: 12px 0 6px;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.sample-report__bar span {
+  flex-basis: 0;
+}
+
+.sample-report__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-bottom: 10px;
+  color: var(--gray);
+  font-size: 0.8rem;
+}
+
+.sample-report__legend > span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.sample-report__list {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.sample-report__list li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 3px 0;
+  cursor: pointer;
+}
+
+.sample-report__list li:hover .sample-report__item {
+  color: var(--main);
+}
+
+.sample-report__item {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .sample-report__counts {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .sample-report__count {
@@ -181,6 +308,7 @@ export default { name: "MondooSampleReport" };
 }
 
 .sample-report__dot {
+  flex: none;
   width: 8px;
   height: 8px;
   border-radius: 50%;
