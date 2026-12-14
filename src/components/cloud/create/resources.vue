@@ -38,7 +38,7 @@ const [priceOVH] = inject("usePriceOVH", () => [])();
 
 const locationTitle = computed(() => {
   if (cloudStore.provider?.type !== "ovh") {
-    return cloudStore.provider?.locations[0].title;
+    return cloudStore.provider?.locations?.[0]?.title;
   }
 
   const { configuration = {} } = options.config;
