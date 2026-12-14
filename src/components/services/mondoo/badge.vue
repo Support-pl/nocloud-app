@@ -89,9 +89,10 @@
           {{ $t("mondoo.badge.suspended") }}
         </div>
       </template>
-    </div>
 
-    <span class="security__cta">{{ $t("mondoo.card.open") }} →</span>
+      <!-- The whole card is the link; this only says so. -->
+      <span class="security__cta">{{ $t("mondoo.card.open") }} →</span>
+    </div>
   </router-link>
 
   <!-- No scan yet: what one would show, as an example, and the way to order it. -->
@@ -100,23 +101,17 @@
     class="security security--offer"
     :to="{ name: 'service-mondoo', query: server ? { instance: server } : { domain: host } }"
   >
-    <div class="security__ring security__ring--offer">
-      <span class="security__pulse" />
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <circle class="security__track security__track--alarm" cx="32" cy="32" r="28" />
-      </svg>
-      <span class="security__grade security__grade--alarm">!</span>
-    </div>
+    <div class="offer__icon"><warning-icon /></div>
 
     <div class="security__body">
-      <div class="security__eyebrow">
+      <div class="offer__eyebrow">
         <span class="security__flag">{{ $t("mondoo.card.unchecked") }}</span>
-        {{ $t(server ? "mondoo.card.server" : "mondoo.card.domain") }}
+        <span>{{ $t(server ? "mondoo.card.server" : "mondoo.card.domain") }}</span>
       </div>
-      <div class="security__headline">
+      <div class="offer__headline">
         {{ $t(server ? "mondoo.card.offer server" : "mondoo.card.offer domain") }}
       </div>
-      <div class="security__text">
+      <div class="offer__text">
         {{ $t(server ? "mondoo.card.offer server text" : "mondoo.card.offer domain text") }}
       </div>
       <ul class="security__threats">
@@ -126,27 +121,7 @@
       </ul>
     </div>
 
-    <!-- A thumbnail of a report, to show what the customer gets. -->
-    <div class="preview" aria-hidden="true">
-      <div class="preview__label">{{ $t("mondoo.landing.sample") }}</div>
-      <div class="preview__head">
-        <span class="preview__grade">D</span>
-        <span class="preview__lines">
-          <span class="preview__line preview__line--wide" />
-          <span class="preview__line" />
-        </span>
-      </div>
-      <div class="preview__bar">
-        <span v-for="part in sample" :key="part.key" :style="{ flexGrow: part.count, background: part.color }" />
-      </div>
-      <div v-for="part in sample" :key="part.key" class="preview__row">
-        <span class="security__dot" :style="{ background: part.color }" />
-        <span class="preview__line" />
-        <span class="preview__count" :style="{ color: part.color }">{{ part.count }}</span>
-      </div>
-    </div>
-
-    <a-button type="primary" danger class="security__button">
+    <a-button type="primary" danger size="large" class="offer__button">
       {{ $t("mondoo.card.offer button") }}
     </a-button>
   </router-link>
@@ -168,6 +143,7 @@ import {
   ratingColor,
   ratings,
   scanFor,
+  scannable,
   serverScan,
 } from "./shared.js";
 
@@ -177,6 +153,9 @@ import {
 // full report is the scan's own page. Domain scans are matched by name: a
 // scan of example.com covers shop.example.com too, since it finds and checks
 // subdomains. A server's scan is the one ordered for that server.
+const warningIcon = defineAsyncComponent(() =>
+  import("@ant-design/icons-vue/WarningFilled")
+);
 const checkIcon = defineAsyncComponent(() =>
   import("@ant-design/icons-vue/CheckOutlined")
 );
@@ -317,12 +296,6 @@ async function loadTop() {
 }
 watch(() => [scan.value?.uuid, summary.value.synced_at], loadTop, { immediate: true });
 
-// The offer: a made-up result, as a thumbnail.
-const sample = [
-  { key: "CRITICAL", color: ratingColor("CRITICAL"), count: 3 },
-  { key: "HIGH", color: ratingColor("HIGH"), count: 9 },
-  { key: "MEDIUM", color: ratingColor("MEDIUM"), count: 14 },
-];
 
 // Offer a scan only to accounts that see a Mondoo showcase: in beta that is
 // the testers. Showcases are loaded for the whole app, providers are not.
@@ -333,7 +306,9 @@ onMounted(() => {
 });
 const canOrder = computed(
   () =>
-    !!(props.server || host.value) &&
+    (props.server
+      ? !!instances.value?.find((inst) => inst.uuid === props.server && scannable(inst))
+      : !!host.value) &&
     !!mondooShowcase(showcases.value, servicesProviders.value)
 );
 </script>
@@ -364,58 +339,78 @@ export default { name: "MondooBadge" };
   color: inherit;
 }
 
+/* No scan yet: a plain banner with a red accent, its button on the right,
+   or under the text where the page around it is narrow. */
 .security--offer {
   --alarm: #e5383b;
-  border: 1px solid color-mix(in srgb, var(--alarm) 30%, transparent);
-  background: linear-gradient(
-    120deg,
-    color-mix(in srgb, var(--alarm) 12%, transparent),
-    color-mix(in srgb, var(--alarm) 3%, transparent)
-  );
+  container-type: inline-size;
+  flex-wrap: wrap;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--alarm) 22%, transparent);
+  border-left: 4px solid var(--alarm);
+  background: color-mix(in srgb, var(--alarm) 5%, var(--bright_font, #fff));
 }
 
 .security--offer:hover {
-  box-shadow: 0 4px 22px color-mix(in srgb, var(--alarm) 22%, transparent);
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--alarm) 16%, transparent);
 }
 
-.security__track--alarm {
-  stroke: var(--alarm);
-  stroke-width: 4;
-}
-
-.security__grade--alarm {
+.offer__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--alarm) 12%, transparent);
   color: var(--alarm);
-  font-size: 1.9rem;
+  font-size: 24px;
 }
 
-.security__pulse {
-  position: absolute;
-  inset: 4px;
-  border-radius: 50%;
-  background: var(--alarm);
-  opacity: 0;
-  animation: security-pulse 2s ease-out infinite;
+.security--offer .security__body {
+  flex: 1 1 300px;
 }
 
-@keyframes security-pulse {
-  0% {
-    opacity: 0.35;
-    transform: scale(0.8);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.5);
-  }
+.offer__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: center;
+  color: var(--gray);
+  font-size: 0.8rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .security__pulse {
-    animation: none;
+.offer__headline {
+  margin-top: 4px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.offer__text {
+  margin-top: 2px;
+  font-size: 0.88rem;
+  opacity: 0.8;
+}
+
+.security--offer .security__threats {
+  margin-top: 8px;
+}
+
+.offer__button {
+  flex: none;
+  margin-left: auto;
+}
+
+@container (max-width: 600px) {
+  .offer__button {
+    width: 100%;
   }
 }
 
 .security__flag {
-  margin-right: 6px;
   padding: 1px 7px;
   border-radius: 6px;
   background: var(--alarm);
@@ -424,16 +419,6 @@ export default { name: "MondooBadge" };
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-}
-
-.security--offer .security__headline {
-  margin-top: 4px;
-  font-size: 1.2rem;
-}
-
-.security--offer .security__text {
-  color: inherit;
-  opacity: 0.8;
 }
 
 .security__threats {
@@ -458,11 +443,6 @@ export default { name: "MondooBadge" };
   content: "⚠ ";
 }
 
-.preview__count {
-  flex: none;
-  font-size: 0.7rem;
-  font-weight: 700;
-}
 
 .security__ring {
   position: relative;
@@ -563,7 +543,6 @@ export default { name: "MondooBadge" };
 .security__bar {
   display: flex;
   gap: 3px;
-  max-width: 420px;
   height: 8px;
   margin: 10px 0 6px;
   overflow: hidden;
@@ -626,11 +605,19 @@ export default { name: "MondooBadge" };
 
 
 .security__cta {
-  flex: none;
-  align-self: center;
-  color: var(--main);
+  display: inline-block;
+  margin-top: 12px;
+  padding: 5px 16px;
+  border-radius: 8px;
+  background: var(--main);
+  color: #fff;
   font-weight: 500;
   white-space: nowrap;
+  transition: filter 0.2s;
+}
+
+.security:hover .security__cta {
+  filter: brightness(1.08);
 }
 
 .security__button {
@@ -638,102 +625,6 @@ export default { name: "MondooBadge" };
   align-self: center;
 }
 
-.security--offer {
-  align-items: center;
-}
-
-.security--offer .security__body {
-  max-width: 640px;
-}
-
-.preview {
-  flex: none;
-  width: 170px;
-  margin-left: auto;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: var(--bright_font);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
-  transform: rotate(-2deg);
-}
-
-.preview__label {
-  margin-bottom: 6px;
-  color: var(--gray);
-  font-size: 0.65rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.preview__head {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.preview__grade {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border: 2.5px solid #e5383b;
-  border-radius: 50%;
-  color: #e5383b;
-  font-size: 0.85rem;
-  font-weight: 800;
-}
-
-.preview__lines {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.preview__line {
-  flex: 1;
-  height: 5px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--gray, #999) 25%, transparent);
-}
-
-.preview__line--wide {
-  flex: none;
-  width: 80%;
-}
-
-.preview__head .preview__line:not(.preview__line--wide) {
-  flex: none;
-  width: 50%;
-}
-
-.preview__bar {
-  display: flex;
-  gap: 2px;
-  height: 5px;
-  margin: 8px 0 6px;
-  overflow: hidden;
-  border-radius: 3px;
-}
-
-.preview__bar span {
-  flex-basis: 0;
-}
-
-.preview__row {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  margin-top: 4px;
-}
-
-@media (max-width: 768px) {
-  .preview {
-    display: none;
-  }
-}
 
 @media (max-width: 576px) {
   .security {

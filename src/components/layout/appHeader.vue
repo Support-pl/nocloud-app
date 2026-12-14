@@ -786,6 +786,15 @@ export default {
           this.$router.push("/support");
           break;
         case "service":
+          // Opened from the security check order page ("already checked") or
+          // from another service (its security check): back there, not to
+          // the services list.
+          if (/^\/(mondoo|service\/)/.test(window.history.state?.back ?? "")) {
+            this.$router.back();
+          } else {
+            this.$router.push("/services");
+          }
+          break;
         case "products":
         case "newPaaS":
           this.$router.push("/services");

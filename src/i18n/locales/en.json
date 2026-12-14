@@ -2028,6 +2028,12 @@
           "running": "Fix running: {title}",
           "done": "Fix applied: {title}",
           "failed": "Fix failed: {title}"
+        },
+        "mark": {
+          "requested": "Fix queued",
+          "running": "Fixing…",
+          "done": "✓ Fixed, waiting for a recheck",
+          "failed": "Fix failed"
         }
       },
       "login": {
@@ -2211,22 +2217,28 @@
         "then": "then {price} {currency} / {period}",
         "order n": "Order {n} checks",
         "partial": "Some checks were ordered already: {n}. They will show in your services.",
-        "no server product": "Server checks are not on sale yet: only domains can be checked."
+        "no server product": "Server checks are not on sale yet: only domains can be checked.",
+        "perks": {
+          "trial": "{n} days free for every domain and server",
+          "install": "Nothing to install",
+          "daily": "Checked automatically every day",
+          "cancel": "Cancel any time"
+        }
       },
       "card": {
         "server": "Server check (with SSH access)",
         "domain": "Domain check (no SSH access)",
         "checked": "checked {date}",
         "updating": "updating…",
-        "open": "Details",
+        "open": "Open the full report",
         "found": "Issues found",
         "pending text": "This usually takes 10–30 minutes. The result will show here.",
         "clean server": "No vulnerable packages or risky settings found. We keep checking and will tell you if something turns up.",
         "clean domain": "All good from the outside: certificates, mail and exposed services. We keep checking.",
         "offer server": "This server has never been checked for vulnerabilities",
-        "offer server text": "Bots scan every address on the internet around the clock and try to guess SSH passwords. Find out what they could find on your server before they do.",
+        "offer server text": "Bots try SSH passwords on every address on the internet around the clock. Find out what they would find before they do.",
         "offer domain": "This site has never been checked for vulnerabilities",
-        "offer domain text": "Attackers automatically look for open ports, weak certificates and forgotten subdomains. Find out what they could find before they do.",
+        "offer domain text": "Bots automatically look for open ports, weak certificates and forgotten subdomains. Find out what they would find before they do.",
         "explain": {
           "CRITICAL": "Fix critical issues right away: they can be used to break in.",
           "HIGH": "Fix high ones soon: they are a real risk of a break-in.",
@@ -2239,10 +2251,10 @@
           "server": {
             "1": "SSH password guessing",
             "2": "Vulnerable packages",
-            "3": "Insecure settings"
+            "3": "Weak settings"
           },
           "domain": {
-            "1": "Emails forged in your name",
+            "1": "Forged emails",
             "2": "Open ports",
             "3": "Forgotten subdomains"
           }
@@ -2255,7 +2267,8 @@
         "title": "A real report",
         "subtitle": "This is a real report from one of our checks, uncut. Click any finding to read why it is dangerous and how to fix it step by step.",
         "domain": "Domain check",
-        "server": "Server check (SSH)"
+        "server": "Server check (SSH)",
+        "open": "Open the full report · {n} findings"
       }
     }
   }
