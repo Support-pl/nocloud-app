@@ -6,6 +6,7 @@
     :loading="loading"
     :pagination="pagination"
     row-key="mrn"
+    :row-class-name="(record) => (marks[record.mrn] ? `finding-row--${markKind(record.mrn)}` : '')"
     size="small"
     expand-row-by-click
     table-layout="fixed"
@@ -22,6 +23,10 @@
       <template v-else-if="column.key === 'title'">
         {{ record.title }}
         <span v-if="record.id" class="finding-id">{{ record.id }}</span>
+        <a-tag v-if="marks[record.mrn]" :color="markColor[markKind(record.mrn)]" class="finding-mark">
+          <template v-if="markKind(record.mrn) === 'running'" #icon><sync-icon spin /></template>
+          {{ $t(`mondoo.fix.mark.${marks[record.mrn]}`) }}
+        </a-tag>
       </template>
       <template v-else-if="column.key === 'last_updated'">
         {{ shortDate(record.last_updated, locale) }}
@@ -42,7 +47,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, defineAsyncComponent, onMounted, ref, watch } from "vue";
 import { message } from "ant-design-vue";
 import { useI18n } from "vue-i18n";
 import api from "@/api.js";
@@ -54,6 +59,10 @@ const props = defineProps({
   uuid: { type: String, default: "" },
   // A saved report ({ items, details }) shown instead of a live one.
   sample: { type: Object, default: null },
+  // Fixes by finding: mrn -> requested, running, done or failed.
+  marks: { type: Object, default: () => ({}) },
+  // A finding of the sample to open, on its page, when the table is shown.
+  openMrn: { type: String, default: "" },
   rating: { type: String, default: "" },
   state: { type: String, default: "" },
   // Limits the list to one domain namespace; all of them when empty.
@@ -68,6 +77,11 @@ const props = defineProps({
   singleHost: { type: Boolean, default: false },
 });
 const emit = defineEmits(["total", "fix"]);
+
+const syncIcon = defineAsyncComponent(() => import("@ant-design/icons-vue/SyncOutlined"));
+const markKind = (mrn) =>
+  ({ requested: "running", running: "running", done: "done", failed: "failed" })[props.marks[mrn]];
+const markColor = { running: "processing", done: "success", failed: "error" };
 
 const { t, locale } = useI18n();
 
@@ -96,8 +110,9 @@ const pagination = computed(() => ({
   hideOnSinglePage: true,
 }));
 
-// A sample is filtered and paged here; the first finding is open, to show
-// what an explanation looks like.
+// A sample is filtered and paged here. The finding asked for is opened once,
+// so paging away from it afterwards works.
+let pendingOpen = props.openMrn;
 function loadSample() {
   const search = props.search.trim().toLowerCase();
   const found = (props.sample.items ?? []).filter(
@@ -105,10 +120,14 @@ function loadSample() {
       (!props.rating || item.rating === props.rating) &&
       (!search || `${item.title} ${item.id ?? ""}`.toLowerCase().includes(search))
   );
+  const opening = pendingOpen;
+  pendingOpen = "";
+  const at = opening ? found.findIndex((item) => item.mrn === opening) : -1;
+  if (at >= 0) page.value = Math.floor(at / props.pageSize) + 1;
   const from = (page.value - 1) * props.pageSize;
 
   items.value = found.slice(from, from + props.pageSize);
-  expanded.value = page.value === 1 && items.value[0] ? [items.value[0].mrn] : [];
+  expanded.value = at >= 0 ? [opening] : [];
   total.value = found.length;
   emit("total", total.value);
 }
@@ -182,5 +201,21 @@ export default { name: "MondooFindingsTable" };
 
 :deep(.ant-table-row) {
   cursor: pointer;
+}
+
+.finding-mark {
+  margin-left: 8px;
+}
+
+:deep(.finding-row--running > td) {
+  background: color-mix(in srgb, #1677ff 7%, transparent);
+}
+
+:deep(.finding-row--done > td) {
+  background: color-mix(in srgb, #52c41a 8%, transparent);
+}
+
+:deep(.finding-row--failed > td) {
+  background: color-mix(in srgb, #ff4d4f 7%, transparent);
 }
 </style>

@@ -21,7 +21,12 @@
           :style="{ paddingTop: isButtonsVisible ? '50px' : null }"
         >
           <transition name="main-frame-anim">
-            <component :is="Component" />
+            <!-- A service page opened from another one (the security check
+                 from its hosting) loads anew: the page reads its service once. -->
+            <component
+              :is="Component"
+              :key="route.name === 'service' ? route.params.id : undefined"
+            />
           </transition>
         </router-view>
       </a-layout-content>

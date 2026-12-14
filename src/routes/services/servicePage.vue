@@ -63,9 +63,9 @@
             </div>
           </div>
 
-          <!-- The domain's security, right under the title: its Mondoo scan or an offer. -->
+          <!-- No security check yet: the offer, right under the title. -->
           <mondoo-badge
-            v-if="hasDomainScan && service.domain"
+            v-if="hasDomainScan && service.domain && !domainScanned"
             :domain="service.domain"
           />
 
@@ -293,6 +293,12 @@
             </div>
           </div>
 
+          <!-- A security check: its results, after the service's own details. -->
+          <mondoo-badge
+            v-if="hasDomainScan && service.domain && domainScanned"
+            :domain="service.domain"
+          />
+
           <component
             :is="getModuleButtons"
             v-if="!isMondoo"
@@ -332,6 +338,7 @@ import { useInvoicesStore } from "@/stores/invoices";
 import { GetInvoicesRequest } from "nocloud-proto/proto/es/billing/billing_pb";
 import { storeToRefs } from "pinia";
 import { getInstStatusColor } from "@/functions";
+import { scanFor } from "@/components/services/mondoo/shared.js";
 
 const caretRightIcon = defineAsyncComponent(() =>
   import("@ant-design/icons-vue/CaretRightOutlined")
@@ -446,6 +453,9 @@ function localDate(value) {
   return isNaN(date) ? "-" : date.toLocaleDateString(locale.value);
 }
 // Services that live on a domain show the Mondoo scan of that domain, or offer one.
+const domainScanned = computed(
+  () => !!scanFor(instancesStore.getInstances, service.value?.domain)
+);
 const hasDomainScan = computed(() =>
   ["Shared Hosting", "SSL", "Domains"].includes(service.value?.groupname)
 );
