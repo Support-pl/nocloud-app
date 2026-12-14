@@ -1,3 +1,4 @@
+import { driverType } from "@/functions.js";
 // Helpers shared by the Mondoo order page and results block.
 
 const domainPattern =
@@ -163,19 +164,18 @@ export function mondooShowcase(showcases, providers) {
 
 const gone = (inst) => ["DELETED", "DELETING"].includes(inst.state?.state);
 
-// The customer's servers with us that a scan can reach over SSH: VDS and
-// dedicated servers (proxmox is listed as ione). A server of another
-// provider is not one: the scan only takes a server the account has here.
-const serverTypes = ["ione", "ovh", "keyweb"];
+// The customer's servers with us that a scan can reach over SSH. Only
+// Proxmox VMs for now: the scan runner needs the machine's address, port and
+// password on the instance, and only the Proxmox driver is known to keep all
+// three there. Proxmox VMs are listed as ione; driverType() gives the real one.
+export const scannable = (inst) =>
+  driverType(inst) === "proxmox" &&
+  !gone(inst) &&
+  !["INIT", "PENDING"].includes(inst.state?.state);
 
 export function ownServers(instances) {
   return (instances ?? [])
-    .filter(
-      (inst) =>
-        serverTypes.includes(inst.type) &&
-        !gone(inst) &&
-        !["INIT", "PENDING"].includes(inst.state?.state)
-    )
+    .filter(scannable)
     .map((inst) => ({
       uuid: inst.uuid,
       title: inst.title,

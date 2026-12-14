@@ -168,6 +168,7 @@ import {
   ratingColor,
   ratings,
   scanFor,
+  scannable,
   serverScan,
 } from "./shared.js";
 
@@ -333,7 +334,9 @@ onMounted(() => {
 });
 const canOrder = computed(
   () =>
-    !!(props.server || host.value) &&
+    (props.server
+      ? !!instances.value?.find((inst) => inst.uuid === props.server && scannable(inst))
+      : !!host.value) &&
     !!mondooShowcase(showcases.value, servicesProviders.value)
 );
 </script>
