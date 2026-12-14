@@ -191,7 +191,7 @@
         <div class="Fcloud__block-content">
           <div class="block__column">
             <div v-if="dataSP" class="block__value" style="font-size: 18px">
-              {{ dataSP.locations[0].title }}
+              {{ dataSP.locations?.[0]?.title ?? "—" }}
             </div>
           </div>
         </div>
@@ -923,15 +923,15 @@ export default defineComponent({
     },
     async ramChartDataReady() {
       await nextTick();
-      const charts = this.$refs.charts.$el?.children;
+      const charts = this.$refs.charts?.$el?.children;
 
-      setChartsTheme(charts, this.theme);
+      if (charts) setChartsTheme(charts, this.theme);
     },
     async theme(value) {
       await nextTick();
-      const charts = this.$refs.charts.$el?.children;
+      const charts = this.$refs.charts?.$el?.children;
 
-      setChartsTheme(charts, value);
+      if (charts) setChartsTheme(charts, value);
     },
   },
   created() {
