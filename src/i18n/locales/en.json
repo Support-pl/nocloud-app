@@ -1968,6 +1968,7 @@
       "less_models": "Show less",
       "credit": "{amount} of AI credit",
       "seats": "For {n} person | For {n} people",
+      "per_seat": "{amount} per seat",
       "solo": "Individual",
       "team": "Team",
       "one_time": "one-time, no expiry",
