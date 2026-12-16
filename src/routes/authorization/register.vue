@@ -137,7 +137,7 @@
                 v-if="fields.password"
                 v-model:value="userinfo.password"
                 :placeholder="`${$t('register.password')} *`"
-                style="padding: 6px 15px; border: none"
+                style="padding: 4px 15px; border: none"
               />
             </div>
 
@@ -262,7 +262,7 @@
               </label>
             </div>
 
-            <div v-if="appStore.isLegalRulesExist()" class="inputs__log-pas" style="padding: 8px 16px">
+            <div v-if="appStore.isLegalRulesExist()" class="register__legal">
               <legal-checkboxes @update:valid="legalAccepted = $event" />
             </div>
 
@@ -284,7 +284,7 @@
             </div>
           </form>
         </div>
-        <div class="register__already-has" style="margin-top: 20px">
+        <div class="register__already-has" style="margin-top: 10px">
           <router-link :to="{ name: 'login', query: route.query }">
             {{ capitalize($t("clientinfo.already have account?")) }}
           </router-link>
@@ -650,8 +650,8 @@ export default { name: "RegisterView" };
   position: relative;
   display: flex;
   flex-direction: column;
-  width: 80%;
-  max-width: 500px;
+  width: 85%;
+  max-width: 540px;
 }
 
 .login__horisontal-line {
@@ -698,7 +698,7 @@ export default { name: "RegisterView" };
 /* Same height, font and colour as the fields above, so the value reads
    like a filled-in field and doesn't stick to its name. */
 .register__row {
-  min-height: 43px;
+  min-height: 37px;
   font-size: 14px;
   line-height: 1.4;
 }
@@ -710,6 +710,19 @@ export default { name: "RegisterView" };
   font-size: inherit;
   font-weight: 400;
   color: inherit;
+}
+
+/* Consent checkboxes: plain lines under the form, not another card. */
+.register__legal {
+  margin: 2px 4px 4px;
+}
+
+.register__legal :deep(.legal-checkboxes) {
+  margin-top: 0;
+}
+
+.register__legal :deep(.legal-checkbox-item) {
+  margin-top: 4px;
 }
 
 /* Two short fields side by side, split by a thin line. */
@@ -733,7 +746,7 @@ export default { name: "RegisterView" };
   position: sticky;
   bottom: 0;
   z-index: 1;
-  padding: 8px 0;
+  padding: 6px 0;
   background: var(--bright_bg);
 }
 
@@ -747,7 +760,7 @@ export default { name: "RegisterView" };
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 3px 8px 20px v-bind("shadowColor");
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 :deep(.ant-select.register__select) .ant-select-selector {
@@ -797,7 +810,7 @@ export default { name: "RegisterView" };
 .inputs__log-pas select {
   border: none;
   outline: none;
-  padding: 10px 15px;
+  padding: 8px 15px;
   background: var(--bright_font);
 }
 
