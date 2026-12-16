@@ -160,7 +160,7 @@
         </div>
         <div class="login__forgot" style="margin-bottom: 30px">
           <router-link :to="{ name: 'register', query: route.query }">
-            {{ capitalize($t("sign up")) }}
+            {{ $t("register.link") }}
           </router-link>
         </div>
 
