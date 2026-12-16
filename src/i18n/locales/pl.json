@@ -1909,6 +1909,35 @@
       "Безлимит, от  100Мбит/сек": "Nieograniczony, od 100 Mb/s",
       "Безлимит, от  200Мбит/сек": "Nieograniczony, od 200 Mb/s",
       "Безлимит, от  1 Гбит/сек": "Nieograniczony, od 1 Gbps"
+    },
+    "register": {
+      "title": "Rejestracja",
+      "link": "Nie masz konta? Zarejestruj się",
+      "type": {
+        "person": "Osoba fizyczna",
+        "company": "Firma",
+        "entrepreneur": "Jednoosobowa działalność"
+      },
+      "requisites": "Dane do faktur",
+      "password": "Utwórz hasło",
+      "companyname": {
+        "company": "Nazwa firmy",
+        "entrepreneur": "Imię i nazwisko przedsiębiorcy",
+        "person": "Nazwa firmy"
+      },
+      "tax_id": "Numer podatkowy (VAT ID), jeśli jest",
+      "address": {
+        "company": "Adres siedziby (ulica, numer, lokal)",
+        "entrepreneur": "Adres rejestrowy (ulica, numer, lokal)",
+        "person": "Adres"
+      },
+      "account_number": "Numer rachunku płatnika",
+      "checking_account": "Rachunek bankowy (IBAN)",
+      "bankname": "Nazwa banku",
+      "bic": "BIC banku",
+      "language": "Język",
+      "currency": "Waluta faktur",
+      "submit": "Zarejestruj się"
     }
   }
 }
