@@ -79,6 +79,24 @@
     "Detail": "Szczegóły",
     "All Services": "Wszystkie usługi",
     "invoices": {
+      "full_report": {
+        "download": "Pobierz raport (XLSX)",
+        "empty": "Brak obciążeń w tym okresie.",
+        "summary": "Podsumowanie",
+        "services": "Usługi",
+        "account": "Konto",
+        "currency": "Waluta",
+        "count": "Operacji",
+        "details": "Szczegóły",
+        "other": "Inne",
+        "you": "ty",
+        "period": "Okres",
+        "kind": "Typ",
+        "kind_charged": "Pobrano z salda",
+        "kind_credited": "Dodano do salda",
+        "kind_package": "Opłacono pakietem AI",
+        "kinds_note": "„Pobrano” to to, co zeszło z salda (usługi, zakup pakietów, zapytania AI). „Dodano” to to, co wróciło na saldo (doładowania, zwroty, kredyty). „Opłacono pakietem AI” to zapytania pokryte wcześniej kupionym pakietem: te pieniądze pobrano przy zakupie pakietu."
+      },
       "reports": {
         "title": "Raporty",
         "last_month": "Poprzedni miesiąc",

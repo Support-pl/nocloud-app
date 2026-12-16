@@ -43,6 +43,32 @@ export const useTransactionsStore = defineStore("transactions", () => {
     return { ...report, payment: report.meta.payment_date };
   }
 
+  function accountParam() {
+    return authStore.userdata.accountOwner
+      ? [authStore.userdata.uuid, authStore.userdata.accountOwner].join(",")
+      : authStore.userdata.uuid;
+  }
+
+  /** Every record the filters match, page by page, oldest first; the list on screen stays as is. */
+  async function fetchAll(filters) {
+    const limit = 500;
+    const records = [];
+    for (let page = 1; ; page++) {
+      const response = await api.post("/billing/reports", {
+        account: accountParam(),
+        filters,
+        page,
+        limit,
+        field: "exec",
+        sort: "asc",
+        type: "transaction",
+      });
+      const pool = response.records ?? [];
+      records.push(...pool);
+      if (pool.length < limit) return records;
+    }
+  }
+
   return {
     allTransactions,
     filteredTransactions,
@@ -55,11 +81,10 @@ export const useTransactionsStore = defineStore("transactions", () => {
     isLoading,
     filter,
     setAll,
+    fetchAll,
 
     async fetch(params, force) {
-      params.account = authStore.userdata.accountOwner
-        ? [authStore.userdata.uuid, authStore.userdata.accountOwner].join(",")
-        : authStore.userdata.uuid;
+      params.account = accountParam();
       try {
         isLoading.value = true;
         const response = await api.post("/billing/reports", params);
