@@ -38,6 +38,8 @@
       <a-checkbox v-model:checked="showAll">
         {{ t("invoices.reports.show_all") }}
       </a-checkbox>
+
+      <slot name="actions" />
     </a-space>
 
     <a-segmented

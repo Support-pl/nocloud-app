@@ -65,7 +65,11 @@
               :show-instances-filter="!isMobileScreen"
               show-keys
               v-model="transactionsFilterData"
-            />
+            >
+              <template #actions>
+                <report-button :filters="transactionsFilters()" />
+              </template>
+            </billing-filters>
           </div>
           <div v-if="isLoading" class="loading_container">
             <loading />
@@ -140,6 +144,8 @@ import dayjs from "dayjs";
 import { debounce } from "@/functions";
 import Loading from "@/components/ui/loading.vue";
 import actsList from "@/components/invoice/actsList.vue";
+import ReportButton from "@/components/invoice/reportButton.vue";
+import { useNamespasesStore } from "@/stores/namespaces.js";
 
 const authStore = useAuthStore();
 const { userdata } = storeToRefs(authStore);
@@ -407,7 +413,8 @@ async function fetchInstances() {
   }
 }
 
-const fetchTransactions = () => {
+/** What the transactions list is narrowed to; the report downloads the same. */
+function transactionsFilters() {
   const executed = {};
 
   if (
@@ -438,6 +445,12 @@ const fetchTransactions = () => {
         ? transactionsFilterData.value.selectedKeys
         : undefined,
   };
+
+  return filters;
+}
+
+const fetchTransactions = () => {
+  const filters = transactionsFilters();
 
   if (JSON.stringify(filters) !== lastTransactionsFilter.value) {
     transactionsCurrentPage.value = 1;
@@ -472,6 +485,11 @@ watch(
 );
 
 fetchInstances();
+
+// The owner's subaccounts, to name the one behind each AI charge; a subaccount may not list them.
+if (!userdata.value.accountOwner) {
+  useNamespasesStore().fetchAccounts().catch(() => {});
+}
 </script>
 
 <script>
