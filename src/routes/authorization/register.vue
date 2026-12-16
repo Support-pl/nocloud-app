@@ -44,8 +44,18 @@
           </div>
         </div>
 
+        <h1 class="register__title">{{ $t("register.title") }}</h1>
+
         <div class="login__inputs">
           <form>
+            <!-- Who registers: the company details below follow the choice. -->
+            <a-segmented
+              v-model:value="clientType"
+              block
+              class="register__types"
+              :options="clientTypes"
+            />
+
             <!-- <div v-if="loginError" class="login__error">{{loginError}}</div> -->
 
             <!-- <div class="inputs__log-pas">
@@ -119,38 +129,36 @@
               <a-input-password
                 v-if="fields.password"
                 v-model:value="userinfo.password"
-                :placeholder="`${capitalize($t('clientinfo.password'))} *`"
+                :placeholder="`${$t('register.password')} *`"
                 style="padding: 6px 15px; border: none"
               />
             </div>
 
-            <div class="inputs__log-pas" style="padding: 8px 16px">
-              <a-checkbox v-model:checked="invoiceChecked">
-                {{ $t("Company Details") }}
-              </a-checkbox>
+            <div v-if="invoiceChecked" class="register__section">
+              {{ $t("register.requisites") }}
             </div>
 
             <div v-if="invoiceChecked" class="inputs__log-pas">
               <input
                 v-if="fields.company.companyname"
                 v-model="userinfo.companyname"
-                :placeholder="`${capitalize($t('clientinfo.companyname'))} *`"
+                :placeholder="`${$t(`register.companyname.${clientType}`)} *`"
               />
               <span
                 v-if="fields.company.companyname"
                 class="login__horisontal-line"
               />
               <input
-                v-if="fields.company.tax_id"
+                v-if="fields.company.tax_id && userinfo.country !== 'BY'"
                 v-model="userinfo.tax_id"
                 :placeholder="
-                  userinfo.country === 'PL' ? 'NIP' : 'VAT ID / Tax ID'
+                  userinfo.country === 'PL' ? 'NIP' : $t('register.tax_id')
                 "
               />
               <!-- <span class="login__horisontal-line"></span>
               <input :placeholder="capitalize($t('clientinfo.state'))" v-model="userinfo.state"> -->
               <span
-                v-if="fields.company.tax_id"
+                v-if="fields.company.tax_id && userinfo.country !== 'BY'"
                 class="login__horisontal-line"
               />
               <input
@@ -171,7 +179,7 @@
               <input
                 v-if="fields.company.address1"
                 v-model="userinfo.address1"
-                :placeholder="`${capitalize($t('clientinfo.address'))} *`"
+                :placeholder="`${$t(`register.address.${clientType}`)} *`"
               />
               <span
                 v-if="fields.company.address1"
@@ -180,9 +188,7 @@
               <input
                 v-if="fields.company.account_number"
                 v-model="userinfo.account_number"
-                :placeholder="`${capitalize(
-                  $t('documents.payer account number'),
-                )} *`"
+                :placeholder="`${$t('register.account_number')} *`"
               />
               <span
                 v-if="fields.company.account_number"
@@ -191,9 +197,7 @@
               <input
                 v-if="fields.company.checking_account"
                 v-model="userinfo.checking_account"
-                :placeholder="`${capitalize(
-                  $t('documents.checking account'),
-                )} *`"
+                :placeholder="`${$t('register.checking_account')} *`"
               />
               <span
                 v-if="fields.company.checking_account"
@@ -202,7 +206,7 @@
               <input
                 v-if="fields.company.bankname"
                 v-model="userinfo.bankname"
-                :placeholder="`${capitalize($t('documents.bankname'))} *`"
+                :placeholder="`${$t('register.bankname')} *`"
               />
               <span
                 v-if="fields.company.bankname"
@@ -211,11 +215,13 @@
               <input
                 v-if="fields.company.bic"
                 v-model="userinfo.bic"
-                placeholder="BIC *"
+:placeholder="`${$t('register.bic')} *`"
               />
             </div>
 
             <div class="inputs__log-pas">
+              <label class="register__row">
+                <span class="register__row-label">{{ $t("register.language") }}</span>
               <a-select
                 v-model:value="$i18n.locale"
                 class="register__select"
@@ -225,8 +231,11 @@
                   {{ $t("localeLang", lang) }}
                 </a-select-option>
               </a-select>
+              </label>
 
               <span class="login__horisontal-line" />
+              <label class="register__row">
+                <span class="register__row-label">{{ $t("register.currency") }}</span>
               <a-select
                 v-model:value="userinfo.currency"
                 class="register__select"
@@ -239,6 +248,7 @@
                   {{ currency.code }}
                 </a-select-option>
               </a-select>
+              </label>
             </div>
 
             <div v-if="appStore.isLegalRulesExist()" class="inputs__log-pas" style="padding: 8px 16px">
@@ -251,7 +261,7 @@
               :disabled="!legalAccepted"
               @click.prevent="submitHandler"
             >
-              {{ capitalize($t("clientinfo.register")) }}
+              {{ $t("register.submit") }}
             </button>
 
             <div v-else class="login__loading">
@@ -313,7 +323,16 @@ const closeIcon = defineAsyncComponent(
 
 const legalAccepted = ref(false);
 const registerLoading = ref(false);
-const invoiceChecked = ref(false);
+// A person registers without company details; a company or a sole
+// proprietor fills them in for invoices.
+const clientType = ref("person");
+const invoiceChecked = computed(() => clientType.value !== "person");
+const clientTypes = computed(() =>
+  ["person", "company", "entrepreneur"].map((value) => ({
+    value,
+    label: i18n.t(`register.type.${value}`),
+  }))
+);
 const userinfo = ref({
   firstname: "",
   lastname: "",
@@ -630,13 +649,49 @@ export default { name: "RegisterView" };
   background: var(--bright_bg);
 }
 
+.register__title {
+  margin: 0 0 10px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.register__types {
+  margin-bottom: 14px;
+}
+
+.register__section {
+  margin: -4px 0 6px 4px;
+  color: var(--gray);
+  font-size: 0.85rem;
+}
+
+/* Language and currency: a quiet name on the left, the value beside it,
+   one white row like the fields above. */
+.register__row {
+  display: flex;
+  align-items: center;
+  background: var(--bright_font);
+}
+
+.register__row-label {
+  flex: none;
+  width: 130px;
+  padding-left: 15px;
+  opacity: 0.5;
+}
+
+.register__row :deep(.ant-select-selector) {
+  padding-left: 0 !important;
+}
+
 .inputs__log-pas {
   display: flex;
   flex-direction: column;
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 3px 8px 20px v-bind("shadowColor");
-  margin-bottom: 25px;
+  margin-bottom: 16px;
 }
 
 :deep(.ant-select.register__select) .ant-select-selector {

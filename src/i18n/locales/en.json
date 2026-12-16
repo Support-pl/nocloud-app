@@ -2271,6 +2271,35 @@
         "server": "Server check (SSH)",
         "open": "Open the full report · {n} findings"
       }
+    },
+    "register": {
+      "title": "Sign up",
+      "link": "No account yet? Sign up",
+      "type": {
+        "person": "Individual",
+        "company": "Company",
+        "entrepreneur": "Sole proprietor"
+      },
+      "requisites": "Details for invoices",
+      "password": "Create a password",
+      "companyname": {
+        "company": "Company name",
+        "entrepreneur": "Sole proprietor full name",
+        "person": "Company name"
+      },
+      "tax_id": "Tax number (VAT ID), if any",
+      "address": {
+        "company": "Registered address (street, building, office)",
+        "entrepreneur": "Registered address (street, building, flat)",
+        "person": "Address"
+      },
+      "account_number": "Tax number (UNN)",
+      "checking_account": "Bank account (IBAN)",
+      "bankname": "Bank name",
+      "bic": "Bank BIC",
+      "language": "Language",
+      "currency": "Invoice currency",
+      "submit": "Sign up"
     }
   }
 }
