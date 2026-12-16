@@ -65,6 +65,10 @@
             </div> -->
 
             <div class="inputs__log-pas">
+              <div
+                v-if="fields.firstname || fields.lastname"
+                class="register__pair"
+              >
               <input
                 v-if="fields.firstname"
                 v-model="userinfo.firstname"
@@ -74,7 +78,6 @@
                 readonly
                 onfocus="this.removeAttribute('readonly')"
               />
-              <span v-if="fields.firstname" class="login__horisontal-line" />
               <input
                 v-if="fields.lastname"
                 v-model="userinfo.lastname"
@@ -84,7 +87,11 @@
                 readonly
                 onfocus="this.removeAttribute('readonly')"
               />
-              <span v-if="fields.lastname" class="login__horisontal-line" />
+              </div>
+              <span
+                v-if="fields.firstname || fields.lastname"
+                class="login__horisontal-line"
+              />
               <input
                 v-if="fields.email"
                 v-model="userinfo.email"
@@ -161,19 +168,23 @@
                 v-if="fields.company.tax_id && userinfo.country !== 'BY'"
                 class="login__horisontal-line"
               />
+              <div
+                v-if="fields.company.city || fields.company.postcode"
+                class="register__pair"
+              >
               <input
                 v-if="fields.company.city"
                 v-model="userinfo.city"
                 :placeholder="`${capitalize($t('clientinfo.city'))} *`"
               />
-              <span v-if="fields.company.city" class="login__horisontal-line" />
               <input
                 v-if="fields.company.postcode"
                 v-model="userinfo.postcode"
                 :placeholder="`${capitalize($t('clientinfo.postcode'))} *`"
               />
+              </div>
               <span
-                v-if="fields.company.postcode"
+                v-if="fields.company.city || fields.company.postcode"
                 class="login__horisontal-line"
               />
               <input
@@ -203,23 +214,24 @@
                 v-if="fields.company.checking_account"
                 class="login__horisontal-line"
               />
+              <div
+                v-if="fields.company.bankname || fields.company.bic"
+                class="register__pair"
+              >
               <input
                 v-if="fields.company.bankname"
                 v-model="userinfo.bankname"
                 :placeholder="`${$t('register.bankname')} *`"
-              />
-              <span
-                v-if="fields.company.bankname"
-                class="login__horisontal-line"
               />
               <input
                 v-if="fields.company.bic"
                 v-model="userinfo.bic"
 :placeholder="`${$t('register.bic')} *`"
               />
+              </div>
             </div>
 
-            <div class="inputs__log-pas">
+            <div class="inputs__log-pas register__pair">
               <label class="register__row">
                 <span class="register__row-label">{{ $t("register.language") }}</span>
               <a-select
@@ -233,7 +245,6 @@
               </a-select>
               </label>
 
-              <span class="login__horisontal-line" />
               <label class="register__row">
                 <span class="register__row-label">{{ $t("register.currency") }}</span>
               <a-select
@@ -255,6 +266,7 @@
               <legal-checkboxes @update:valid="legalAccepted = $event" />
             </div>
 
+            <div class="register__submit">
             <button
               v-if="!registerLoading"
               class="login__submit"
@@ -268,6 +280,7 @@
               <span class="load__item" />
               <span class="load__item" />
               <span class="load__item" />
+            </div>
             </div>
           </form>
         </div>
@@ -670,15 +683,58 @@ export default { name: "RegisterView" };
    one white row like the fields above. */
 .register__row {
   display: flex;
+  flex: 1;
   align-items: center;
+  min-width: 0;
   background: var(--bright_font);
 }
 
 .register__row-label {
   flex: none;
-  width: 130px;
-  padding-left: 15px;
-  opacity: 0.5;
+  padding: 0 10px 0 15px;
+  color: var(--gray);
+}
+
+/* Same height, font and colour as the fields above, so the value reads
+   like a filled-in field and doesn't stick to its name. */
+.register__row {
+  min-height: 43px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.register__row :deep(.ant-select),
+.register__row :deep(.ant-select-selector),
+.register__row :deep(.ant-select-selection-item) {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  color: inherit;
+}
+
+/* Two short fields side by side, split by a thin line. */
+.register__pair {
+  display: flex;
+  gap: 1px;
+  background: var(--bright_bg);
+}
+
+.inputs__log-pas.register__pair {
+  flex-direction: row;
+}
+
+.register__pair > input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The button stays in sight when the form is taller than the screen. */
+.register__submit {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding: 8px 0;
+  background: var(--bright_bg);
 }
 
 .register__row :deep(.ant-select-selector) {
@@ -755,8 +811,12 @@ export default { name: "RegisterView" };
   padding-left: 0;
 }
 
-.inputs__log-pas input::placeholder {
-  opacity: 0.5;
+/* Field names inside empty fields: one gray that is easy to read, the same
+   for plain inputs, the phone, the password and the country select. */
+.inputs__log-pas :deep(input::placeholder),
+.inputs__log-pas :deep(.ant-select-selection-placeholder) {
+  color: var(--gray);
+  opacity: 1;
 }
 
 .register__already-has a {
