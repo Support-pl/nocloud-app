@@ -37,6 +37,9 @@
         <a-tag v-if="packageCredit !== null" color="blue">
           {{ $t("ai_packages.from_credit") }}
         </a-tag>
+        <a-tag v-if="memberName" color="purple">
+          {{ $t("invoices.full_report.account") }}: {{ memberName }}
+        </a-tag>
         <instance-tags :instances="[invoice.instance]" v-if="invoice.instance" />
         <a-tag v-if="invoice.meta?.key" class="key-tag">
           {{ $t("invoices.reports.key") }}:
@@ -81,6 +84,8 @@ import { useChatsStore } from "@/stores/chats";
 import { storeToRefs } from "pinia";
 import InstanceTags from "./instanceTags.vue";
 import { useApiKeysStore } from "@/stores/apiKeys.js";
+import { useAuthStore } from "@/stores/auth.js";
+import { useNamespasesStore } from "@/stores/namespaces.js";
 
 
 const rightIcon = defineAsyncComponent(() =>
@@ -98,6 +103,19 @@ const chatsStore = useChatsStore();
 const apiKeys = useApiKeysStore();
 apiKeys.fetch();
 const { globalModelsList } = storeToRefs(chatsStore);
+const authStore = useAuthStore();
+const namespacesStore = useNamespasesStore();
+
+/** The subaccount that made an AI request paid from this account: the driver puts it in meta.user. */
+const memberName = computed(() => {
+  const user = props.invoice.meta?.user;
+  if (!user || user === authStore.userdata.uuid) return null;
+
+  return (
+    namespacesStore.accounts.find((account) => account.uuid === user)?.title ??
+    user.split("-")[0]
+  );
+});
 
 const currency = computed(() =>
   props.invoice.currency

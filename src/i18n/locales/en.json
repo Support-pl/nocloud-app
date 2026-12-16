@@ -343,6 +343,24 @@
       "none": "none"
     },
     "invoices": {
+      "full_report": {
+        "download": "Download report (XLSX)",
+        "empty": "No charges for this period.",
+        "summary": "Summary",
+        "services": "Services",
+        "account": "Account",
+        "currency": "Currency",
+        "count": "Operations",
+        "details": "Details",
+        "other": "Other",
+        "you": "you",
+        "period": "Period",
+        "kind": "Type",
+        "kind_charged": "Charged to balance",
+        "kind_credited": "Credited to balance",
+        "kind_package": "Paid by AI package",
+        "kinds_note": "\"Charged\" is what left the balance (services, packages bought, AI requests). \"Credited\" is what came back to it (top-ups, refunds, credits). \"Paid by AI package\" is requests covered by a package bought earlier: that money was charged when the package was bought."
+      },
       "reports": {
         "title": "Reports",
         "show_all": "Show all",
