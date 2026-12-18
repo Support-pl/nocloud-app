@@ -19,6 +19,31 @@ const kindOf = (record, amount) => {
   return amount < 0 ? "credited" : "charged";
 };
 
+/** The token columns, in order; each key is also the column's locale key. */
+const TOKEN_KEYS = ["input", "cached", "cache_write", "output", "reasoning"];
+
+/**
+ * The tokens the AI driver writes on a request's record: input (cached and cache-written ones
+ * included), cached, written to cache, output (reasoning included) and reasoning. Records written
+ * before, requests without tokens (images, video, speech) and the second record of a request a
+ * package and the balance split carry none.
+ */
+export const tokensOf = (record) => {
+  const meta = record.meta ?? {};
+  if (typeof meta.input_tokens !== "number") return undefined;
+  return {
+    input: meta.input_tokens,
+    cached: +meta.cached_tokens || 0,
+    cache_write: +meta.cache_write_tokens || 0,
+    output: +meta.output_tokens || 0,
+    reasoning: +meta.reasoning_tokens || 0,
+  };
+};
+
+/** A row without tokens leaves the cells empty rather than showing a false 0. */
+const tokenCells = (tokens) =>
+  TOKEN_KEYS.map((key) => (tokens ? tokens[key] : ""));
+
 const round = (value, digits = 2) => {
   const k = 10 ** digits;
   return Math.round(value * k) / k;
@@ -65,6 +90,7 @@ export function toRow(record, ctx) {
     service,
     details: details.join(", "),
     kind: kindOf(record, signed),
+    tokens: tokensOf(record),
     amount: Math.abs(signed),
     currency: packageCredit
       ? ctx.currency.title
@@ -100,9 +126,16 @@ export function buildReport(rows) {
       accountName: row.accountName,
       currency: row.currency,
       count: 0,
+      tokens: undefined,
       ...emptyKinds(),
     };
     service.count += 1;
+    if (row.tokens) {
+      const sum =
+        service.tokens ?? Object.fromEntries(TOKEN_KEYS.map((key) => [key, 0]));
+      for (const key of TOKEN_KEYS) sum[key] += row.tokens[key];
+      service.tokens = sum;
+    }
     service[row.kind] += row.amount;
     services.set(serviceKey, service);
 
@@ -151,6 +184,9 @@ export function downloadReport(report, { t, period, fileName }) {
     utils.book_append_sheet(book, ws, sheetName(name, taken));
   const kindTitles = KINDS.map((kind) => t(`invoices.full_report.kind_${kind}`));
   const kindValues = (line) => KINDS.map((kind) => round(line[kind]));
+  const tokenTitles = TOKEN_KEYS.map((key) =>
+    t(`invoices.full_report.tokens_${key}`)
+  );
   const oneCurrency =
     new Set(report.summary.map((line) => line.currency)).size <= 1;
 
@@ -192,6 +228,7 @@ export function downloadReport(report, { t, period, fileName }) {
           t("invoices.reports.service"),
           t("invoices.full_report.account"),
           t("invoices.full_report.count"),
+          ...tokenTitles,
           ...kindTitles,
           t("invoices.full_report.currency"),
         ],
@@ -199,11 +236,12 @@ export function downloadReport(report, { t, period, fileName }) {
           line.service,
           line.accountName,
           line.count,
+          ...tokenCells(line.tokens),
           ...kindValues(line),
           line.currency,
         ]),
       ],
-      [36, 30, 10, 18, 18, 18, 10]
+      [36, 30, 10, 14, 14, 14, 14, 14, 18, 18, 18, 10]
     ),
     t("invoices.full_report.services")
   );
@@ -217,6 +255,7 @@ export function downloadReport(report, { t, period, fileName }) {
             t("transactionPaymentDate"),
             t("invoices.reports.service"),
             t("invoices.full_report.details"),
+            ...tokenTitles,
             t("invoices.full_report.kind"),
             t("invoices.reports.amount"),
             t("invoices.full_report.currency"),
@@ -226,12 +265,13 @@ export function downloadReport(report, { t, period, fileName }) {
             row.paid,
             row.service,
             row.details,
+            ...tokenCells(row.tokens),
             t(`invoices.full_report.kind_${row.kind}`),
             round(row.amount, 6),
             row.currency,
           ]),
         ],
-        [20, 20, 36, 44, 18, 12, 10]
+        [20, 20, 36, 44, 14, 14, 14, 14, 14, 18, 12, 10]
       ),
       account.name
     );

@@ -42,12 +42,14 @@
 
     <div v-else class="ai-packages__grid">
       <div
-        v-for="offer of shownOffers"
-        :key="offer.key"
+        v-for="{ family, variants, offer } of cards"
+        :key="family"
         class="ai-packages__card"
-        :class="{ 'ai-packages__card--active': offer.key === selected }"
+        :class="{
+          'ai-packages__card--active': variants.some((v) => v.key === selected),
+        }"
       >
-        <h2 class="ai-packages__name">{{ offer.title }}</h2>
+        <h2 class="ai-packages__name">{{ family }}</h2>
         <div v-if="offer.tagline" class="ai-packages__tagline">
           {{ offer.tagline }}
         </div>
@@ -76,7 +78,43 @@
             +{{ offer.bonus }}%
           </span>
         </div>
-        <div v-if="offer.seats" class="ai-packages__muted">
+        <div
+          v-if="variants.length > 1"
+          class="ai-packages__muted ai-packages__seats"
+        >
+          <i18n-t keypath="ai_packages.seats" :plural="offer.seats">
+            <template #n>
+              <span class="ai-packages__seats-switch" role="radiogroup">
+                <button
+                  v-for="variant of variants"
+                  :key="variant.key"
+                  type="button"
+                  role="radio"
+                  class="ai-packages__seats-item"
+                  :class="{
+                    'ai-packages__seats-item--active': variant.key === offer.key,
+                  }"
+                  :aria-checked="variant.key === offer.key"
+                  @click="picked[family] = variant.key"
+                >
+                  {{ variant.seats || "∞" }}
+                </button>
+              </span>
+            </template>
+          </i18n-t>
+          <template v-if="offer.seats > 1">
+            ·
+            {{
+              t("ai_packages.per_seat", {
+                amount: `${formatPrice(perSeat(offer))} ${currency.title}`,
+              })
+            }}
+            <span v-if="seatSaving(offer, variants) > 0" class="ai-packages__saving">
+              −{{ seatSaving(offer, variants) }}%
+            </span>
+          </template>
+        </div>
+        <div v-else-if="offer.seats" class="ai-packages__muted">
           {{ t("ai_packages.seats", offer.seats) }}
         </div>
         <div v-if="deals[offer.key]" class="ai-packages__deal">
@@ -283,11 +321,52 @@ const shownOffers = computed(() =>
     : offers.value,
 );
 
-/** A package linked from the chat opens on its own side of the switch. */
+/**
+ * Packages that differ only in seats share a title up to its trailing parentheses:
+ * "AI ОПТИМА (5 мест)" and "AI ОПТИМА (10 мест)" are one card with a seat switch.
+ */
+const familyOf = (title = "") => title.replace(/\s*\([^()]*\)\s*$/, "").trim() || title;
+
+/** The variant chosen on each card, by family; a card starts on its fewest seats. */
+const picked = ref({});
+
+const cards = computed(() => {
+  const families = new Map();
+
+  for (const offer of shownOffers.value) {
+    const family = familyOf(offer.title);
+    if (!families.has(family)) families.set(family, []);
+    families.get(family).push(offer);
+  }
+
+  return [...families].map(([family, variants]) => {
+    // no seats means the whole organization: the biggest variant
+    variants.sort((a, b) => (a.seats || Infinity) - (b.seats || Infinity));
+
+    return {
+      family,
+      variants,
+      offer: variants.find((v) => v.key === picked.value[family]) ?? variants[0],
+    };
+  });
+});
+
+const perSeat = (offer) => offer.price / offer.seats;
+
+/** How much cheaper a seat is here than in the family's smallest variant, in percent. */
+const seatSaving = (offer, variants) => {
+  const base = variants.find((v) => v.seats > 1 && v.price > 0);
+  if (!base || base === offer || !offer.price) return 0;
+  return Math.round((1 - perSeat(offer) / perSeat(base)) * 100);
+};
+
+/** A package linked from the chat opens on its own side of the switch, with its seats picked. */
 watch(
   () => offers.value.find((o) => o.key === props.selected),
   (offer) => {
-    if (offer) audience.value = audienceOf(offer);
+    if (!offer) return;
+    audience.value = audienceOf(offer);
+    picked.value[familyOf(offer.title)] = offer.key;
   },
   { immediate: true },
 );
@@ -480,6 +559,52 @@ export default { name: "AiPackages" };
   font-size: 1rem;
 }
 
+/* The seat switch sits inside the "for N people" line, so a card keeps the others' height. */
+.ai-packages__seats-switch {
+  display: inline-flex;
+  gap: 2px;
+  margin: 0 2px;
+  padding: 1px;
+  border: 1px solid var(--border_color);
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+.ai-packages__seats-item {
+  min-width: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  line-height: 1.5;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.ai-packages__seats-item:not(.ai-packages__seats-item--active):hover {
+  color: var(--main);
+}
+
+.ai-packages__seats-item:focus-visible {
+  outline: 2px solid var(--main);
+  outline-offset: 2px;
+}
+
+.ai-packages__seats-item--active {
+  color: #fff;
+  background-color: var(--main);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-packages__seats-item {
+    transition: none;
+  }
+}
+
 .ai-packages__price {
   margin-top: 28px;
   font-size: 1.5rem;
@@ -504,6 +629,11 @@ export default { name: "AiPackages" };
   color: #fff;
   background-color: var(--success);
   font-size: 0.8rem;
+}
+
+.ai-packages__saving {
+  color: var(--success);
+  font-weight: 500;
 }
 
 .ai-packages__old-price {
