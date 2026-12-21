@@ -347,7 +347,7 @@ async function setImages() {
   if (!product.value) return;
   const filtered = addonsStore.addons.filter(
     ({ uuid }) =>
-      cloudStore.plan.addons.includes(uuid) ||
+      cloudStore.plan.addons?.includes(uuid) ||
       product.value.addons?.includes(uuid),
   );
   const list = [];

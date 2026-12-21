@@ -968,7 +968,7 @@ export default {
         return this.$t("The last character must not be special");
       }
       // same rule as the order form: components/cloud/modules/keyweb/panels/os.vue
-      if (!/^(?=.*\d)[\w+=._!*-]{9,32}$/.test(password)) {
+      if (!/^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])[\w+=._!*-]{9,32}$/.test(password)) {
         return `${this.$t(
           "Password must contain uppercase letters, numbers and symbols"
         )} (+-.-_!*)`;
@@ -1004,7 +1004,7 @@ export default {
     setOS(item, index) {
       if (!item || item.unavailable) return;
       this.reinstallOSName = item.name;
-      this.reinstallOS = index ?? item.id;
+      this.reinstallOS = item.id ?? index;
     },
     async getImages() {
       this.isRenameLoading = true;
@@ -1015,7 +1015,7 @@ export default {
           action: this.isKeywebReinstall ? "reinstall_templates" : "images",
         });
 
-        this.images = meta.images;
+        this.images = meta?.images ?? [];
       } catch (error) {
         const message = error.response?.data?.message ?? error.message ?? error;
 
