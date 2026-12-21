@@ -110,6 +110,9 @@
                           v-model:value="reinstallPassword"
                           autocomplete="new-password"
                         />
+                        <p style="margin-top: 6px; font-size: 12px; opacity: 0.7">
+                          {{ $t("keyweb_reinstall_password_hint") }}
+                        </p>
                       </template>
                     </a-spin>
                   </a-modal>
@@ -964,14 +967,9 @@ export default {
 
       if (!this.reinstallOS) return this.$t("select OS");
       if (!password) return this.$t("ssl_product.field is required");
-      if (/[^a-zA-Z0-9]$/.test(password)) {
-        return this.$t("The last character must not be special");
-      }
-      // same rule as the order form: components/cloud/modules/keyweb/panels/os.vue
-      if (!/^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])[\w+=._!*-]{9,32}$/.test(password)) {
-        return `${this.$t(
-          "Password must contain uppercase letters, numbers and symbols"
-        )} (+-.-_!*)`;
+      // Keyweb /reinstall rejects special characters like ! and +
+      if (!/^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])[a-zA-Z0-9]{8,32}$/.test(password)) {
+        return this.$t("keyweb_reinstall_password_hint");
       }
     },
     openVpsReinstall() {

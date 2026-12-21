@@ -171,6 +171,7 @@
     "Password is too short": "Hasło jest za krótkie",
     "pass at least 10 characters": "Hasło musi mieć co najmniej 10 znaków",
     "Password must contain uppercase letters, numbers and symbols": "Hasło musi zawierać wielkie litery, cyfry i symbole",
+    "keyweb_reinstall_password_hint": "Hasło musi mieć od 8 do 32 znaków i zawierać wielkie oraz małe litery łacińskie i cyfry (bez znaków specjalnych)",
     "The last character must not be special": "Ostatni znak nie może być znakiem specjalnym",
     "The username must be without special characters": "Nazwa użytkownika nie może zawierać znaków specjalnych",
     "The hostname must be without special characters": "Nazwa hosta nie może zawierać znaków specjalnych",
