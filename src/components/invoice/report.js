@@ -19,10 +19,14 @@ const kindOf = (record, amount) => {
   return amount < 0 ? "credited" : "charged";
 };
 
+/** The token columns, in order; each key is also the column's locale key. */
+const TOKEN_KEYS = ["input", "cached", "cache_write", "output", "reasoning"];
+
 /**
- * The tokens the AI driver writes on a request's record: input (cached ones included), cached and
- * output. Records written before, requests without tokens (images, video, speech) and the second
- * record of a request a package and the balance split carry none.
+ * The tokens the AI driver writes on a request's record: input (cached and cache-written ones
+ * included), cached, written to cache, output (reasoning included) and reasoning. Records written
+ * before, requests without tokens (images, video, speech) and the second record of a request a
+ * package and the balance split carry none.
  */
 export const tokensOf = (record) => {
   const meta = record.meta ?? {};
@@ -30,13 +34,15 @@ export const tokensOf = (record) => {
   return {
     input: meta.input_tokens,
     cached: +meta.cached_tokens || 0,
+    cache_write: +meta.cache_write_tokens || 0,
     output: +meta.output_tokens || 0,
+    reasoning: +meta.reasoning_tokens || 0,
   };
 };
 
 /** A row without tokens leaves the cells empty rather than showing a false 0. */
 const tokenCells = (tokens) =>
-  tokens ? [tokens.input, tokens.cached, tokens.output] : ["", "", ""];
+  TOKEN_KEYS.map((key) => (tokens ? tokens[key] : ""));
 
 const round = (value, digits = 2) => {
   const k = 10 ** digits;
@@ -125,10 +131,9 @@ export function buildReport(rows) {
     };
     service.count += 1;
     if (row.tokens) {
-      const sum = service.tokens ?? { input: 0, cached: 0, output: 0 };
-      sum.input += row.tokens.input;
-      sum.cached += row.tokens.cached;
-      sum.output += row.tokens.output;
+      const sum =
+        service.tokens ?? Object.fromEntries(TOKEN_KEYS.map((key) => [key, 0]));
+      for (const key of TOKEN_KEYS) sum[key] += row.tokens[key];
       service.tokens = sum;
     }
     service[row.kind] += row.amount;
@@ -179,7 +184,7 @@ export function downloadReport(report, { t, period, fileName }) {
     utils.book_append_sheet(book, ws, sheetName(name, taken));
   const kindTitles = KINDS.map((kind) => t(`invoices.full_report.kind_${kind}`));
   const kindValues = (line) => KINDS.map((kind) => round(line[kind]));
-  const tokenTitles = ["input", "cached", "output"].map((key) =>
+  const tokenTitles = TOKEN_KEYS.map((key) =>
     t(`invoices.full_report.tokens_${key}`)
   );
   const oneCurrency =
@@ -236,7 +241,7 @@ export function downloadReport(report, { t, period, fileName }) {
           line.currency,
         ]),
       ],
-      [36, 30, 10, 14, 14, 14, 18, 18, 18, 10]
+      [36, 30, 10, 14, 14, 14, 14, 14, 18, 18, 18, 10]
     ),
     t("invoices.full_report.services")
   );
@@ -266,7 +271,7 @@ export function downloadReport(report, { t, period, fileName }) {
             row.currency,
           ]),
         ],
-        [20, 20, 36, 44, 14, 14, 14, 18, 12, 10]
+        [20, 20, 36, 44, 14, 14, 14, 14, 14, 18, 12, 10]
       ),
       account.name
     );

@@ -147,6 +147,7 @@
     "Network control": "Quản lý mạng",
     "Boot order": "Thứ tự khởi động",
     "Delete": "Xóa",
+    "delete_cooldown_24h": "Chỉ có thể xóa sau 24 giờ kể từ khi đặt hàng",
     "Snapshots": "Snapshots",
     "input password": "Nhập mật khẩu",
     "order server": "Đặt hàng server",
