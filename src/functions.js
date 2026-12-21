@@ -43,6 +43,15 @@ export function isInstanceDeleted(instance) {
   return instance?.status === "DEL" || instance?.state?.state === "DELETED";
 }
 
+export const INSTANCE_DELETE_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+
+export function isInstanceDeleteCooldown(instance, now = Date.now()) {
+  const created = Number(instance?.created);
+  if (!Number.isFinite(created) || created <= 0) return false;
+
+  return now - created * 1000 < INSTANCE_DELETE_COOLDOWN_MS;
+}
+
 export function debounce(func, ms) {
   let timeout;
 

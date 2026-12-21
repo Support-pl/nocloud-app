@@ -42,21 +42,31 @@
                     :title="$t('Menu')"
                     :footer="null"
                   >
-                    <a-button
+                    <a-tooltip
                       v-for="btn in menuOptions"
                       :key="btn.title"
-                      block
-                      class="menu__button"
-                      :danger="btn.isDanger"
-                      :disabled="disabledMenu(btn.title.toLowerCase())"
-                      :loading="btn.icon === 'delete' ? isDeleteLoading : false"
-                      @click="btn.onclick(...btn.params)"
+                      :title="
+                        btn.title === 'Delete' && isDeleteCooldown()
+                          ? $t('delete_cooldown_24h')
+                          : undefined
+                      "
                     >
-                      <template #icon>
-                        <component :is="icons[btn.icon]" />
-                      </template>
-                      {{ $t(btn.title) }}
-                    </a-button>
+                      <span class="menu__button-wrap">
+                        <a-button
+                          block
+                          class="menu__button"
+                          :danger="btn.isDanger"
+                          :disabled="disabledMenu(btn.title.toLowerCase())"
+                          :loading="btn.title === 'Delete' ? isDeleteLoading : false"
+                          @click="btn.onclick(...btn.params)"
+                        >
+                          <template #icon>
+                            <component :is="icons[btn.icon]" />
+                          </template>
+                          {{ $t(btn.title) }}
+                        </a-button>
+                      </span>
+                    </a-tooltip>
                   </a-modal>
                   <a-modal
                     v-model:open="modal.rename"
@@ -303,7 +313,7 @@ import networkControl from "@/components/cloud/options/networkControl.vue";
 import accessManager from "@/components/cloud/options/accessManager.vue";
 import loading from "@/components/ui/loading.vue";
 import imagesList from "@/components/ui/images.vue";
-import { getInstStatusColor } from "@/functions";
+import { getInstStatusColor, isInstanceDeleteCooldown } from "@/functions";
 
 const leftIcon = defineAsyncComponent(() =>
   import("@ant-design/icons-vue/LeftOutlined")
@@ -602,6 +612,9 @@ export default {
       "invokeAction",
       "updateInstance",
     ]),
+    isDeleteCooldown() {
+      return isInstanceDeleteCooldown(this.VM);
+    },
     disabledMenu(menuName) {
       if (menuName === "reinstall" && this.isKeywebReinstall) {
         return (
@@ -611,6 +624,10 @@ export default {
         );
       }
 
+      if (menuName === "delete") {
+        return !!this.VM.data?.lock || this.isDeleteCooldown();
+      }
+
       const states = ["RUNNING", "STOPPED", "POWEROFF", "SUSPENDED"];
 
       if (this.VM?.product && menuName === "resize") {
@@ -618,7 +635,6 @@ export default {
       }
       if (states.find((state) => this.stateVM.includes(state))) {
         if (this.VM.data?.lock) return true;
-        if (menuName === "delete") return false;
         if (
           this.VM.billingPlan?.kind === "DYNAMIC" &&
           this.stateVM === "SUSPENDED"
@@ -899,6 +915,7 @@ export default {
       }
     },
     sendDelete() {
+      if (this.disabledMenu("delete")) return;
       this.$confirm({
         title: this.$t("Do you want to delete this virtual machine?"),
         okType: "danger",
@@ -1355,7 +1372,10 @@ export default {
 .disabled:active {
   animation: shake 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
-.menu__button:not(:last-child) {
+.menu__button-wrap {
+  display: block;
+}
+.menu__button-wrap:not(:last-child) {
   margin-bottom: 10px;
 }
 @keyframes shake {
