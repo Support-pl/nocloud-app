@@ -99,6 +99,7 @@
     "Password is too short": "Password is too short",
     "pass at least 10 characters": "Password must be at least 10 characters",
     "Password must contain uppercase letters, numbers and symbols": "Password must contain uppercase letters, numbers and symbols",
+    "keyweb_reinstall_password_hint": "Password must be 8-32 characters and contain uppercase and lowercase Latin letters and numbers (no special characters)",
     "The last character must not be special": "The last character must not be special",
     "The username must be without special characters": "The username must be without special characters",
     "The hostname must be without special characters": "The hostname must be without special characters",
