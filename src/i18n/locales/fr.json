@@ -171,7 +171,6 @@
     "Network control": "La gestion du réseau",
     "Boot order": "Ordre de démarrage",
     "Delete": "Effacer",
-    "delete_cooldown_24h": "La suppression est disponible 24 heures après la commande",
     "Snapshots": "Instantanés",
     "snapshot": "instantané",
     "input password": "Saisir mot de passe",

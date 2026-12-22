@@ -42,31 +42,21 @@
                     :title="$t('Menu')"
                     :footer="null"
                   >
-                    <a-tooltip
+                    <a-button
                       v-for="btn in menuOptions"
                       :key="btn.title"
-                      :title="
-                        btn.title === 'Delete' && isDeleteCooldown()
-                          ? $t('delete_cooldown_24h')
-                          : undefined
-                      "
+                      block
+                      class="menu__button"
+                      :danger="btn.isDanger"
+                      :disabled="disabledMenu(btn.title.toLowerCase())"
+                      :loading="btn.title === 'Delete' ? isDeleteLoading : false"
+                      @click="btn.onclick(...btn.params)"
                     >
-                      <span class="menu__button-wrap">
-                        <a-button
-                          block
-                          class="menu__button"
-                          :danger="btn.isDanger"
-                          :disabled="disabledMenu(btn.title.toLowerCase())"
-                          :loading="btn.title === 'Delete' ? isDeleteLoading : false"
-                          @click="btn.onclick(...btn.params)"
-                        >
-                          <template #icon>
-                            <component :is="icons[btn.icon]" />
-                          </template>
-                          {{ $t(btn.title) }}
-                        </a-button>
-                      </span>
-                    </a-tooltip>
+                      <template #icon>
+                        <component :is="icons[btn.icon]" />
+                      </template>
+                      {{ $t(btn.title) }}
+                    </a-button>
                   </a-modal>
                   <a-modal
                     v-model:open="modal.rename"
@@ -1370,10 +1360,7 @@ export default {
 .disabled:active {
   animation: shake 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
-.menu__button-wrap {
-  display: block;
-}
-.menu__button-wrap:not(:last-child) {
+.menu__button:not(:last-child) {
   margin-bottom: 10px;
 }
 @keyframes shake {

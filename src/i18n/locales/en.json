@@ -216,7 +216,6 @@
     "Boot order": "Boot Order",
     "Logs": "Logs",
     "Delete": "Delete",
-    "delete_cooldown_24h": "Deletion is available 24 hours after ordering",
     "Snapshots": "Snapshots",
     "Snapshot": "Snapshot",
     "snapshot": "snapshot",
