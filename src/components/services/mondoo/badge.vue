@@ -90,8 +90,23 @@
         </div>
       </template>
 
-      <!-- The whole card is the link; this only says so. -->
-      <span class="security__cta">{{ $t("mondoo.card.open") }} →</span>
+      <!-- An unpaid invoice for the check: pay it here, without the link. -->
+      <div v-if="unpaidInvoice" class="security__note">
+        {{ $t("mondoo.card.unpaid") }}
+      </div>
+
+      <div class="security__actions">
+        <button
+          v-if="unpaidInvoice"
+          type="button"
+          class="security__pay"
+          @click.prevent.stop="payInvoice"
+        >
+          {{ $t("mondoo.pay") }}
+        </button>
+        <!-- The whole card is the link; this only says so. -->
+        <span class="security__cta">{{ $t("mondoo.card.open") }} →</span>
+      </div>
     </div>
   </router-link>
 
@@ -134,6 +149,9 @@ import { useI18n } from "vue-i18n";
 import api from "@/api.js";
 import { useInstancesStore } from "@/stores/instances.js";
 import { useSpStore } from "@/stores/sp.js";
+import { useAuthStore } from "@/stores/auth.js";
+import { useInvoicesStore } from "@/stores/invoices.js";
+import { GetInvoicesRequest } from "nocloud-proto/proto/es/billing/billing_pb";
 import {
   cleanDomains,
   covers as coversDomain,
@@ -228,6 +246,39 @@ async function loadSummary(again = false) {
   }
 }
 watch(() => scan.value?.uuid, () => loadSummary(), { immediate: true });
+
+// The check's latest invoice, when it is waiting for payment: after the trial
+// the subscription bills itself, and the card offers to pay right here.
+const authStore = useAuthStore();
+const invoicesStore = useInvoicesStore();
+const unpaidInvoice = ref(null);
+async function loadInvoice() {
+  const uuid = scan.value?.uuid;
+  unpaidInvoice.value = null;
+  if (!uuid || !authStore.can("invoice")) return;
+  try {
+    const invoices = await invoicesStore.invoicesApi.getInvoices(
+      GetInvoicesRequest.fromJson({
+        page: 1,
+        limit: 1,
+        sort: "DESC",
+        field: "created",
+        filters: { instances: [uuid] },
+      })
+    );
+    const last = invoices.toJson().pool?.[0];
+    if (uuid === scan.value?.uuid && last?.status === "UNPAID") {
+      unpaidInvoice.value = last;
+    }
+  } catch {
+    // no invoice to offer
+  }
+}
+watch(() => scan.value?.uuid, loadInvoice, { immediate: true });
+async function payInvoice() {
+  const link = await invoicesStore.getPaymentLink(unpaidInvoice.value.uuid);
+  window.open(link, "_blank");
+}
 onBeforeUnmount(() => {
   unmounted = true;
   clearTimeout(askTimer);
@@ -604,9 +655,30 @@ export default { name: "MondooBadge" };
 
 
 
+.security__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.security__pay {
+  padding: 5px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--err);
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.security__pay:hover {
+  filter: brightness(1.08);
+}
+
 .security__cta {
   display: inline-block;
-  margin-top: 12px;
   padding: 5px 16px;
   border-radius: 8px;
   background: var(--main);

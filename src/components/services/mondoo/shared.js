@@ -126,6 +126,21 @@ export function scanFor(instances, domain) {
     .sort((a, b) => closest(b) - closest(a))[0];
 }
 
+// The domains the customer's Mondoo scans already check, typed in by hand
+// too: the order page lists them as checked, not as missing.
+export function scannedDomains(instances) {
+  return cleanDomains(
+    (instances ?? [])
+      .filter(
+        (inst) =>
+          inst.type === "mondoo" &&
+          !inst.config?.instance &&
+          !["DELETED", "DELETING"].includes(inst.state?.state)
+      )
+      .flatMap((inst) => inst.config?.domains ?? [])
+  );
+}
+
 // The domains the customer's other services live on: hosting, SSL, domains.
 // The customer's services that carry a domain (hosting, a registered domain),
 // as domain -> service uuid: the first service of each domain.

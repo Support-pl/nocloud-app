@@ -3,9 +3,9 @@
     <div class="container">
       <div class="service-page-card">
         <template v-if="service">
-          <!-- A Mondoo scan leads with its results; billing follows below. -->
+          <!-- A Mondoo scan: its subscription first (what it costs, when it
+               renews, an invoice to pay), then the results. -->
           <template v-if="isMondoo">
-            <component :is="getModuleButtons" :service="service" />
             <div class="service-page__section">
               {{ t("mondoo.subscription") }}
             </div>
@@ -15,17 +15,45 @@
                   {{ t("mondoo.trial line", { date: mondooTrialEnds }) }}
                 </span>
                 <span>
-                  <template v-if="mondooTrialEnds">{{ t("mondoo.landing.then") }}</template>
+                  <template v-if="mondooTrialEnds">{{ t("mondoo.landing.then") }}&nbsp;</template>
                   <b>{{ service.recurringamount }} {{ currency.title }}</b>
                   / {{ service.billingcycle?.toLowerCase() }}
                 </span>
                 <span v-if="service.nextduedate !== '0000-00-00'">
                   {{ t("mondoo.renews", { date: localDate(service.nextduedate) }) }}
                 </span>
+                <span v-if="lastInvoice">
+                  {{ capitalize(t("invoice status")) }}:
+                  <a-tag :color="getInvoiceStatusColor" class="subscription__tag">
+                    {{ t(lastInvoice.status) }}
+                  </a-tag>
+                </span>
+                <span v-if="lastInvoice">
+                  {{ capitalize(t("userService.auto renew")) }}:
+                  <a-switch
+                    size="small"
+                    :loading="isUpdateAutoRenewLoading"
+                    :checked="service.meta?.autoRenew"
+                    @update:checked="updateInstanceAutoRenew"
+                  />
+                </span>
               </div>
-              <div v-if="isActionsActive" class="subscription__actions">
+              <div
+                v-if="isActionsActive || lastInvoice"
+                class="subscription__actions"
+              >
+                <a-button
+                  v-if="lastInvoice"
+                  size="small"
+                  :type="invoiceUnpaid ? 'primary' : 'default'"
+                  @click="clickOnInvoice"
+                >
+                  {{ t(invoiceUnpaid ? "mondoo.pay" : "open") }}
+                </a-button>
                 <a-button
                   v-if="
+                    isActionsActive &&
+                    !invoiceUnpaid &&
                     service.nextduedate !== '0000-00-00' &&
                     authStore.can('invoice')
                   "
@@ -35,7 +63,7 @@
                   {{ capitalize(t("renew")) }}
                 </a-button>
                 <a-button
-                  v-if="!authStore.isMember"
+                  v-if="isActionsActive && !authStore.isMember"
                   danger
                   size="small"
                   @click="sendDelete"
@@ -44,6 +72,7 @@
                 </a-button>
               </div>
             </div>
+            <component :is="getModuleButtons" :service="service" />
           </template>
 
           <div v-else class="service-page__header">
@@ -169,7 +198,7 @@
             </div>
           </div>
 
-          <div v-if="lastInvoice" class="service-page__info">
+          <div v-if="lastInvoice && !isMondoo" class="service-page__info">
             <div
               class="service-page__info-title"
               :style="{ display: 'inline-block', width: '50%' }"
@@ -420,6 +449,7 @@ const getInvoiceStatusColor = computed(() => {
       return "";
   }
 });
+const invoiceUnpaid = computed(() => lastInvoice.value?.status === "UNPAID");
 const getModuleButtons = computed(() => {
   if (!service.value.groupname) return;
   const { status, state } = service.value;
@@ -859,12 +889,24 @@ export default {
   font-size: 1.1rem;
   font-weight: 700;
 }
+/* The subscription heads the page: no rule above it. */
+.service-page__section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
 .subscription {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 16px;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border_color, #ececec);
+}
+.subscription__tag {
+  margin: 0;
 }
 .subscription__facts {
   display: flex;

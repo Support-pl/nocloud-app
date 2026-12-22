@@ -151,8 +151,8 @@
                     {{ $t("mondoo.pick.add") }}
                   </a-button>
                 </div>
-                <div class="card__hint" :class="{ 'card__hint--error': domainError }">
-                  {{ domainError || $t("mondoo.pick.other domain hint") }}
+                <div v-if="domainError" class="card__hint card__hint--error">
+                  {{ domainError }}
                 </div>
               </div>
             </section>
@@ -239,12 +239,24 @@
           @ok="orderClickHandler"
           @cancel="modal.confirmCreate = false"
         >
-          <p>{{ $t("order_services.Do you want to order") }}:</p>
+          <!-- All on trial: ask to start the free test; otherwise the usual order question. -->
+          <p class="confirm__question">
+            <template v-if="allTrial">
+              {{ $t("mondoo.confirm.trial question", { n: trialLines[0].product.trialDays }) }}
+            </template>
+            <template v-else>{{ $t("order_services.Do you want to order") }}:</template>
+          </p>
           <ul class="confirm__list">
-            <li v-for="line in lines" :key="line.key">{{ line.label }}</li>
+            <li v-for="line in lines" :key="line.key">
+              <span class="confirm__kind">{{ $t(`mondoo.confirm.${line.kind}`) }}:</span>
+              {{ line.label }}
+              <span v-if="!allTrial && line.trial" class="confirm__trial">
+                · {{ $t("mondoo.confirm.free days", { n: line.product.trialDays }) }}
+              </span>
+            </li>
           </ul>
-          <p v-if="trialLines.length">
-            {{ $t("mondoo.trial confirm", { n: trialLines[0].product.trialDays }) }}
+          <p v-if="trialLines.length" class="confirm__terms">
+            {{ $t("mondoo.confirm.after trial") }}
           </p>
         </a-modal>
       </template>
@@ -277,6 +289,7 @@ import {
   domainOwners,
   isDomain,
   ownDomains,
+  scannedDomains,
   ownServers,
   periodLabel,
   scanFor,
@@ -470,6 +483,7 @@ const customDomains = ref([]);
 const domainOptions = computed(() =>
   cleanDomains([
     ...ownDomains(instancesStore.getInstances),
+    ...scannedDomains(instancesStore.getInstances),
     ...customDomains.value,
   ]).map((name) => ({
     name,
@@ -570,6 +584,9 @@ const lines = computed(() => {
 });
 
 const trialLines = computed(() => lines.value.filter((line) => line.trial));
+const allTrial = computed(
+  () => !!lines.value.length && trialLines.value.length === lines.value.length
+);
 const round = (n) => Math.round(n * 100) / 100;
 const total = computed(() =>
   round(
@@ -1236,6 +1253,18 @@ export default { name: "MondooComponent" };
   margin-top: 14px;
 }
 
+.confirm__question {
+  font-weight: 600;
+}
+.confirm__kind {
+  color: var(--gray);
+}
+.confirm__trial {
+  color: var(--success);
+}
+.confirm__terms {
+  white-space: pre-line;
+}
 .confirm__list {
   padding-left: 18px;
 }
