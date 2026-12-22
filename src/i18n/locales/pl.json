@@ -288,7 +288,6 @@
     "Boot order": "Kolejność Rozruchu",
     "Logs": "Logi",
     "Delete": "Usunąć",
-    "delete_cooldown_24h": "Usunięcie jest dostępne po 24 godzinach od zamówienia",
     "Snapshots": "Snapshoty",
     "Snapshot": "Snapshot",
     "snapshot": "snapshot",
