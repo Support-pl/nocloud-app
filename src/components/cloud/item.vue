@@ -35,16 +35,7 @@
         >
       </div>
       <div v-else-if="networking.length < 2" class="item__status">
-        {{
-          showcase?.promo?.[locale]?.title ??
-          showcase?.title ??
-          providersStore.getShowcases.find(({ uuid }) => uuid === instance.uuid)
-            ?.title ??
-          providersStore.servicesProviders.find((sp) => sp.uuid === instance.sp)
-            ?.title ??
-          instance.domain ??
-          instance.groupname
-        }}
+        {{ subtitle }}
       </div>
 
       <a-collapse
@@ -254,11 +245,34 @@ const title = computed(() =>
   !activeKey.value.includes("1") ? `IP: ${networking.value[0]}` : "IP's:",
 );
 
-const showcase = computed(() =>
-  providersStore.getShowcases.find(
-    ({ plans }) => !!plans.includes(props.instance.billingPlan?.uuid),
-  ),
-);
+// The showcase the service was ordered from: the one with its plan, and of
+// its services provider when several showcases share the plan.
+const showcase = computed(() => {
+  const { billingPlan, sp } = props.instance;
+  const withPlan = providersStore.getShowcases.filter(({ plans }) =>
+    plans.includes(billingPlan?.uuid),
+  );
+
+  return (
+    withPlan.find(({ servicesProvider }) =>
+      servicesProvider.endsWith(`-${sp}`),
+    ) ?? withPlan[0]
+  );
+});
+// What the client bought, in the client's words: the showcase name, else the
+// product's name from the plan. Never the services provider's title: that
+// one is named for admins.
+const subtitle = computed(() => {
+  const { billingPlan, product, domain, groupname } = props.instance;
+
+  return (
+    showcase.value?.promo?.[locale.value]?.title ||
+    showcase.value?.title ||
+    billingPlan?.products?.[product]?.title ||
+    domain ||
+    groupname
+  );
+});
 
 const getModuleProductBtn = computed(() => {
   const { groupname: group, domainstatus: status } = props.instance;

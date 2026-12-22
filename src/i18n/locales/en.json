@@ -2089,7 +2089,6 @@
       "per server": "One of your servers, checked over SSH",
       "trial days": "{n} days free",
       "trial note": "Free for the first {n} days, then",
-      "trial confirm": "The first {n} days are free if this account has not used its free trial yet. Otherwise an invoice is issued for the first period.",
       "start trial": "Start free trial",
       "order": "Order",
       "title suffix": "domain check",
@@ -2234,8 +2233,7 @@
         "domains hint": "From the outside: open ports, certificates, mail. Subdomains too",
         "login for servers": "Log in to pick your servers",
         "scanning": "Already checked",
-        "other domain": "Another domain, e.g. example.com",
-        "other domain hint": "A domain of yours that is not among your services",
+        "other domain": "Enter a domain name (if it is not among the services above)",
         "add": "Add",
         "summary": "Your order",
         "nothing": "Tick servers or domains on the left",
@@ -2284,7 +2282,8 @@
             "2": "Open ports",
             "3": "Forgotten subdomains"
           }
-        }
+        },
+        "unpaid": "The invoice for this check is waiting for payment"
       },
       "no results": "No results yet",
       "no results text": "The check ran, but its data has not come in yet. It usually shows up within minutes. If it stays empty, run the check again.",
@@ -2295,7 +2294,15 @@
         "domain": "Domain check",
         "server": "Server check (SSH)",
         "open": "Open the full report · {n} findings"
-      }
+      },
+      "confirm": {
+        "trial question": "Start a free {n}-day test?",
+        "server": "Server check",
+        "domain": "Domain check",
+        "free days": "{n} days free",
+        "after trial": "When the test ends, the subscription starts automatically and an invoice is issued.\nYou can cancel it at any time with the Delete button."
+      },
+      "pay": "Pay"
     },
     "register": {
       "title": "Sign up",
