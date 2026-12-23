@@ -35,9 +35,14 @@
       :type="fixAlert"
       show-icon
       :message="$t(`mondoo.fix.status.${fix.status}`, { title: fix.title })"
-      :description="fix.error"
       class="mondoo__alert"
-    />
+    >
+      <!-- A failed fix: what to do first, the technical reason under it. -->
+      <template v-if="fix.status === 'failed' || fix.error" #description>
+        <div v-if="fix.status === 'failed'">{{ $t("mondoo.fix.failed hint") }}</div>
+        <div v-if="fix.error" class="mondoo__alert-detail">{{ fix.error }}</div>
+      </template>
+    </a-alert>
 
     <div class="hero">
       <div class="hero__grade" :style="{ '--grade-color': gradeColor(worst?.grade) }">
@@ -209,6 +214,7 @@
         :refresh-key="refreshKey"
         :single-host="(summary.assets ?? 0) <= 1"
         :marks="fixMarks"
+        :fix-busy="fixActive ? fix.mrn ?? '' : ''"
         @total="findings.total = $event"
         @fix="watchFix"
       />
@@ -602,6 +608,12 @@ export default { name: "MondooDraw" };
 
 .mondoo__alert {
   margin-bottom: 12px;
+}
+
+.mondoo__alert-detail {
+  margin-top: 4px;
+  color: var(--gray);
+  font-size: 0.8rem;
 }
 
 .hero {
