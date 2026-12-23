@@ -2052,14 +2052,16 @@
           "requested": "Fix queued: {title}",
           "running": "Fix running: {title}",
           "done": "Fix applied: {title}",
-          "failed": "Fix failed: {title}"
+          "failed": "Automatic fix failed: {title}"
         },
         "mark": {
           "requested": "Fix queued",
           "running": "Fixing…",
           "done": "✓ Fixed, waiting for a recheck",
           "failed": "Fix failed"
-        }
+        },
+        "failed hint": "Try fixing it by hand: the finding card says how.",
+        "busy": "Another fix is running on this server. Wait until it finishes."
       },
       "login": {
         "title": "Use a different SSH login",

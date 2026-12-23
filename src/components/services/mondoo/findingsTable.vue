@@ -40,6 +40,7 @@
         :rating="rating"
         :state="state"
         :namespace="namespace"
+        :fix-busy="fixBusy"
         @fix="emit('fix')"
       />
     </template>
@@ -61,6 +62,8 @@ const props = defineProps({
   sample: { type: Object, default: null },
   // Fixes by finding: mrn -> requested, running, done or failed.
   marks: { type: Object, default: () => ({}) },
+  // The finding whose fix is under way on the server, if any: one runs at a time.
+  fixBusy: { type: String, default: "" },
   // A finding of the sample to open, on its page, when the table is shown.
   openMrn: { type: String, default: "" },
   rating: { type: String, default: "" },

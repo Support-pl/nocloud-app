@@ -34,10 +34,16 @@
 
     <div class="finding__title">{{ $t("mondoo.details.fix") }}</div>
     <div v-if="!preset && details.ansible_fix && details.can_fix" class="finding__fix">
-      <a-button type="primary" :disabled="fixRequested" :loading="fixing" @click="confirmFix = true">
+      <a-button
+        type="primary"
+        :disabled="fixRequested || otherFixRunning"
+        :loading="fixing"
+        @click="confirmFix = true"
+      >
         {{ $t("mondoo.fix.button") }}
       </a-button>
       <span v-if="fixRequested" class="finding__fix-note">{{ $t("mondoo.fix.requested") }}</span>
+      <span v-else-if="otherFixRunning" class="finding__fix-note">{{ $t("mondoo.fix.busy") }}</span>
 
       <a-modal
         :open="confirmFix"
@@ -88,8 +94,9 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { message } from "ant-design-vue";
+import { useI18n } from "vue-i18n";
 import markdown from "markdown-it";
 import api from "@/api.js";
 import MondooLoginForm from "./loginForm.vue";
@@ -103,6 +110,8 @@ const props = defineProps({
   rating: { type: String, default: "" },
   state: { type: String, default: "" },
   namespace: { type: String, default: "" },
+  // The finding whose fix is under way on the server, if any.
+  fixBusy: { type: String, default: "" },
 });
 
 // HTML in the source is escaped, not rendered.
@@ -132,10 +141,21 @@ const meaning = computed(() => {
   return { more, shown: more && !showAll.value ? parts[0] : text };
 });
 
+const i18n = useI18n();
 const emit = defineEmits(["fix"]);
 const confirmFix = ref(false);
 const fixing = ref(false);
 const fixRequested = ref(false);
+// The driver runs one fix per server at a time: while another one runs, this
+// one waits instead of being refused.
+const otherFixRunning = computed(() => !!props.fixBusy && props.fixBusy !== props.mrn);
+watch(
+  () => props.fixBusy,
+  (mrn) => {
+    if (mrn === props.mrn) fixRequested.value = true;
+  },
+  { immediate: true }
+);
 const login = ref(emptyLogin());
 
 async function runFix() {
@@ -150,7 +170,9 @@ async function runFix() {
     fixRequested.value = true;
     emit("fix");
   } catch (error) {
-    message.error(error.response?.data?.message ?? error.message ?? error);
+    const text = String(error.response?.data?.message ?? error.message ?? error);
+    // Another fix started in the meantime (in another tab, say).
+    message.error(/another fix is still running/i.test(text) ? i18n.t("mondoo.fix.busy") : text);
   } finally {
     fixing.value = false;
     confirmFix.value = false;
