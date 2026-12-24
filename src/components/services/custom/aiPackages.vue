@@ -172,7 +172,7 @@
               }}
             </a>
           </div>
-          <div v-else class="ai-packages__muted">
+          <div v-else-if="!offer.onGroup" class="ai-packages__muted">
             {{ t("ai_packages.all_models") }}
           </div>
         </div>
@@ -217,7 +217,10 @@ const expanded = ref({});
 const promocodesStore = usePromocodesStore();
 const chatsStore = useChatsStore();
 const { globalModelsList } = storeToRefs(chatsStore);
-onMounted(() => chatsStore.fetch_models_list());
+onMounted(() => {
+  chatsStore.fetch_models_list();
+  chatsStore.fetch_model_groups();
+});
 
 /** The AI driver's models by key, for their titles. */
 const modelsByKey = computed(
@@ -290,10 +293,9 @@ const offers = computed(() =>
         credit,
         bonus: price > 0 ? Math.round((credit / price - 1) * 100) : 0,
         seats: +product.meta?.ai_seats || 0,
-        models: (Array.isArray(product.meta?.ai_models)
-          ? product.meta.ai_models
-          : []
-        ).map((modelKey) => {
+        // a package on a model group never pays for every model, even before the groups load
+        onGroup: Boolean(product.meta?.ai_model_group),
+        models: chatsStore.packageModelKeys(product.meta).map((modelKey) => {
           const model = modelsByKey.value.get(modelKey);
           return { key: modelKey, name: model?.name || modelKey };
         }),

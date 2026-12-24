@@ -32,10 +32,10 @@
       <div class="ai-package__stat">
         <div class="ai-package__label">{{ t("ai_packages.models") }}</div>
         <div class="ai-package__value">
-          {{ aiPackage.models.length || "∞" }}
+          {{ aiPackage.models.length || (aiPackage.onGroup ? "—" : "∞") }}
         </div>
         <div class="ai-package__hint">
-          {{ aiPackage.models.length ? "" : t("ai_packages.all_models") }}
+          {{ aiPackage.models.length || aiPackage.onGroup ? "" : t("ai_packages.all_models") }}
         </div>
       </div>
     </div>
@@ -115,18 +115,21 @@ const aiPackage = computed(() => {
   if (!credit) return null;
 
   const names = new Map(globalModelsList.value.map((m) => [m.key, m.name]));
-  const models = Array.isArray(product.meta.ai_models) ? product.meta.ai_models : [];
+  const models = chatsStore.packageModelKeys(product.meta);
 
   return {
     credit: credit * (currency.value.rate || 1),
     period: +product.period || 0,
     seats: +product.meta.ai_seats || 0,
+    onGroup: Boolean(product.meta.ai_model_group),
     models: models.map((key) => ({ key, name: names.get(key) || key })),
   };
 });
 
 onMounted(() => {
-  if (aiPackage.value) chatsStore.fetch_models_list();
+  if (!aiPackage.value) return;
+  chatsStore.fetch_models_list();
+  chatsStore.fetch_model_groups();
 });
 
 const addons = computed(() =>
