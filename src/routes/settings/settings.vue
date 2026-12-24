@@ -455,7 +455,6 @@ export default {
     },
     logoutFunc () {
       this.authStore.logout()
-      localStorage.removeItem('data')
     },
     URLparameter (obj, outer = '') {
       let str = ''
