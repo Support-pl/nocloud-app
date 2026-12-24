@@ -199,7 +199,6 @@ import api from "@/api.js";
 
 import { useAppStore } from "@/stores/app.js";
 import { useAuthStore } from "@/stores/auth.js";
-import { useInstancesStore } from "@/stores/instances.js";
 
 const router = useRouter();
 const route = useRoute();
@@ -233,7 +232,7 @@ const isOauthLogin = computed(() => !!route.query.next?.includes("authorize"));
 
 onMounted(() => {
   if (isOauthLogin.value) {
-    authStore.logout();
+    authStore.logout({ query: route.query });
   }
 });
 
@@ -283,7 +282,6 @@ async function send() {
 
       router.replace({ name, query: { service } });
     } else {
-      useInstancesStore().$reset();
       router.push({ name: "root" });
     }
 

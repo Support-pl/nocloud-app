@@ -143,18 +143,20 @@ function isRouteExist(name) {
   }
 }
 
-function redirectByType({ uuid, type }) {
+function routeByType({ uuid, type }) {
   switch (type) {
     case "ovh":
     case "ione":
     case "keyweb":
-      router.replace({ name: "openCloud", params: { uuid } });
-      break;
+      return { name: "openCloud", params: { uuid } };
 
     default:
-      router.replace({ name: "service", params: { id: uuid } });
-      break;
+      return { name: "service", params: { id: uuid } };
   }
+}
+
+function redirectByType(data) {
+  router.replace(routeByType(data));
 }
 
 function handleOpenQuery(param) {
@@ -171,9 +173,22 @@ function handleOpenQuery(param) {
 
 window.addEventListener("message", async ({ data, origin }) => {
   if (!origin.includes("https://api.")) return;
+  const switchedAccount = authStore.isLogged && authStore.token !== data.token;
+
   api.applyToken(data.token);
   authStore.setToken(data.token);
   authStore.load();
+
+  // Another account was open in this tab: reload so none of its state survives.
+  if (switchedAccount) {
+    let target = { name: "root" };
+
+    if (data.chatId) target = { name: "ticket", params: { id: data.chatId } };
+    else if (data.uuid) target = routeByType(data);
+
+    window.location.replace(router.resolve(target).href);
+    return;
+  }
 
   addApiInterceptors();
 
