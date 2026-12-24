@@ -98,6 +98,32 @@ export const useChatsStore = defineStore("chats", () => {
       })) ?? [],
   }));
 
+  // The driver's model groups: an AI package with meta.ai_model_group pays for its group's models.
+  const modelGroups = ref({});
+  let modelGroupsRequest = null;
+
+  function fetch_model_groups() {
+    if (!modelGroupsRequest) {
+      modelGroupsRequest = api
+        .get("/api/openai/model_groups")
+        .then((response) => {
+          modelGroups.value = response?.groups ?? {};
+        })
+        .catch(() => {
+          // A package on a group then lists no models; ask again next time.
+          modelGroupsRequest = null;
+        });
+    }
+    return modelGroupsRequest;
+  }
+
+  /** The model keys an AI package's product meta pays for: its group's, or its own list. */
+  function packageModelKeys(meta) {
+    const group = String(meta?.ai_model_group ?? "").trim();
+    const keys = group ? modelGroups.value[group]?.models : meta?.ai_models;
+    return Array.isArray(keys) ? keys : [];
+  }
+
   async function fetch_models_list() {
     if (Object.keys(globalModelsList.value).length > 0) {
       return;
@@ -388,6 +414,9 @@ export const useChatsStore = defineStore("chats", () => {
 
     globalModelsList,
     fetch_models_list,
+    modelGroups,
+    fetch_model_groups,
+    packageModelKeys,
 
     getChats,
     getDefaults,
