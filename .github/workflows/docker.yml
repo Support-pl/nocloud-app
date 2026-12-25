@@ -41,9 +41,23 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # nocloud-proto is private: the org's GitHub App issues a read-only token
+      # for just that repository; it expires after an hour.
+      - name: Get a read token for private dependencies
+        id: deps-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.CI_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: nocloud-proto
+          permission-contents: read
+
       - name: Build and push Docker image
         uses: docker/build-push-action@v2.7.0
         with:
+          secrets: |
+            github_token=${{ steps.deps-token.outputs.token }}
           context: .
           file: Dockerfile
           push: true
