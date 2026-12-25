@@ -60,8 +60,8 @@ importers:
         specifier: ^1.1.11
         version: 1.1.11(marked@5.1.2)
       nocloud-proto:
-        specifier: github:slntopp/nocloud-proto#d38243ef1adde81bc42126e61bb45234dc6e77c6
-        version: https://codeload.github.com/slntopp/nocloud-proto/tar.gz/d38243ef1adde81bc42126e61bb45234dc6e77c6
+        specifier: git+https://github.com/Support-pl/nocloud-proto.git#d38243ef1adde81bc42126e61bb45234dc6e77c6
+        version: git+https://github.com/Support-pl/nocloud-proto.git#d38243ef1adde81bc42126e61bb45234dc6e77c6
       nocloud-ui:
         specifier: ^1.0.19
         version: 1.0.19(@vitejs/plugin-vue@5.2.4(vite@4.5.14(sass@1.99.0)(terser@5.43.1))(vue@3.5.17))(vite-svg-loader@5.1.0(vue@3.5.17))(vite@4.5.14(sass@1.99.0)(terser@5.43.1))(vue@3.5.17)
@@ -2357,8 +2357,8 @@ packages:
     resolution: {integrity: sha512-Z4SmBUweYa09+o6pG+eASabEpP6QkQ70yHj351pQoEXIs8uHbaU2DWVmzBANKgflPa47A50PtB2+NgRpQvr7vA==}
     engines: {node: '>= 10'}
 
-  nocloud-proto@https://codeload.github.com/slntopp/nocloud-proto/tar.gz/d38243ef1adde81bc42126e61bb45234dc6e77c6:
-    resolution: {tarball: https://codeload.github.com/slntopp/nocloud-proto/tar.gz/d38243ef1adde81bc42126e61bb45234dc6e77c6}
+  nocloud-proto@git+https://github.com/Support-pl/nocloud-proto.git#d38243ef1adde81bc42126e61bb45234dc6e77c6:
+    resolution: {commit: d38243ef1adde81bc42126e61bb45234dc6e77c6, repo: https://github.com/Support-pl/nocloud-proto.git, type: git}
     version: 1.0.1
 
   nocloud-ui@1.0.19:
@@ -6005,7 +6005,7 @@ snapshots:
 
   neotraverse@0.6.18: {}
 
-  nocloud-proto@https://codeload.github.com/slntopp/nocloud-proto/tar.gz/d38243ef1adde81bc42126e61bb45234dc6e77c6:
+  nocloud-proto@git+https://github.com/Support-pl/nocloud-proto.git#d38243ef1adde81bc42126e61bb45234dc6e77c6:
     dependencies:
       '@bufbuild/protobuf': 1.10.1
       '@connectrpc/connect': 1.6.1(@bufbuild/protobuf@1.10.1)
