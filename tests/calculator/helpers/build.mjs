@@ -47,6 +47,12 @@ export function buildCtx(golden, extra = {}) {
 export const adapterFor = (ctx, sel) => getAdapter(ctx.plans.find(({ uuid }) => uuid === sel.planId)?.type);
 
 // what useCreateInstance().createInstance sends to InstancesService.Create (see hooks/instances/create.js)
+// the order of the addons is not meaningful (the old page re-appended the OS addon on re-checks)
+export const sortAddons = (body) => {
+  if (body.instance.addons) body.instance.addons = [...body.instance.addons].sort();
+  return body;
+};
+
 export function toRequestBody({ instance, createOptions }, { igUuid, existingTitles = [] } = {}) {
   const inst = JSON.parse(JSON.stringify(instance));
   const same = existingTitles.filter((title) => title.startsWith(inst.title));
@@ -71,7 +77,9 @@ export function toRequestBody({ instance, createOptions }, { igUuid, existingTit
   // protobuf JSON leaves out empty repeated fields (instance.addons)
   if (result.instance.addons?.length === 0) delete result.instance.addons;
 
-  return result;
+  if (result.instance.resources && Object.keys(result.instance.resources).length === 0) delete result.instance.resources;
+
+  return sortAddons(result);
 }
 
 function removeEmpty(obj) {

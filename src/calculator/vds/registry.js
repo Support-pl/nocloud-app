@@ -14,10 +14,16 @@
 //   payload(ctx, sel)         { instance, createOptions: { provider, promocode } } for useCreateInstance().createInstance
 import { ione } from "./adapters/ione.js";
 import { ioneVpn } from "./adapters/ione-vpn.js";
+import { keyweb } from "./adapters/keyweb.js";
+import { ovhCloud, ovhDedicated, ovhVps } from "./adapters/ovh.js";
 
 export const ADAPTERS = {
   ione,
   "ione-vpn": ioneVpn,
+  keyweb,
+  "ovh vps": ovhVps,
+  "ovh cloud": ovhCloud,
+  "ovh dedicated": ovhDedicated,
 };
 
 export const getAdapter = (planType) => ADAPTERS[planType] ?? null;
