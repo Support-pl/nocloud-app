@@ -1,0 +1,207 @@
+{
+  "scenario": "restore-local-storage",
+  "description": "logged in user returns with localStorage.data from the guest order",
+  "options": {
+    "logged": true,
+    "localStorageData": "<localStorage.data>"
+  },
+  "query": "service=00000000-0000-4000-8000-000000000201",
+  "preview": {
+    "periodic": 63.6,
+    "installation": 15,
+    "total": 78.6,
+    "totalWithPromo": 78.6,
+    "isSaleApply": false
+  },
+  "previewPeriods": [
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly",
+      "period": 2592000
+    },
+    {
+      "value": "Annually",
+      "label": "annually",
+      "period": 31536000
+    }
+  ],
+  "panels": [
+    "location",
+    "plan",
+    "os",
+    "addons"
+  ],
+  "periods": [
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly",
+      "period": 2592000
+    },
+    {
+      "value": "Annually",
+      "label": "annually",
+      "period": 31536000
+    }
+  ],
+  "selection": {
+    "showcaseId": "00000000-0000-4000-8000-000000000201",
+    "locationId": "VDS-minsk",
+    "planId": "00000000-0000-4000-8000-000000000301",
+    "productSize": "Pro",
+    "period": "Monthly",
+    "highCPU": false,
+    "resources": {
+      "cpu": 4,
+      "ram": 8,
+      "disk": {
+        "type": "SSD",
+        "size": 102400
+      }
+    },
+    "network": {
+      "public": {
+        "count": 1
+      },
+      "private": {
+        "count": 0
+      }
+    },
+    "os": {
+      "id": 2,
+      "name": "Ubuntu_22.04"
+    },
+    "addons": [],
+    "config": {},
+    "access": {
+      "vmName": "guest-1",
+      "username": "root",
+      "hostname": "",
+      "password": "",
+      "sshKey": null
+    },
+    "promocodeUuid": null,
+    "serviceId": null,
+    "namespaceId": "00000000-0000-4000-8000-000000000901"
+  },
+  "prices": {
+    "periodic": 63.6,
+    "installation": 15,
+    "total": 78.6,
+    "totalWithPromo": 78.6,
+    "isSaleApply": false
+  },
+  "oldState": {
+    "tarification": "Monthly",
+    "productSize": "Pro",
+    "planId": "00000000-0000-4000-8000-000000000301",
+    "locationId": "VDS-minsk",
+    "showcaseId": "00000000-0000-4000-8000-000000000201",
+    "options": {
+      "highCPU": false,
+      "cpu": {
+        "size": 4,
+        "min": 1,
+        "max": 8
+      },
+      "ram": {
+        "size": 8,
+        "min": 1,
+        "max": 12
+      },
+      "disk": {
+        "type": "SSD",
+        "step": 10,
+        "size": 102400,
+        "min": 20,
+        "max": 480
+      },
+      "os": {
+        "id": 2,
+        "name": "Ubuntu_22.04"
+      },
+      "network": {
+        "public": {
+          "status": true,
+          "count": 1
+        },
+        "private": {
+          "status": false,
+          "count": 0
+        }
+      },
+      "config": {
+        "configuration": {},
+        "addons": []
+      },
+      "addons": []
+    },
+    "priceOVH": {
+      "value": 0,
+      "addons": {}
+    },
+    "product": {
+      "kind": "PREPAID",
+      "price": 60,
+      "period": 2592000,
+      "resources": {
+        "cpu": 4,
+        "ram": 8192,
+        "disk": 102400,
+        "drive_type": "SSD"
+      },
+      "meta": {},
+      "sorter": 4,
+      "public": true,
+      "group": "",
+      "addons": [
+        "00000000-0000-4000-8000-000000001004"
+      ],
+      "title": "Pro",
+      "installationFee": 15,
+      "key": "pro-m"
+    },
+    "authData": {
+      "vmName": "guest-1",
+      "username": "root",
+      "hostname": "",
+      "password": "",
+      "password_valid": false,
+      "score": null,
+      "is_username_valid": true
+    },
+    "promocode": null,
+    "prices": {
+      "periodic": 63.6,
+      "start": 78.6,
+      "startWithSale": 78.6,
+      "isSaleApply": false,
+      "minProduct": {
+        "kind": "PREPAID",
+        "price": 60,
+        "period": 2592000,
+        "resources": {
+          "cpu": 4,
+          "ram": 8192,
+          "disk": 102400,
+          "drive_type": "SSD"
+        },
+        "meta": {},
+        "sorter": 4,
+        "public": true,
+        "group": "",
+        "addons": [
+          "00000000-0000-4000-8000-000000001004"
+        ],
+        "title": "Pro",
+        "installationFee": 15,
+        "key": "pro-m"
+      }
+    },
+    "namespaceId": "00000000-0000-4000-8000-000000000901",
+    "activeKey": "addons"
+  },
+  "consoleErrors": [
+    "pageerror: [unimplemented] nocloud.billing.BillingService/GetInvoices"
+  ],
+  "requests": []
+}

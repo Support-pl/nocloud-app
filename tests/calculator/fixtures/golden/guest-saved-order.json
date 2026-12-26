@@ -5,7 +5,268 @@
     "logged": false
   },
   "query": "service=00000000-0000-4000-8000-000000000201",
-  "captureError": "page.waitForFunction: Target page, context or browser has been closed | Browser logs: |  | <launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-Ki9GO1 --remote-debugging-pipe --no-startup-window | <launched> pid=426565 | [pid=426565][err] [426565:426595:1225/231734.910069:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory",
-  "requests": [],
-  "consoleErrors": []
+  "preview": {
+    "periodic": 13.600000000000001,
+    "installation": 0,
+    "total": 13.600000000000001,
+    "totalWithPromo": 13.600000000000001,
+    "isSaleApply": false
+  },
+  "previewPeriods": [
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly",
+      "period": 2592000
+    },
+    {
+      "value": "Annually",
+      "label": "annually",
+      "period": 31536000
+    }
+  ],
+  "passwordFieldVisible": 0,
+  "copiedLink": "http://localhost:8080/cloud/newVM?service=00000000-0000-4000-8000-000000000201&data=%7B%22path%22%3A%22%2Fcloud%2FnewVM%22%2C%22query%22%3A%7B%22service%22%3A%2200000000-0000-4000-8000-000000000201%22%7D%2C%22titleSP%22%3A%22IONE+Minsk%22%2C%22tarification%22%3A%22Monthly%22%2C%22productSize%22%3A%22Pro%22%2C%22titleVM%22%3A%22guest-1%22%2C%22locationId%22%3A%22VDS-minsk%22%2C%22activeKey%22%3A%22addons%22%2C%22resources%22%3A%7B%22cpu%22%3A4%2C%22ram%22%3A8192%2C%22drive_type%22%3A%22SSD%22%2C%22drive_size%22%3A102400%2C%22ips_private%22%3A0%2C%22ips_public%22%3A1%7D%2C%22config%22%3A%7B%22template_id%22%3A2%2C%22template_name%22%3A%22Ubuntu_22.04%22%7D%2C%22billing_plan%22%3A%7B%22uuid%22%3A%2200000000-0000-4000-8000-000000000301%22%7D%2C%22ovhConfig%22%3A%7B%22configuration%22%3A%7B%7D%2C%22addons%22%3A%5B%5D%7D%2C%22addons%22%3A%5B%5D%7D",
+  "savedData": {
+    "path": "/cloud/newVM",
+    "query": {
+      "service": "00000000-0000-4000-8000-000000000201"
+    },
+    "titleSP": "IONE Minsk",
+    "tarification": "Monthly",
+    "productSize": "Pro",
+    "titleVM": "guest-1",
+    "locationId": "VDS-minsk",
+    "activeKey": "addons",
+    "resources": {
+      "cpu": 4,
+      "ram": 8192,
+      "drive_type": "SSD",
+      "drive_size": 102400,
+      "ips_private": 0,
+      "ips_public": 1
+    },
+    "config": {
+      "template_id": 2,
+      "template_name": "Ubuntu_22.04"
+    },
+    "billing_plan": {
+      "uuid": "00000000-0000-4000-8000-000000000301"
+    },
+    "ovhConfig": {
+      "configuration": {},
+      "addons": []
+    },
+    "addons": []
+  },
+  "localStorageData": {
+    "path": "/cloud/newVM",
+    "query": {
+      "service": "00000000-0000-4000-8000-000000000201"
+    },
+    "titleSP": "IONE Minsk",
+    "tarification": "Monthly",
+    "productSize": "Pro",
+    "titleVM": "guest-1",
+    "locationId": "VDS-minsk",
+    "activeKey": "addons",
+    "resources": {
+      "cpu": 4,
+      "ram": 8192,
+      "drive_type": "SSD",
+      "drive_size": 102400,
+      "ips_private": 0,
+      "ips_public": 1
+    },
+    "config": {
+      "template_id": 2,
+      "template_name": "Ubuntu_22.04"
+    },
+    "billing_plan": {
+      "uuid": "00000000-0000-4000-8000-000000000301"
+    },
+    "ovhConfig": {
+      "configuration": {},
+      "addons": []
+    },
+    "addons": []
+  },
+  "panels": [
+    "location",
+    "plan",
+    "os",
+    "addons"
+  ],
+  "periods": [
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly",
+      "period": 2592000
+    },
+    {
+      "value": "Annually",
+      "label": "annually",
+      "period": 31536000
+    }
+  ],
+  "selection": {
+    "showcaseId": "00000000-0000-4000-8000-000000000201",
+    "locationId": "VDS-minsk",
+    "planId": "00000000-0000-4000-8000-000000000301",
+    "productSize": "Pro",
+    "period": "Monthly",
+    "highCPU": false,
+    "resources": {
+      "cpu": 4,
+      "ram": 8,
+      "disk": {
+        "type": "SSD",
+        "size": 102400
+      }
+    },
+    "network": {
+      "public": {
+        "count": 1
+      },
+      "private": {
+        "count": 0
+      }
+    },
+    "os": {
+      "id": 2,
+      "name": "Ubuntu_22.04"
+    },
+    "addons": [],
+    "config": {},
+    "access": {
+      "vmName": "guest-1",
+      "username": "root",
+      "hostname": "",
+      "password": "",
+      "sshKey": null
+    },
+    "promocodeUuid": null,
+    "serviceId": null,
+    "namespaceId": null
+  },
+  "prices": {
+    "periodic": 63.6,
+    "installation": 15,
+    "total": 78.6,
+    "totalWithPromo": 78.6,
+    "isSaleApply": false
+  },
+  "oldState": {
+    "tarification": "Monthly",
+    "productSize": "Pro",
+    "planId": "00000000-0000-4000-8000-000000000301",
+    "locationId": "VDS-minsk",
+    "showcaseId": "00000000-0000-4000-8000-000000000201",
+    "options": {
+      "highCPU": false,
+      "cpu": {
+        "size": 4,
+        "min": 1,
+        "max": 8
+      },
+      "ram": {
+        "size": 8,
+        "min": 1,
+        "max": 12
+      },
+      "disk": {
+        "type": "SSD",
+        "step": 10,
+        "size": 102400,
+        "min": 20,
+        "max": 480
+      },
+      "os": {
+        "id": 2,
+        "name": "Ubuntu_22.04"
+      },
+      "network": {
+        "public": {
+          "status": true,
+          "count": 1
+        },
+        "private": {
+          "status": false,
+          "count": 0
+        }
+      },
+      "config": {
+        "configuration": {},
+        "addons": []
+      },
+      "addons": []
+    },
+    "priceOVH": {
+      "value": 0,
+      "addons": {}
+    },
+    "product": {
+      "kind": "PREPAID",
+      "price": 60,
+      "period": 2592000,
+      "resources": {
+        "cpu": 4,
+        "ram": 8192,
+        "disk": 102400,
+        "drive_type": "SSD"
+      },
+      "meta": {},
+      "sorter": 4,
+      "public": true,
+      "group": "",
+      "addons": [
+        "00000000-0000-4000-8000-000000001004"
+      ],
+      "title": "Pro",
+      "installationFee": 15,
+      "key": "pro-m"
+    },
+    "authData": {
+      "vmName": "guest-1",
+      "username": "root",
+      "hostname": "",
+      "password": "",
+      "password_valid": true,
+      "score": null,
+      "is_username_valid": true
+    },
+    "promocode": null,
+    "prices": {
+      "periodic": 63.6,
+      "start": 78.6,
+      "startWithSale": 78.6,
+      "isSaleApply": false,
+      "minProduct": {
+        "kind": "PREPAID",
+        "price": 60,
+        "period": 2592000,
+        "resources": {
+          "cpu": 4,
+          "ram": 8192,
+          "disk": 102400,
+          "drive_type": "SSD"
+        },
+        "meta": {},
+        "sorter": 4,
+        "public": true,
+        "group": "",
+        "addons": [
+          "00000000-0000-4000-8000-000000001004"
+        ],
+        "title": "Pro",
+        "installationFee": 15,
+        "key": "pro-m"
+      }
+    },
+    "activeKey": "addons"
+  },
+  "consoleErrors": [
+    "AxiosError",
+    "pageerror: AxiosError"
+  ],
+  "requests": []
 }

@@ -128,7 +128,7 @@ export async function openScenario(opts = {}) {
       await h.settle(400);
     },
     async promocode(code) {
-      await page.locator(".newCloud__calculate input").fill(code);
+      await page.locator(".newCloud__calculate input[placeholder=Promocode]").fill(code);
       await page.locator(".newCloud__calculate .ant-btn:not(.ant-btn-primary)").last().click();
       await h.settle(1000);
     },
