@@ -21,6 +21,29 @@ export const useAddonsStore = defineStore("addons", () => {
   const cachedAddons = ref({});
   const isLoading = ref(false);
 
+  // the addons of a request as plain objects, without touching the shared list:
+  // a page that can have several requests in flight keeps its own result
+  async function list(options) {
+    const response = await addonsApi.value.list(
+      ListAddonsRequest.fromJson(options)
+    );
+    const data = response.addons.map((addon) => addon.toJSON());
+
+    await Promise.all(
+      data
+        .filter((a) => !!a.descriptionId)
+        .map(async (a) => {
+          const description = await descriptionsStore.fetchById(
+            a.descriptionId
+          );
+
+          a.description = description.text;
+        })
+    );
+
+    return data;
+  }
+
   async function fetch(options) {
     isLoading.value = true;
     try {
@@ -78,6 +101,7 @@ export const useAddonsStore = defineStore("addons", () => {
     cachedAddons,
     loading,
 
+    list,
     fetch,
     fetchCached,
   };
