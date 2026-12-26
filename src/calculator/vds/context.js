@@ -11,7 +11,7 @@
 //   isLogged, userdata, service, instances, passwordScore,
 // }
 // ctx = raw + the values derived from the selection (showcaseId, locationId).
-import { aliasType } from "./lib.js";
+import { aliasEntity, aliasType } from "./lib.js";
 
 // the showcase list of the page: a pseudo "all" entry first, empty showcases hidden
 export function listShowcases(showcases = []) {
@@ -125,4 +125,19 @@ export function matchSavedLocation(locations, savedId = "") {
   const tail = parts.join("-");
 
   return locations.find(({ id }) => id.includes(tail))?.id ?? "";
+}
+
+// the plans of the API as the page uses them: aliased types and prices rounded to cents (stores/plans.js setPlans);
+// a copy, the cached response is never changed
+export function normalizePlans(pool = []) {
+  return pool.map(aliasEntity).map((plan) => {
+    const copy = JSON.parse(JSON.stringify(plan));
+
+    copy.resources = (copy.resources ?? []).map((resource) => ({ ...resource, price: +resource.price.toFixed(2) }));
+    Object.keys(copy.products ?? {}).forEach((key) => {
+      copy.products[key].price = +copy.products[key].price.toFixed(2);
+    });
+
+    return copy;
+  });
 }

@@ -25,11 +25,9 @@ export function findProduct(ctx, sel, { dynamicHourly = true, byKey = null } = {
     const isDynamic = plan.kind === "DYNAMIC";
     const isIone = plan.type === "ione";
     const dynamicProducts = dynamicHourly && isDynamic && isIone && isHourly;
-    let uuid = null;
     const billingPlan = plan;
 
     if (dynamicProducts) {
-      uuid = plan.uuid;
       plan = ctx.plans.find(({ uuid }) => uuid === plan.meta.linkedPlan);
       if (!plan) continue;
     }
