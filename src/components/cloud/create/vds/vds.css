@@ -1,0 +1,116 @@
+/* Shared look of the order page (prefix vds-); every value comes from the theme variables, so both themes work */
+.vds-card {
+  border-radius: 20px;
+  background-color: var(--bright_font);
+  box-shadow:
+    5px 8px 10px rgba(0, 0, 0, 0.08),
+    0 0 12px rgba(0, 0, 0, 0.05);
+}
+
+.vds-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.vds-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 2px solid var(--border_color);
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.vds-tile:hover:not(:disabled) {
+  border-color: var(--main);
+}
+
+.vds-tile:focus-visible {
+  outline: 2px solid var(--main);
+  outline-offset: 2px;
+}
+
+.vds-tile--active {
+  border-color: var(--main);
+  background-color: color-mix(in srgb, var(--main) 12%, var(--bright_font));
+}
+
+.vds-tile:disabled,
+.vds-tile--disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.vds-tile__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.vds-tile__meta {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.vds-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+
+.vds-row__label {
+  flex: 0 0 90px;
+  font-weight: 600;
+}
+
+.vds-row__control {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.vds-row__value {
+  flex: 0 0 auto;
+  min-width: 90px;
+  text-align: right;
+  font-weight: 600;
+}
+
+.vds-muted {
+  opacity: 0.7;
+}
+
+.vds-error-text {
+  color: var(--err);
+}
+
+@media (max-width: 575px) {
+  .vds-tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .vds-row__label {
+    flex-basis: 100%;
+  }
+
+  .vds-row__value {
+    text-align: left;
+  }
+}
+
+/* kept from the old calculator styles: components/services/openai/prices.vue uses this class without defining it */
+.price__spin {
+  margin-left: 5px;
+  margin-top: 3px;
+}

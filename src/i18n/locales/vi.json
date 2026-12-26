@@ -888,6 +888,168 @@
       "Безлимит, от  100Мбит/сек": "Unlimited, from 100Mbps",
       "Безлимит, от  200Мбит/сек": "Unlimited, from 200Mbps",
       "Безлимит, от  1 Гбит/сек": "Unlimited, from 1 Gbps"
+    },
+    "calculator": {
+      "vds": {
+        "loading": "Đang tải…",
+        "loadError": "Không tải được dữ liệu",
+        "retry": "Thử lại",
+        "emptyPlans": "Vị trí này không có gói cước",
+        "emptyImages": "Gói cước này không có hệ điều hành khả dụng",
+        "noAddons": "Gói cước này không có tùy chọn bổ sung",
+        "unsupported": "Không thể đặt loại gói cước này tại đây",
+        "customSizes": "Gói này không có cấu hình dựng sẵn: hãy tự đặt tài nguyên",
+        "stepsLabel": "Các bước đặt hàng",
+        "total": "Tổng cộng",
+        "from": "từ",
+        "free": "Miễn phí",
+        "version": "Phiên bản",
+        "none": "Không",
+        "highCPU": "CPU tần số cao",
+        "generatePassword": "Tạo mật khẩu",
+        "selectShowcase": "Chọn dịch vụ",
+        "selectLocation": "Chọn vị trí",
+        "addonsCount": "đã chọn: {count}",
+        "fields": {
+          "showcase": "Dịch vụ",
+          "locationId": "Vị trí",
+          "planId": "Gói cước",
+          "productSize": "Cấu hình",
+          "period": "Chu kỳ thanh toán",
+          "highCPU": "CPU tần số cao",
+          "os": "Hệ điều hành",
+          "addons": "Tùy chọn",
+          "config_planCode": "Gói cước",
+          "resources_ram": "RAM",
+          "resources_disk": "Ổ đĩa",
+          "disk": "Dung lượng ổ đĩa",
+          "drive": "Ổ đĩa",
+          "vmName": "Tên máy chủ",
+          "username": "Tên người dùng",
+          "password": "Mật khẩu",
+          "sshKey": "Khóa SSH"
+        },
+        "steps": {
+          "location": "Vị trí",
+          "plan": "Gói cước",
+          "os": "Hệ thống và truy cập",
+          "addons": "Tùy chọn"
+        },
+        "actions": {
+          "next": "Tiếp theo",
+          "back": "Quay lại",
+          "order": "Đặt hàng",
+          "loginToOrder": "Đăng nhập để đặt hàng",
+          "cancel": "Hủy"
+        },
+        "periods": {
+          "Hourly": "Theo giờ",
+          "Daily": "Theo ngày",
+          "Monthly": "Theo tháng",
+          "Annually": "Theo năm",
+          "Biennially": "2 năm một lần"
+        },
+        "blocked": {
+          "loading": {
+            "catalog": "Đang tải danh mục…",
+            "plans": "Đang tải gói cước…",
+            "addons": "Đang tải tùy chọn…",
+            "availability": "Đang kiểm tra tồn kho…"
+          },
+          "error": {
+            "catalog": "Không tải được danh mục: bấm “Thử lại”",
+            "plans": "Không tải được gói cước: bấm “Thử lại”",
+            "addons": "Không tải được tùy chọn: bấm “Thử lại”"
+          },
+          "submitting": "Đang tạo đơn hàng…"
+        },
+        "reset": {
+          "unavailable": "“{field}” đã được đặt lại: giá trị này không khả dụng",
+          "outOfStock": "“{field}” đã được đặt lại: hết hàng",
+          "conflict": "“{field}” đã bị gỡ: bạn đã chọn tùy chọn khác cùng loại",
+          "provider": "Vị trí thuộc nhà cung cấp khác: gói cước, hệ thống và tùy chọn đã được đặt lại",
+          "promocode": "Mã khuyến mãi đã bị gỡ: mã được áp dụng cho gói cước khác"
+        },
+        "summary": {
+          "title": "Đơn hàng của bạn",
+          "resources": "Tài nguyên",
+          "discount": "Giảm giá theo mã khuyến mãi",
+          "recurring": "Thanh toán định kỳ",
+          "installation": "Phí cài đặt"
+        },
+        "confirm": {
+          "title": "Xác nhận đơn hàng",
+          "ok": "Đặt hàng",
+          "okCharge": "Thanh toán và đặt hàng",
+          "retry": "Thử lại",
+          "failed": "Không tạo được đơn hàng",
+          "charge": "Số tiền sẽ được trừ ngay từ số dư của bạn và máy chủ khởi chạy ngay.",
+          "invoice": "Hóa đơn sẽ được xuất. Máy chủ sẽ khả dụng sau khi hóa đơn được thanh toán.",
+          "sshSet": "đã thêm"
+        },
+        "guest": {
+          "after": "Sau khi đăng nhập, bạn sẽ tiếp tục từ chính bước này.",
+          "login": "Đăng nhập",
+          "copyLink": "Sao chép liên kết"
+        },
+        "leave": {
+          "title": "Bạn có muốn tiếp tục không?",
+          "content": "Dữ liệu sẽ bị mất",
+          "ok": "Có"
+        },
+        "errors": {
+          "location": {
+            "required": "Chọn vị trí"
+          },
+          "plan": {
+            "empty": "Vị trí này không có gói cước",
+            "outOfStock": "Tạm thời hết hàng"
+          },
+          "productSize": {
+            "required": "Chọn cấu hình"
+          },
+          "period": {
+            "unavailable": "Cấu hình này không bán theo chu kỳ đã chọn: hãy chọn chu kỳ khác"
+          },
+          "os": {
+            "required": "Chọn hệ điều hành",
+            "outOfStock": "Hệ điều hành này đã hết: hãy chọn hệ khác"
+          },
+          "vmName": {
+            "min": "Nhập tên máy chủ dài ít nhất {min} ký tự"
+          },
+          "username": {
+            "required": "Nhập tên người dùng dài ít nhất 2 ký tự",
+            "special": "Tên người dùng chỉ được chứa chữ cái và chữ số"
+          },
+          "hostname": {
+            "min": "Tên máy chủ phải có ít nhất {min} chữ cái hoặc chữ số",
+            "special": "Tên máy chủ (hostname) chỉ được chứa chữ cái và chữ số"
+          },
+          "password": {
+            "required": "Nhập mật khẩu",
+            "length": "Mật khẩu phải dài từ {min} đến {max} ký tự",
+            "chars": "Mật khẩu chỉ được chứa chữ cái, chữ số và {allowed}",
+            "digit": "Thêm một chữ số vào mật khẩu",
+            "lower": "Thêm một chữ thường vào mật khẩu",
+            "upper": "Thêm một chữ hoa vào mật khẩu",
+            "lastSpecial": "Ký tự cuối của mật khẩu phải là chữ cái hoặc chữ số",
+            "weak": "Mật khẩu quá yếu: thêm chữ hoa, chữ số và ký hiệu"
+          },
+          "ssh": {
+            "required": "Chọn khóa SSH"
+          },
+          "namespace": {
+            "required": "Không có tài khoản để đặt hàng: hãy tải lại trang"
+          }
+        }
+      },
+      "addons": {
+        "backup": "Sao lưu tự động",
+        "snapshot": "Ảnh chụp nhanh",
+        "disk": "Lưu trữ bổ sung",
+        "storage": "Loại lưu trữ"
+      }
     }
   }
 }

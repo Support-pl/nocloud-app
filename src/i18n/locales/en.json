@@ -13,6 +13,160 @@
         "snapshot": "Snapshot",
         "disk": "Additional storage",
         "storage": "Storage type"
+      },
+      "vds": {
+        "loading": "Loading…",
+        "loadError": "Failed to load data",
+        "retry": "Retry",
+        "emptyPlans": "No tariffs in this location",
+        "emptyImages": "No operating systems are available for this tariff",
+        "noAddons": "There are no additional options for this tariff",
+        "unsupported": "This tariff type cannot be ordered here",
+        "customSizes": "This plan has no fixed sizes: set the resources yourself",
+        "stepsLabel": "Order steps",
+        "total": "Total",
+        "from": "from",
+        "free": "Free",
+        "version": "Version",
+        "none": "None",
+        "highCPU": "High-frequency CPU",
+        "generatePassword": "Generate password",
+        "selectShowcase": "Select a service",
+        "selectLocation": "Select a location",
+        "addonsCount": "{count} selected",
+        "fields": {
+          "showcase": "Service",
+          "locationId": "Location",
+          "planId": "Tariff",
+          "productSize": "Size",
+          "period": "Billing period",
+          "highCPU": "High-frequency CPU",
+          "os": "Operating system",
+          "addons": "Options",
+          "config_planCode": "Tariff",
+          "resources_ram": "RAM",
+          "resources_disk": "Drive",
+          "disk": "Drive size",
+          "drive": "Drive",
+          "vmName": "Server name",
+          "username": "Username",
+          "password": "Password",
+          "sshKey": "SSH key"
+        },
+        "steps": {
+          "location": "Location",
+          "plan": "Tariff",
+          "os": "System and access",
+          "addons": "Options"
+        },
+        "actions": {
+          "next": "Next",
+          "back": "Back",
+          "order": "Order",
+          "loginToOrder": "Log in to order",
+          "cancel": "Cancel"
+        },
+        "periods": {
+          "Hourly": "Hourly",
+          "Daily": "Daily",
+          "Monthly": "Monthly",
+          "Annually": "Annually",
+          "Biennially": "Every 2 years"
+        },
+        "blocked": {
+          "loading": {
+            "catalog": "Loading the catalog…",
+            "plans": "Loading tariffs…",
+            "addons": "Loading options…",
+            "availability": "Checking stock…"
+          },
+          "error": {
+            "catalog": "The catalog did not load: press Retry",
+            "plans": "Tariffs did not load: press Retry",
+            "addons": "Options did not load: press Retry"
+          },
+          "submitting": "Creating the order…"
+        },
+        "reset": {
+          "unavailable": "“{field}” was reset: this value is not available",
+          "outOfStock": "“{field}” was reset: it is out of stock",
+          "conflict": "“{field}” was removed: another option of the same kind was chosen",
+          "provider": "The location belongs to another provider: the tariff, system and options were reset",
+          "promocode": "The promocode was removed: it was applied to another tariff"
+        },
+        "summary": {
+          "title": "Your order",
+          "resources": "Resources",
+          "discount": "Promocode discount",
+          "recurring": "Recurring payment",
+          "installation": "Installation"
+        },
+        "confirm": {
+          "title": "Confirm the order",
+          "ok": "Place order",
+          "okCharge": "Pay and place order",
+          "retry": "Try again",
+          "failed": "The order was not created",
+          "charge": "The amount will be charged from your balance now and the server starts right away.",
+          "invoice": "An invoice will be issued. The server will be available after it is paid.",
+          "sshSet": "added"
+        },
+        "guest": {
+          "after": "After logging in you will continue from this place.",
+          "login": "Log in",
+          "copyLink": "Copy link"
+        },
+        "leave": {
+          "title": "Do you want to proceed?",
+          "content": "Data will be lost",
+          "ok": "Yes"
+        },
+        "errors": {
+          "location": {
+            "required": "Select a location"
+          },
+          "plan": {
+            "empty": "No tariffs in this location",
+            "outOfStock": "Temporarily out of stock"
+          },
+          "productSize": {
+            "required": "Choose a size"
+          },
+          "period": {
+            "unavailable": "This size is not sold for the chosen period: choose another period"
+          },
+          "os": {
+            "required": "Choose an operating system",
+            "outOfStock": "This system is out of stock: choose another one"
+          },
+          "vmName": {
+            "min": "Enter a server name of at least {min} characters"
+          },
+          "username": {
+            "required": "Enter a username of at least 2 characters",
+            "special": "The username may contain letters and digits only"
+          },
+          "hostname": {
+            "min": "The server name must contain at least {min} letters or digits",
+            "special": "The host name may contain letters and digits only"
+          },
+          "password": {
+            "required": "Enter a password",
+            "length": "The password must be {min} to {max} characters long",
+            "chars": "The password may contain only letters, digits and {allowed}",
+            "digit": "Add a digit to the password",
+            "lower": "Add a lowercase letter to the password",
+            "upper": "Add an uppercase letter to the password",
+            "lastSpecial": "The last character of the password must be a letter or a digit",
+            "weak": "The password is too weak: add uppercase letters, digits and symbols"
+          },
+          "ssh": {
+            "required": "Choose an SSH key"
+          },
+          "namespace": {
+            "required": "There is no account to order for: reload the page"
+          }
+        }
       }
     },
     "bitrix_domain": "Link to your Bitrix24:",

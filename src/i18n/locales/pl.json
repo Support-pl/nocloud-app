@@ -12,6 +12,160 @@
         "snapshot": "Snapshot",
         "disk": "Additional storage",
         "storage": "Storage type"
+      },
+      "vds": {
+        "loading": "Ładowanie…",
+        "loadError": "Nie udało się załadować danych",
+        "retry": "Spróbuj ponownie",
+        "emptyPlans": "W tej lokalizacji nie ma taryf",
+        "emptyImages": "Dla tej taryfy nie ma dostępnych systemów operacyjnych",
+        "noAddons": "Dla tej taryfy nie ma dodatkowych opcji",
+        "unsupported": "Tego typu taryfy nie można tu zamówić",
+        "customSizes": "Ten plan nie ma gotowych rozmiarów: ustaw zasoby samodzielnie",
+        "stepsLabel": "Kroki zamówienia",
+        "total": "Razem",
+        "from": "od",
+        "free": "Bezpłatnie",
+        "version": "Wersja",
+        "none": "Brak",
+        "highCPU": "Procesor o wysokiej częstotliwości",
+        "generatePassword": "Wygeneruj hasło",
+        "selectShowcase": "Wybierz usługę",
+        "selectLocation": "Wybierz lokalizację",
+        "addonsCount": "wybrano: {count}",
+        "fields": {
+          "showcase": "Usługa",
+          "locationId": "Lokalizacja",
+          "planId": "Taryfa",
+          "productSize": "Rozmiar",
+          "period": "Okres rozliczeniowy",
+          "highCPU": "Procesor o wysokiej częstotliwości",
+          "os": "System operacyjny",
+          "addons": "Opcje",
+          "config_planCode": "Taryfa",
+          "resources_ram": "RAM",
+          "resources_disk": "Dysk",
+          "disk": "Rozmiar dysku",
+          "drive": "Dysk",
+          "vmName": "Nazwa serwera",
+          "username": "Nazwa użytkownika",
+          "password": "Hasło",
+          "sshKey": "Klucz SSH"
+        },
+        "steps": {
+          "location": "Lokalizacja",
+          "plan": "Taryfa",
+          "os": "System i dostęp",
+          "addons": "Opcje"
+        },
+        "actions": {
+          "next": "Dalej",
+          "back": "Wstecz",
+          "order": "Zamów",
+          "loginToOrder": "Zaloguj się i zamów",
+          "cancel": "Anuluj"
+        },
+        "periods": {
+          "Hourly": "Godzinowo",
+          "Daily": "Dziennie",
+          "Monthly": "Miesięcznie",
+          "Annually": "Rocznie",
+          "Biennially": "Co 2 lata"
+        },
+        "blocked": {
+          "loading": {
+            "catalog": "Ładowanie katalogu…",
+            "plans": "Ładowanie taryf…",
+            "addons": "Ładowanie opcji…",
+            "availability": "Sprawdzanie dostępności…"
+          },
+          "error": {
+            "catalog": "Katalog się nie załadował: naciśnij „Spróbuj ponownie”",
+            "plans": "Taryfy się nie załadowały: naciśnij „Spróbuj ponownie”",
+            "addons": "Opcje się nie załadowały: naciśnij „Spróbuj ponownie”"
+          },
+          "submitting": "Tworzenie zamówienia…"
+        },
+        "reset": {
+          "unavailable": "„{field}” zostało zresetowane: ta wartość jest niedostępna",
+          "outOfStock": "„{field}” zostało zresetowane: brak w magazynie",
+          "conflict": "„{field}” usunięto: wybrano inną opcję tego samego rodzaju",
+          "provider": "Lokalizacja należy do innego dostawcy: taryfę, system i opcje zresetowano",
+          "promocode": "Kod promocyjny usunięto: był użyty dla innej taryfy"
+        },
+        "summary": {
+          "title": "Twoje zamówienie",
+          "resources": "Zasoby",
+          "discount": "Rabat z kodu promocyjnego",
+          "recurring": "Płatność cykliczna",
+          "installation": "Instalacja"
+        },
+        "confirm": {
+          "title": "Potwierdź zamówienie",
+          "ok": "Złóż zamówienie",
+          "okCharge": "Zapłać i złóż zamówienie",
+          "retry": "Spróbuj ponownie",
+          "failed": "Zamówienie nie zostało utworzone",
+          "charge": "Kwota zostanie od razu pobrana z salda, a serwer uruchomi się natychmiast.",
+          "invoice": "Zostanie wystawiona faktura. Serwer będzie dostępny po jej opłaceniu.",
+          "sshSet": "dodany"
+        },
+        "guest": {
+          "after": "Po zalogowaniu będziesz kontynuować od tego miejsca.",
+          "login": "Zaloguj się",
+          "copyLink": "Kopiuj link"
+        },
+        "leave": {
+          "title": "Czy chcesz kontynuować?",
+          "content": "Dane zostaną utracone",
+          "ok": "Tak"
+        },
+        "errors": {
+          "location": {
+            "required": "Wybierz lokalizację"
+          },
+          "plan": {
+            "empty": "W tej lokalizacji nie ma taryf",
+            "outOfStock": "Chwilowo niedostępne"
+          },
+          "productSize": {
+            "required": "Wybierz rozmiar"
+          },
+          "period": {
+            "unavailable": "Ten rozmiar nie jest sprzedawany na wybrany okres: wybierz inny okres"
+          },
+          "os": {
+            "required": "Wybierz system operacyjny",
+            "outOfStock": "Ten system jest niedostępny: wybierz inny"
+          },
+          "vmName": {
+            "min": "Wpisz nazwę serwera o długości co najmniej {min} znaków"
+          },
+          "username": {
+            "required": "Wpisz nazwę użytkownika o długości co najmniej 2 znaków",
+            "special": "Nazwa użytkownika może zawierać tylko litery i cyfry"
+          },
+          "hostname": {
+            "min": "Nazwa serwera musi zawierać co najmniej {min} liter lub cyfr",
+            "special": "Nazwa hosta może zawierać tylko litery i cyfry"
+          },
+          "password": {
+            "required": "Wpisz hasło",
+            "length": "Hasło musi mieć od {min} do {max} znaków",
+            "chars": "Hasło może zawierać tylko litery, cyfry i {allowed}",
+            "digit": "Dodaj do hasła cyfrę",
+            "lower": "Dodaj do hasła małą literę",
+            "upper": "Dodaj do hasła wielką literę",
+            "lastSpecial": "Ostatni znak hasła musi być literą lub cyfrą",
+            "weak": "Hasło jest zbyt słabe: dodaj wielkie litery, cyfry i symbole"
+          },
+          "ssh": {
+            "required": "Wybierz klucz SSH"
+          },
+          "namespace": {
+            "required": "Brak konta do zamówienia: odśwież stronę"
+          }
+        }
       }
     },
     "bitrix_domain": "Link do Twojego Bitrix24:",
