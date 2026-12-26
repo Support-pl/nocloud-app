@@ -1,0 +1,277 @@
+{
+  "scenario": "keyweb-monthly-backup",
+  "description": "keyweb KVM 2 monthly, Debian, weekly backup",
+  "options": {
+    "logged": true
+  },
+  "query": "service=00000000-0000-4000-8000-000000000205",
+  "preview": {
+    "periodic": 12,
+    "installation": 0,
+    "total": 12,
+    "totalWithPromo": 12,
+    "isSaleApply": false
+  },
+  "previewPeriods": [
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly",
+      "period": 2592000
+    },
+    {
+      "value": "Annually",
+      "label": "annually",
+      "period": 31536000
+    }
+  ],
+  "panels": [
+    "location",
+    "plan",
+    "os",
+    "addons"
+  ],
+  "periods": [
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly",
+      "period": 2592000
+    },
+    {
+      "value": "Annually",
+      "label": "annually",
+      "period": 31536000
+    }
+  ],
+  "selection": {
+    "showcaseId": "00000000-0000-4000-8000-000000000205",
+    "locationId": "Keyweb-de",
+    "planId": "00000000-0000-4000-8000-000000000308",
+    "productSize": "KVM 2",
+    "period": "Monthly",
+    "highCPU": false,
+    "resources": {
+      "cpu": 4,
+      "ram": 8,
+      "disk": {
+        "type": "SSD",
+        "size": 102400
+      }
+    },
+    "network": {
+      "public": {
+        "count": 1
+      },
+      "private": {
+        "count": 0
+      }
+    },
+    "os": {
+      "id": 1,
+      "name": "Debian 12"
+    },
+    "addons": [
+      "00000000-0000-4000-8000-000000001011",
+      "00000000-0000-4000-8000-000000001014"
+    ],
+    "config": {
+      "id": 201,
+      "cycle": "monthly",
+      "configurations": {}
+    },
+    "access": {
+      "vmName": "kw-1",
+      "username": "root",
+      "hostname": "kw1",
+      "password": "Xk9-vQ2_mP7+zLw4Rt",
+      "sshKey": null
+    },
+    "promocodeUuid": null,
+    "serviceId": null,
+    "namespaceId": "00000000-0000-4000-8000-000000000901"
+  },
+  "prices": {
+    "periodic": 28,
+    "installation": 0,
+    "total": 28,
+    "totalWithPromo": 28,
+    "isSaleApply": false
+  },
+  "oldState": {
+    "tarification": "Monthly",
+    "productSize": "KVM 2",
+    "planId": "00000000-0000-4000-8000-000000000308",
+    "locationId": "Keyweb-de",
+    "showcaseId": "00000000-0000-4000-8000-000000000205",
+    "options": {
+      "highCPU": false,
+      "cpu": {
+        "size": 4,
+        "min": 1,
+        "max": 8
+      },
+      "ram": {
+        "size": 8,
+        "min": 1,
+        "max": 12
+      },
+      "disk": {
+        "type": "SSD",
+        "step": 10,
+        "size": 102400,
+        "min": 20,
+        "max": 480
+      },
+      "os": {
+        "id": 1,
+        "name": "Debian 12"
+      },
+      "network": {
+        "public": {
+          "status": true,
+          "count": 1
+        },
+        "private": {
+          "status": false,
+          "count": 0
+        }
+      },
+      "config": {
+        "configurations": {},
+        "id": 201,
+        "cycle": "monthly",
+        "username": "root",
+        "hostname": "kw1",
+        "password": "Xk9-vQ2_mP7+zLw4Rt"
+      },
+      "addons": [
+        "00000000-0000-4000-8000-000000001011",
+        "00000000-0000-4000-8000-000000001014"
+      ]
+    },
+    "priceOVH": {
+      "value": 24,
+      "addons": {
+        "os": 0,
+        "backup": 4
+      }
+    },
+    "product": {
+      "kind": "PREPAID",
+      "price": 24,
+      "period": 2592000,
+      "resources": {
+        "cpu": 4,
+        "ram": 8,
+        "disk": 100
+      },
+      "meta": {
+        "keywebId": 201,
+        "description": "<p>KVM 2</p>"
+      },
+      "sorter": 2,
+      "public": true,
+      "group": "",
+      "addons": [],
+      "title": "KVM 2",
+      "key": "kvm2-m"
+    },
+    "authData": {
+      "vmName": "kw-1",
+      "username": "root",
+      "hostname": "kw1",
+      "password": "Xk9-vQ2_mP7+zLw4Rt",
+      "password_valid": true,
+      "score": 4,
+      "is_username_valid": true
+    },
+    "promocode": null,
+    "prices": {
+      "periodic": 28,
+      "start": 28,
+      "startWithSale": 28,
+      "isSaleApply": false,
+      "minProduct": {
+        "kind": "PREPAID",
+        "price": 24,
+        "period": 2592000,
+        "resources": {
+          "cpu": 4,
+          "ram": 8,
+          "disk": 100
+        },
+        "meta": {
+          "keywebId": 201,
+          "description": "<p>KVM 2</p>"
+        },
+        "sorter": 2,
+        "public": true,
+        "group": "",
+        "addons": [],
+        "title": "KVM 2",
+        "key": "kvm2-m"
+      }
+    },
+    "namespaceId": "00000000-0000-4000-8000-000000000901",
+    "activeKey": "addons"
+  },
+  "consoleErrors": [
+    "pageerror: [unimplemented] nocloud.billing.BillingService/GetInvoices"
+  ],
+  "redirect": "/billing",
+  "requests": [
+    {
+      "kind": "services.create",
+      "body": {
+        "service": {
+          "title": "Test User",
+          "context": {},
+          "version": "1",
+          "instancesGroups": [
+            {
+              "title": "Test User<ts>",
+              "type": "keyweb",
+              "sp": "00000000-0000-4000-8000-000000000104",
+              "instances": []
+            }
+          ]
+        },
+        "namespace": "00000000-0000-4000-8000-000000000901"
+      }
+    },
+    {
+      "kind": "instances.create",
+      "body": {
+        "ig": "00000000-0000-4000-8000-00000000b000",
+        "instance": {
+          "title": "kw-1",
+          "config": {
+            "configurations": {},
+            "id": 201,
+            "cycle": "monthly",
+            "username": "root",
+            "hostname": "kw1",
+            "password": "Xk9-vQ2_mP7+zLw4Rt",
+            "location": "Germany",
+            "template_id": 1,
+            "auto_start": true
+          },
+          "billingPlan": {
+            "uuid": "00000000-0000-4000-8000-000000000308"
+          },
+          "product": "kvm2-m",
+          "addons": [
+            "00000000-0000-4000-8000-000000001011",
+            "00000000-0000-4000-8000-000000001014"
+          ],
+          "meta": {
+            "autoRenew": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "services.up",
+      "body": {}
+    }
+  ]
+}

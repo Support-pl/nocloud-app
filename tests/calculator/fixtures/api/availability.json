@@ -1,0 +1,140 @@
+{
+  "ok": {
+    "GRA": {
+      "vps-2025-model1": {
+        "available": true,
+        "status": "available",
+        "linuxStatus": "available",
+        "windowsStatus": "available",
+        "daysBeforeDelivery": 0,
+        "code": ""
+      },
+      "vps-2025-model2": {
+        "available": true,
+        "status": "available",
+        "linuxStatus": "available",
+        "windowsStatus": "available",
+        "daysBeforeDelivery": 0,
+        "code": ""
+      },
+      "vps-2025-model3": {
+        "available": true,
+        "status": "available",
+        "linuxStatus": "available",
+        "windowsStatus": "available",
+        "daysBeforeDelivery": 0,
+        "code": ""
+      }
+    },
+    "WAW": {
+      "vps-2025-model1": {
+        "available": true,
+        "status": "available",
+        "linuxStatus": "available",
+        "windowsStatus": "available",
+        "daysBeforeDelivery": 0,
+        "code": ""
+      },
+      "vps-2025-model2": {
+        "available": true,
+        "status": "available",
+        "linuxStatus": "available",
+        "windowsStatus": "available",
+        "daysBeforeDelivery": 0,
+        "code": ""
+      }
+    }
+  },
+  "stock": {
+    "GRA": {
+      "vps-2025-model1": {
+        "available": true,
+        "status": "available",
+        "linuxStatus": "available",
+        "windowsStatus": "available",
+        "daysBeforeDelivery": 0,
+        "code": ""
+      },
+      "vps-2025-model2": {
+        "available": true,
+        "status": "available",
+        "linuxStatus": "available",
+        "windowsStatus": "out-of-stock",
+        "daysBeforeDelivery": 0,
+        "code": ""
+      },
+      "vps-2025-model3": {
+        "available": false,
+        "status": "out-of-stock",
+        "linuxStatus": "out-of-stock",
+        "windowsStatus": "out-of-stock",
+        "daysBeforeDelivery": 0,
+        "code": ""
+      }
+    },
+    "WAW": {
+      "vps-2025-model1": {
+        "available": true,
+        "status": "available",
+        "linuxStatus": "available",
+        "windowsStatus": "available",
+        "daysBeforeDelivery": 0,
+        "code": ""
+      },
+      "vps-2025-model2": {
+        "available": true,
+        "status": "available",
+        "linuxStatus": "available",
+        "windowsStatus": "available",
+        "daysBeforeDelivery": 0,
+        "code": ""
+      }
+    }
+  },
+  "model2Out": {
+    "GRA": {
+      "vps-2025-model1": {
+        "available": true,
+        "status": "available",
+        "linuxStatus": "available",
+        "windowsStatus": "available",
+        "daysBeforeDelivery": 0,
+        "code": ""
+      },
+      "vps-2025-model2": {
+        "available": false,
+        "status": "out-of-stock",
+        "linuxStatus": "out-of-stock",
+        "windowsStatus": "out-of-stock",
+        "daysBeforeDelivery": 0,
+        "code": ""
+      },
+      "vps-2025-model3": {
+        "available": true,
+        "status": "available",
+        "linuxStatus": "available",
+        "windowsStatus": "available",
+        "daysBeforeDelivery": 0,
+        "code": ""
+      }
+    },
+    "WAW": {
+      "vps-2025-model1": {
+        "available": true,
+        "status": "available",
+        "linuxStatus": "available",
+        "windowsStatus": "available",
+        "daysBeforeDelivery": 0,
+        "code": ""
+      },
+      "vps-2025-model2": {
+        "available": true,
+        "status": "available",
+        "linuxStatus": "available",
+        "windowsStatus": "available",
+        "daysBeforeDelivery": 0,
+        "code": ""
+      }
+    }
+  }
+}

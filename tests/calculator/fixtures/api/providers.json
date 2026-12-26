@@ -1,0 +1,218 @@
+{
+  "pool": [
+    {
+      "uuid": "00000000-0000-4000-8000-000000000101",
+      "title": "IONE Minsk",
+      "type": "ione",
+      "locations": [
+        {
+          "id": "minsk",
+          "title": "Minsk",
+          "type": "ione",
+          "extra": {
+            "region": "minsk"
+          },
+          "x": 520,
+          "y": 150
+        },
+        {
+          "id": "brest",
+          "title": "Brest",
+          "type": "ione",
+          "extra": {
+            "region": "brest"
+          },
+          "x": 520,
+          "y": 150
+        }
+      ],
+      "publicData": {
+        "templates": {
+          "1": {
+            "name": "CentOS_7.9",
+            "is_public": true,
+            "min_size": 10240
+          },
+          "2": {
+            "name": "Ubuntu_22.04",
+            "is_public": true,
+            "min_size": 10240
+          },
+          "3": {
+            "name": "Windows_Server_2022",
+            "is_public": true,
+            "min_size": 40960
+          },
+          "4": {
+            "name": "Hidden_Image",
+            "is_public": true,
+            "min_size": 10240
+          },
+          "5": {
+            "name": "Private_Image",
+            "is_public": false,
+            "min_size": 10240
+          },
+          "tpl-custom": {
+            "name": "Custom_Image",
+            "is_public": true,
+            "min_size": 10240
+          }
+        }
+      },
+      "vars": {
+        "min_drive_size": {
+          "value": {
+            "SSD": 20,
+            "HDD": 50
+          }
+        },
+        "max_drive_size": {
+          "value": {
+            "SSD": 480,
+            "HDD": 960
+          }
+        }
+      },
+      "meta": {}
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000102",
+      "title": "Proxmox Warsaw",
+      "type": "proxmox",
+      "locations": [
+        {
+          "id": "warsaw",
+          "title": "Warsaw",
+          "type": "proxmox",
+          "extra": {
+            "region": "warsaw"
+          },
+          "x": 520,
+          "y": 150
+        }
+      ],
+      "publicData": {
+        "templates": {
+          "9001": {
+            "name": "Ubuntu_22.04",
+            "is_public": true
+          },
+          "9002": {
+            "name": "Debian_12",
+            "is_public": true
+          }
+        }
+      },
+      "vars": {},
+      "meta": {}
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000103",
+      "title": "VPN Netherlands",
+      "type": "ione",
+      "locations": [
+        {
+          "id": "nl",
+          "title": "Netherlands",
+          "type": "ione",
+          "extra": {
+            "region": "nl"
+          },
+          "x": 520,
+          "y": 150
+        }
+      ],
+      "publicData": {
+        "templates": {
+          "11": {
+            "name": "Ubuntu_22.04",
+            "is_public": true
+          }
+        }
+      },
+      "vars": {},
+      "meta": {}
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000104",
+      "title": "Keyweb DE",
+      "type": "keyweb",
+      "locations": [
+        {
+          "id": "de",
+          "title": "Germany",
+          "type": "keyweb",
+          "extra": {
+            "region": "de"
+          },
+          "x": 520,
+          "y": 150
+        }
+      ],
+      "publicData": {},
+      "vars": {},
+      "meta": {}
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000105",
+      "title": "OVH",
+      "type": "ovh",
+      "locations": [
+        {
+          "id": "vps-gra",
+          "title": "Gravelines",
+          "type": "ovh vps",
+          "extra": {
+            "region": "GRA"
+          },
+          "x": 520,
+          "y": 150
+        },
+        {
+          "id": "vps-waw",
+          "title": "Warsaw",
+          "type": "ovh vps",
+          "extra": {
+            "region": "WAW"
+          },
+          "x": 520,
+          "y": 150
+        },
+        {
+          "id": "cloud-gra9",
+          "title": "Gravelines (cloud)",
+          "type": "ovh cloud",
+          "extra": {
+            "region": "GRA9"
+          },
+          "x": 520,
+          "y": 150
+        },
+        {
+          "id": "cloud-waw1",
+          "title": "Warsaw (cloud)",
+          "type": "ovh cloud",
+          "extra": {
+            "region": "WAW1"
+          },
+          "x": 520,
+          "y": 150
+        },
+        {
+          "id": "ded-rbx",
+          "title": "Roubaix",
+          "type": "ovh dedicated",
+          "extra": {
+            "region": "rbx"
+          },
+          "x": 520,
+          "y": 150
+        }
+      ],
+      "publicData": {},
+      "vars": {},
+      "meta": {}
+    }
+  ]
+}

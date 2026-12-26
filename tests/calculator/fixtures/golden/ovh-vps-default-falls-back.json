@@ -1,0 +1,346 @@
+{
+  "scenario": "ovh-vps-default-falls-back",
+  "description": "ovh vps: the default tariff VPS-2 is out of stock => the first orderable tariff is picked",
+  "options": {
+    "logged": true,
+    "availability": "model2Out"
+  },
+  "query": "service=00000000-0000-4000-8000-000000000206",
+  "preview": {
+    "periodic": 6.5,
+    "installation": 0,
+    "total": 6.5,
+    "totalWithPromo": 6.5,
+    "isSaleApply": false
+  },
+  "previewPeriods": [
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly"
+    },
+    {
+      "value": "Annually",
+      "label": "annually"
+    }
+  ],
+  "panels": [
+    "location",
+    "plan",
+    "os",
+    "addons"
+  ],
+  "periods": [
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly"
+    },
+    {
+      "value": "Annually",
+      "label": "annually"
+    }
+  ],
+  "selection": {
+    "showcaseId": "00000000-0000-4000-8000-000000000206",
+    "locationId": "OVH_VPS-vps-gra",
+    "planId": "00000000-0000-4000-8000-000000000309",
+    "productSize": "VPS-1",
+    "period": "Monthly",
+    "highCPU": false,
+    "resources": {
+      "cpu": 4,
+      "ram": 8,
+      "disk": {
+        "type": "SSD",
+        "size": 76800
+      }
+    },
+    "network": {
+      "public": {
+        "count": 1
+      },
+      "private": {
+        "count": 0
+      }
+    },
+    "os": {
+      "id": -1,
+      "name": "Debian 12"
+    },
+    "addons": [
+      "00000000-0000-4000-8000-000000001021",
+      "00000000-0000-4000-8000-000000001025"
+    ],
+    "config": {
+      "planCode": "vps-2025-model1",
+      "duration": "P1M",
+      "pricingMode": "default",
+      "configuration": {
+        "vps_datacenter": "GRA",
+        "vps_os": "Debian 12"
+      },
+      "addons": []
+    },
+    "access": {
+      "vmName": "vps-fb",
+      "username": "",
+      "hostname": "",
+      "password": "",
+      "sshKey": null
+    },
+    "promocodeUuid": null,
+    "serviceId": null,
+    "namespaceId": "00000000-0000-4000-8000-000000000901"
+  },
+  "prices": {
+    "periodic": 6.5,
+    "installation": 0,
+    "total": 6.5,
+    "totalWithPromo": 6.5,
+    "isSaleApply": false
+  },
+  "oldState": {
+    "tarification": "Monthly",
+    "productSize": "VPS-1",
+    "planId": "00000000-0000-4000-8000-000000000309",
+    "locationId": "OVH_VPS-vps-gra",
+    "showcaseId": "00000000-0000-4000-8000-000000000206",
+    "options": {
+      "highCPU": false,
+      "cpu": {
+        "size": 4,
+        "min": 1,
+        "max": 8
+      },
+      "ram": {
+        "size": 8,
+        "min": 1,
+        "max": 12
+      },
+      "disk": {
+        "size": 76800,
+        "type": "SSD",
+        "step": 10
+      },
+      "os": {
+        "id": -1,
+        "name": "Debian 12"
+      },
+      "network": {
+        "public": {
+          "status": true,
+          "count": 1
+        },
+        "private": {
+          "status": false,
+          "count": 0
+        }
+      },
+      "config": {
+        "configuration": {
+          "vps_datacenter": "GRA",
+          "vps_os": "Debian 12"
+        },
+        "addons": [],
+        "planCode": "vps-2025-model1",
+        "duration": "P1M",
+        "pricingMode": "default"
+      },
+      "addons": [
+        "00000000-0000-4000-8000-000000001021",
+        "00000000-0000-4000-8000-000000001025"
+      ]
+    },
+    "priceOVH": {
+      "value": 6.5,
+      "addons": {
+        "os": 0,
+        "snapshot": 0
+      }
+    },
+    "product": {
+      "kind": "PREPAID",
+      "price": 6.5,
+      "period": 2592000,
+      "resources": {
+        "cpu": 4,
+        "ram": 8192,
+        "drive_size": 76800,
+        "disk": 76800,
+        "drive_type": "SSD"
+      },
+      "meta": {
+        "datacenter": [
+          "GRA",
+          "WAW"
+        ],
+        "addons": []
+      },
+      "sorter": 0,
+      "public": true,
+      "group": "VPS-1",
+      "addons": [
+        "00000000-0000-4000-8000-000000001020",
+        "00000000-0000-4000-8000-000000001021",
+        "00000000-0000-4000-8000-000000001022",
+        "00000000-0000-4000-8000-000000001023",
+        "00000000-0000-4000-8000-000000001024",
+        "00000000-0000-4000-8000-000000001025",
+        "00000000-0000-4000-8000-000000001026",
+        "00000000-0000-4000-8000-000000001027"
+      ],
+      "title": "VPS-1",
+      "key": "P1M vps-2025-model1"
+    },
+    "authData": {
+      "vmName": "vps-fb",
+      "username": "",
+      "hostname": "",
+      "password": "",
+      "password_valid": true,
+      "score": null,
+      "is_username_valid": true
+    },
+    "promocode": null,
+    "prices": {
+      "periodic": 6.5,
+      "start": 6.5,
+      "startWithSale": 6.5,
+      "isSaleApply": false,
+      "minProduct": {
+        "kind": "PREPAID",
+        "price": 6.5,
+        "period": 2592000,
+        "resources": {
+          "cpu": 4,
+          "ram": 8192,
+          "drive_size": 76800,
+          "disk": 76800,
+          "drive_type": "SSD"
+        },
+        "meta": {
+          "datacenter": [
+            "GRA",
+            "WAW"
+          ],
+          "addons": []
+        },
+        "sorter": 0,
+        "public": true,
+        "group": "VPS-1",
+        "addons": [
+          "00000000-0000-4000-8000-000000001020",
+          "00000000-0000-4000-8000-000000001021",
+          "00000000-0000-4000-8000-000000001022",
+          "00000000-0000-4000-8000-000000001023",
+          "00000000-0000-4000-8000-000000001024",
+          "00000000-0000-4000-8000-000000001025",
+          "00000000-0000-4000-8000-000000001026",
+          "00000000-0000-4000-8000-000000001027"
+        ],
+        "title": "VPS-1",
+        "key": "P1M vps-2025-model1"
+      }
+    },
+    "namespaceId": "00000000-0000-4000-8000-000000000901",
+    "activeKey": "addons"
+  },
+  "consoleErrors": [
+    "pageerror: [unimplemented] nocloud.billing.BillingService/GetInvoices"
+  ],
+  "redirect": "/billing",
+  "requests": [
+    {
+      "kind": "sp.invoke",
+      "body": {
+        "method": "get_vps_availability",
+        "params": {
+          "datacenter": "GRA",
+          "planCodes": [
+            "vps-2025-model1",
+            "vps-2025-model2",
+            "vps-2025-model3"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "sp.invoke",
+      "body": {
+        "method": "get_vps_availability",
+        "params": {
+          "datacenter": "GRA",
+          "planCodes": [
+            "vps-2025-model1"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "services.create",
+      "body": {
+        "service": {
+          "title": "Test User",
+          "context": {},
+          "version": "1",
+          "instancesGroups": [
+            {
+              "title": "Test User<ts>",
+              "type": "ovh",
+              "sp": "00000000-0000-4000-8000-000000000105",
+              "instances": []
+            }
+          ]
+        },
+        "namespace": "00000000-0000-4000-8000-000000000901"
+      }
+    },
+    {
+      "kind": "instances.create",
+      "body": {
+        "ig": "00000000-0000-4000-8000-00000000b000",
+        "instance": {
+          "title": "vps-fb",
+          "config": {
+            "location": "Gravelines",
+            "template_id": -1,
+            "username": "",
+            "password": "",
+            "auto_start": true,
+            "configuration": {
+              "vps_datacenter": "GRA",
+              "vps_os": "Debian 12"
+            },
+            "addons": [],
+            "planCode": "vps-2025-model1",
+            "duration": "P1M",
+            "pricingMode": "default",
+            "type": "vps"
+          },
+          "resources": {
+            "cpu": 4,
+            "ram": 8192,
+            "drive_type": "SSD",
+            "drive_size": 76800,
+            "ips_private": 0,
+            "ips_public": 1
+          },
+          "billingPlan": {
+            "uuid": "00000000-0000-4000-8000-000000000309"
+          },
+          "product": "P1M vps-2025-model1",
+          "addons": [
+            "00000000-0000-4000-8000-000000001025",
+            "00000000-0000-4000-8000-000000001021"
+          ],
+          "meta": {
+            "autoRenew": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "services.up",
+      "body": {}
+    }
+  ]
+}

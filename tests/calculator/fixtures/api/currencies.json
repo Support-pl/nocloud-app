@@ -1,0 +1,43 @@
+{
+  "currencies": [
+    {
+      "id": 1,
+      "title": "BYN",
+      "code": "BYN",
+      "precision": 2,
+      "rounding": "ROUND_HALF",
+      "default": true,
+      "public": true
+    },
+    {
+      "id": 2,
+      "title": "USD",
+      "code": "USD",
+      "precision": 2,
+      "rounding": "ROUND_HALF",
+      "public": true
+    }
+  ],
+  "rates": [
+    {
+      "from": {
+        "id": 1,
+        "title": "BYN",
+        "code": "BYN",
+        "precision": 2,
+        "rounding": "ROUND_HALF",
+        "default": true,
+        "public": true
+      },
+      "to": {
+        "id": 2,
+        "title": "USD",
+        "code": "USD",
+        "precision": 2,
+        "rounding": "ROUND_HALF",
+        "public": true
+      },
+      "rate": 0.3
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "scenario": "ione-static-promocode",
+  "description": "ione STATIC, Standard monthly with promocode SAVE20 (-20% on plan prices)",
+  "options": {
+    "logged": true
+  },
+  "query": "service=00000000-0000-4000-8000-000000000201",
+  "preview": {
+    "periodic": 13.600000000000001,
+    "installation": 0,
+    "total": 13.600000000000001,
+    "totalWithPromo": 13.600000000000001,
+    "isSaleApply": false
+  },
+  "previewPeriods": [
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly",
+      "period": 2592000
+    },
+    {
+      "value": "Annually",
+      "label": "annually",
+      "period": 31536000
+    }
+  ],
+  "captureError": "locator.fill: Error: strict mode violation: locator('.newCloud__calculate input') resolved to 3 elements: |     1) <input checked type=\"radio\" value=\"Monthly\" class=\"ant-radio-button-input\"/> aka getByRole('radio', { name: 'Monthly' }) |     2) <input type=\"radio\" value=\"Annually\" class=\"ant-radio-button-input\"/> aka getByRole('radio', { name: 'Yearly' }) |     3) <input value=\"\" status=\"\" type=\"text\" minlength=\"4\" maxlength=\"12\" placeholder=\"Promocode\" class=\"ant-input css-dev-only-do-not-override-1dmkpnr\"/> aka getByRole('textbox', { name: 'Promocode' }) |  | Call log:",
+  "requests": [],
+  "consoleErrors": [
+    "pageerror: [unimplemented] nocloud.billing.BillingService/GetInvoices"
+  ]
+}

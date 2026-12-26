@@ -1,0 +1,259 @@
+{
+  "scenario": "ovh-vps-out-of-stock",
+  "description": "ovh vps VPS-3 is out of stock in GRA: the order button is disabled",
+  "options": {
+    "logged": true,
+    "availability": "stock"
+  },
+  "query": "service=00000000-0000-4000-8000-000000000206",
+  "preview": {
+    "periodic": 6.5,
+    "installation": 0,
+    "total": 6.5,
+    "totalWithPromo": 6.5,
+    "isSaleApply": false
+  },
+  "previewPeriods": [
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly"
+    },
+    {
+      "value": "Annually",
+      "label": "annually"
+    }
+  ],
+  "nextButton": "Temporarily unavailable",
+  "nextDisabled": true,
+  "panels": [
+    "location",
+    "plan",
+    "os",
+    "addons"
+  ],
+  "periods": [
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly"
+    },
+    {
+      "value": "Annually",
+      "label": "annually"
+    }
+  ],
+  "selection": {
+    "showcaseId": "00000000-0000-4000-8000-000000000206",
+    "locationId": "OVH_VPS-vps-gra",
+    "planId": "00000000-0000-4000-8000-000000000309",
+    "productSize": "VPS-3",
+    "period": "Monthly",
+    "highCPU": false,
+    "resources": {
+      "cpu": 8,
+      "ram": 24,
+      "disk": {
+        "type": "SSD",
+        "size": 204800
+      }
+    },
+    "network": {
+      "public": {
+        "count": 1
+      },
+      "private": {
+        "count": 0
+      }
+    },
+    "os": {
+      "id": -1,
+      "name": ""
+    },
+    "addons": [
+      "00000000-0000-4000-8000-000000001025"
+    ],
+    "config": {
+      "planCode": "vps-2025-model3",
+      "duration": "P1M",
+      "pricingMode": "default",
+      "configuration": {
+        "vps_datacenter": "GRA",
+        "vps_os": ""
+      },
+      "addons": []
+    },
+    "access": {
+      "vmName": "",
+      "username": "",
+      "hostname": "",
+      "password": "",
+      "sshKey": null
+    },
+    "promocodeUuid": null,
+    "serviceId": null,
+    "namespaceId": "00000000-0000-4000-8000-000000000901"
+  },
+  "prices": {
+    "periodic": 24,
+    "installation": 0,
+    "total": 24,
+    "totalWithPromo": 24,
+    "isSaleApply": false
+  },
+  "oldState": {
+    "tarification": "Monthly",
+    "productSize": "VPS-3",
+    "planId": "00000000-0000-4000-8000-000000000309",
+    "locationId": "OVH_VPS-vps-gra",
+    "showcaseId": "00000000-0000-4000-8000-000000000206",
+    "options": {
+      "highCPU": false,
+      "cpu": {
+        "size": 8,
+        "min": 1,
+        "max": 8
+      },
+      "ram": {
+        "size": 24,
+        "min": 1,
+        "max": 12
+      },
+      "disk": {
+        "size": 204800,
+        "type": "SSD",
+        "step": 10
+      },
+      "os": {
+        "id": -1,
+        "name": ""
+      },
+      "network": {
+        "public": {
+          "status": true,
+          "count": 1
+        },
+        "private": {
+          "status": false,
+          "count": 0
+        }
+      },
+      "config": {
+        "configuration": {
+          "vps_datacenter": "GRA",
+          "vps_os": ""
+        },
+        "addons": [],
+        "planCode": "vps-2025-model3",
+        "duration": "P1M",
+        "pricingMode": "default"
+      },
+      "addons": [
+        "00000000-0000-4000-8000-000000001025"
+      ]
+    },
+    "priceOVH": {
+      "value": 24,
+      "addons": {
+        "os": 0
+      }
+    },
+    "product": {
+      "kind": "PREPAID",
+      "price": 24,
+      "period": 2592000,
+      "resources": {
+        "cpu": 8,
+        "ram": 24576,
+        "drive_size": 204800,
+        "disk": 204800
+      },
+      "meta": {
+        "datacenter": [
+          "GRA"
+        ],
+        "addons": []
+      },
+      "sorter": 0,
+      "public": true,
+      "group": "VPS-3",
+      "addons": [
+        "00000000-0000-4000-8000-000000001020",
+        "00000000-0000-4000-8000-000000001021",
+        "00000000-0000-4000-8000-000000001022",
+        "00000000-0000-4000-8000-000000001024",
+        "00000000-0000-4000-8000-000000001025",
+        "00000000-0000-4000-8000-000000001026",
+        "00000000-0000-4000-8000-000000001027"
+      ],
+      "title": "VPS-3",
+      "key": "P1M vps-2025-model3"
+    },
+    "authData": {
+      "vmName": "",
+      "username": "",
+      "hostname": "",
+      "password": "",
+      "password_valid": true,
+      "score": null,
+      "is_username_valid": true
+    },
+    "promocode": null,
+    "prices": {
+      "periodic": 24,
+      "start": 24,
+      "startWithSale": 24,
+      "isSaleApply": false,
+      "minProduct": {
+        "kind": "PREPAID",
+        "price": 24,
+        "period": 2592000,
+        "resources": {
+          "cpu": 8,
+          "ram": 24576,
+          "drive_size": 204800,
+          "disk": 204800
+        },
+        "meta": {
+          "datacenter": [
+            "GRA"
+          ],
+          "addons": []
+        },
+        "sorter": 0,
+        "public": true,
+        "group": "VPS-3",
+        "addons": [
+          "00000000-0000-4000-8000-000000001020",
+          "00000000-0000-4000-8000-000000001021",
+          "00000000-0000-4000-8000-000000001022",
+          "00000000-0000-4000-8000-000000001024",
+          "00000000-0000-4000-8000-000000001025",
+          "00000000-0000-4000-8000-000000001026",
+          "00000000-0000-4000-8000-000000001027"
+        ],
+        "title": "VPS-3",
+        "key": "P1M vps-2025-model3"
+      }
+    },
+    "namespaceId": "00000000-0000-4000-8000-000000000901",
+    "activeKey": "plan"
+  },
+  "consoleErrors": [
+    "pageerror: [unimplemented] nocloud.billing.BillingService/GetInvoices"
+  ],
+  "requests": [
+    {
+      "kind": "sp.invoke",
+      "body": {
+        "method": "get_vps_availability",
+        "params": {
+          "datacenter": "GRA",
+          "planCodes": [
+            "vps-2025-model1",
+            "vps-2025-model2",
+            "vps-2025-model3"
+          ]
+        }
+      }
+    }
+  ]
+}

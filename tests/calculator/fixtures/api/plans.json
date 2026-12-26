@@ -1,0 +1,1571 @@
+{
+  "pool": [
+    {
+      "public": true,
+      "kind": "STATIC",
+      "resources": [
+        {
+          "key": "ips_public",
+          "kind": "PREPAID",
+          "price": 3.6,
+          "period": 2592000
+        }
+      ],
+      "products": {
+        "start-m": {
+          "kind": "PREPAID",
+          "price": 10,
+          "period": 2592000,
+          "resources": {
+            "cpu": 1,
+            "ram": 1024,
+            "disk": 20480,
+            "drive_type": "SSD"
+          },
+          "meta": {},
+          "sorter": 1,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Start"
+        },
+        "start-y": {
+          "kind": "PREPAID",
+          "price": 105,
+          "period": 31536000,
+          "resources": {
+            "cpu": 1,
+            "ram": 1024,
+            "disk": 20480,
+            "drive_type": "SSD"
+          },
+          "meta": {},
+          "sorter": 1,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Start"
+        },
+        "basic-m": {
+          "kind": "PREPAID",
+          "price": 20,
+          "period": 2592000,
+          "resources": {
+            "cpu": 1,
+            "ram": 2048,
+            "disk": 40960,
+            "drive_type": "SSD"
+          },
+          "meta": {},
+          "sorter": 2,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Basic"
+        },
+        "basic-y": {
+          "kind": "PREPAID",
+          "price": 210,
+          "period": 31536000,
+          "resources": {
+            "cpu": 1,
+            "ram": 2048,
+            "disk": 40960,
+            "drive_type": "SSD"
+          },
+          "meta": {},
+          "sorter": 2,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Basic"
+        },
+        "standard-m": {
+          "kind": "PREPAID",
+          "price": 35,
+          "period": 2592000,
+          "resources": {
+            "cpu": 2,
+            "ram": 4096,
+            "disk": 61440,
+            "drive_type": "SSD"
+          },
+          "meta": {},
+          "sorter": 3,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Standard"
+        },
+        "standard-y": {
+          "kind": "PREPAID",
+          "price": 367.5,
+          "period": 31536000,
+          "resources": {
+            "cpu": 2,
+            "ram": 4096,
+            "disk": 61440,
+            "drive_type": "SSD"
+          },
+          "meta": {},
+          "sorter": 3,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Standard"
+        },
+        "pro-m": {
+          "kind": "PREPAID",
+          "price": 60,
+          "period": 2592000,
+          "resources": {
+            "cpu": 4,
+            "ram": 8192,
+            "disk": 102400,
+            "drive_type": "SSD"
+          },
+          "meta": {},
+          "sorter": 4,
+          "public": true,
+          "group": "",
+          "addons": [
+            "00000000-0000-4000-8000-000000001004"
+          ],
+          "title": "Pro",
+          "installationFee": 15
+        },
+        "pro-y": {
+          "kind": "PREPAID",
+          "price": 630,
+          "period": 31536000,
+          "resources": {
+            "cpu": 4,
+            "ram": 8192,
+            "disk": 102400,
+            "drive_type": "SSD"
+          },
+          "meta": {},
+          "sorter": 4,
+          "public": true,
+          "group": "",
+          "addons": [
+            "00000000-0000-4000-8000-000000001004"
+          ],
+          "title": "Pro",
+          "installationFee": 15
+        },
+        "business-m": {
+          "kind": "PREPAID",
+          "price": 100,
+          "period": 2592000,
+          "resources": {
+            "cpu": 6,
+            "ram": 12288,
+            "disk": 204800,
+            "drive_type": "SSD"
+          },
+          "meta": {},
+          "sorter": 5,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Business"
+        },
+        "business-y": {
+          "kind": "PREPAID",
+          "price": 1050,
+          "period": 31536000,
+          "resources": {
+            "cpu": 6,
+            "ram": 12288,
+            "disk": 204800,
+            "drive_type": "SSD"
+          },
+          "meta": {},
+          "sorter": 5,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Business"
+        }
+      },
+      "meta": {
+        "auto_start": true,
+        "minDiskSize": {
+          "SSD": 20,
+          "HDD": 50
+        },
+        "maxDiskSize": {
+          "SSD": 480,
+          "HDD": 960
+        },
+        "hidedOs": [
+          "4"
+        ]
+      },
+      "addons": [
+        "00000000-0000-4000-8000-000000001001",
+        "00000000-0000-4000-8000-000000001002",
+        "00000000-0000-4000-8000-000000001003"
+      ],
+      "properties": {},
+      "fee": null,
+      "uuid": "00000000-0000-4000-8000-000000000301",
+      "title": "VDS prepaid",
+      "type": "ione"
+    },
+    {
+      "public": true,
+      "kind": "DYNAMIC",
+      "resources": [
+        {
+          "key": "cpu",
+          "kind": "PREPAID",
+          "price": 14.4,
+          "period": 2592000
+        },
+        {
+          "key": "ram",
+          "kind": "PREPAID",
+          "price": 7.2,
+          "period": 2592000
+        },
+        {
+          "key": "drive_ssd",
+          "kind": "PREPAID",
+          "price": 0.36,
+          "period": 2592000
+        },
+        {
+          "key": "drive_hdd",
+          "kind": "PREPAID",
+          "price": 0.18,
+          "period": 2592000
+        },
+        {
+          "key": "ips_public",
+          "kind": "PREPAID",
+          "price": 3.6,
+          "period": 2592000
+        },
+        {
+          "key": "ips_private",
+          "kind": "PREPAID",
+          "price": 1.8,
+          "period": 2592000
+        }
+      ],
+      "products": {},
+      "meta": {
+        "auto_start": true,
+        "linkedPlan": "00000000-0000-4000-8000-000000000304",
+        "minDiskSize": {
+          "SSD": 20,
+          "HDD": 50
+        },
+        "maxDiskSize": {
+          "SSD": 480,
+          "HDD": 960
+        }
+      },
+      "addons": [],
+      "properties": {},
+      "fee": null,
+      "uuid": "00000000-0000-4000-8000-000000000302",
+      "title": "VDC pay as you go",
+      "type": "ione"
+    },
+    {
+      "public": true,
+      "kind": "DYNAMIC",
+      "resources": [
+        {
+          "key": "cpu",
+          "kind": "PREPAID",
+          "price": 28.8,
+          "period": 2592000
+        },
+        {
+          "key": "ram",
+          "kind": "PREPAID",
+          "price": 7.2,
+          "period": 2592000
+        },
+        {
+          "key": "drive_ssd",
+          "kind": "PREPAID",
+          "price": 0.36,
+          "period": 2592000
+        },
+        {
+          "key": "drive_hdd",
+          "kind": "PREPAID",
+          "price": 0.18,
+          "period": 2592000
+        },
+        {
+          "key": "ips_public",
+          "kind": "PREPAID",
+          "price": 3.6,
+          "period": 2592000
+        },
+        {
+          "key": "ips_private",
+          "kind": "PREPAID",
+          "price": 1.8,
+          "period": 2592000
+        }
+      ],
+      "products": {},
+      "meta": {
+        "auto_start": true,
+        "linkedPlan": "00000000-0000-4000-8000-000000000305",
+        "highCPU": true,
+        "minDiskSize": {
+          "SSD": 20,
+          "HDD": 50
+        },
+        "maxDiskSize": {
+          "SSD": 480,
+          "HDD": 960
+        }
+      },
+      "addons": [],
+      "properties": {},
+      "fee": null,
+      "uuid": "00000000-0000-4000-8000-000000000303",
+      "title": "VDC pay as you go hCPU",
+      "type": "ione"
+    },
+    {
+      "public": true,
+      "kind": "STATIC",
+      "resources": [],
+      "products": {
+        "nano": {
+          "kind": "PREPAID",
+          "price": 0.05,
+          "period": 3600,
+          "resources": {
+            "cpu": 1,
+            "ram": 1024,
+            "disk": 20480
+          },
+          "meta": {},
+          "sorter": 1,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Nano"
+        },
+        "micro": {
+          "kind": "PREPAID",
+          "price": 0.1,
+          "period": 3600,
+          "resources": {
+            "cpu": 1,
+            "ram": 2048,
+            "disk": 30720
+          },
+          "meta": {},
+          "sorter": 2,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Micro"
+        },
+        "small": {
+          "kind": "PREPAID",
+          "price": 0.15000000000000002,
+          "period": 3600,
+          "resources": {
+            "cpu": 2,
+            "ram": 4096,
+            "disk": 40960
+          },
+          "meta": {},
+          "sorter": 3,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Small"
+        },
+        "medium": {
+          "kind": "PREPAID",
+          "price": 0.2,
+          "period": 3600,
+          "resources": {
+            "cpu": 4,
+            "ram": 8192,
+            "disk": 81920
+          },
+          "meta": {},
+          "sorter": 4,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Medium"
+        },
+        "large": {
+          "kind": "PREPAID",
+          "price": 0.25,
+          "period": 3600,
+          "resources": {
+            "cpu": 8,
+            "ram": 16384,
+            "disk": 163840
+          },
+          "meta": {},
+          "sorter": 5,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Large"
+        }
+      },
+      "meta": {},
+      "addons": [],
+      "properties": {},
+      "fee": null,
+      "uuid": "00000000-0000-4000-8000-000000000304",
+      "title": "VDC sizes",
+      "type": "ione"
+    },
+    {
+      "public": true,
+      "kind": "STATIC",
+      "resources": [],
+      "products": {
+        "nano": {
+          "kind": "PREPAID",
+          "price": 0.05,
+          "period": 3600,
+          "resources": {
+            "cpu": 2,
+            "ram": 1024,
+            "disk": 20480
+          },
+          "meta": {},
+          "sorter": 1,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Nano"
+        },
+        "micro": {
+          "kind": "PREPAID",
+          "price": 0.1,
+          "period": 3600,
+          "resources": {
+            "cpu": 2,
+            "ram": 2048,
+            "disk": 30720
+          },
+          "meta": {},
+          "sorter": 2,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Micro"
+        },
+        "small": {
+          "kind": "PREPAID",
+          "price": 0.15000000000000002,
+          "period": 3600,
+          "resources": {
+            "cpu": 4,
+            "ram": 4096,
+            "disk": 40960
+          },
+          "meta": {},
+          "sorter": 3,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Small"
+        },
+        "medium": {
+          "kind": "PREPAID",
+          "price": 0.2,
+          "period": 3600,
+          "resources": {
+            "cpu": 8,
+            "ram": 8192,
+            "disk": 81920
+          },
+          "meta": {},
+          "sorter": 4,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Medium"
+        },
+        "large": {
+          "kind": "PREPAID",
+          "price": 0.25,
+          "period": 3600,
+          "resources": {
+            "cpu": 16,
+            "ram": 16384,
+            "disk": 163840
+          },
+          "meta": {},
+          "sorter": 5,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Large"
+        }
+      },
+      "meta": {
+        "highCPU": true
+      },
+      "addons": [],
+      "properties": {},
+      "fee": null,
+      "uuid": "00000000-0000-4000-8000-000000000305",
+      "title": "VDC sizes hCPU",
+      "type": "ione"
+    },
+    {
+      "public": true,
+      "kind": "STATIC",
+      "resources": [
+        {
+          "key": "drive_ssd",
+          "kind": "PREPAID",
+          "price": 0,
+          "period": 2592000
+        },
+        {
+          "key": "ips_public",
+          "kind": "PREPAID",
+          "price": 0,
+          "period": 2592000
+        }
+      ],
+      "products": {
+        "start": {
+          "kind": "PREPAID",
+          "price": 12,
+          "period": 2592000,
+          "resources": {
+            "cpu": 1,
+            "ram": 2048,
+            "disk": 30720,
+            "drive_type": "SSD"
+          },
+          "meta": {},
+          "sorter": 1,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Start"
+        },
+        "start-hcpu": {
+          "kind": "PREPAID",
+          "price": 18,
+          "period": 2592000,
+          "resources": {
+            "cpu": 2,
+            "ram": 2048,
+            "disk": 30720,
+            "drive_type": "SSD"
+          },
+          "meta": {
+            "highCPU": true
+          },
+          "sorter": 1,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Start"
+        },
+        "basic": {
+          "kind": "PREPAID",
+          "price": 24,
+          "period": 2592000,
+          "resources": {
+            "cpu": 2,
+            "ram": 4096,
+            "disk": 61440,
+            "drive_type": "SSD"
+          },
+          "meta": {},
+          "sorter": 2,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Basic"
+        },
+        "basic-hcpu": {
+          "kind": "PREPAID",
+          "price": 36,
+          "period": 2592000,
+          "resources": {
+            "cpu": 4,
+            "ram": 4096,
+            "disk": 61440,
+            "drive_type": "SSD"
+          },
+          "meta": {
+            "highCPU": true
+          },
+          "sorter": 2,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Basic"
+        },
+        "pro": {
+          "kind": "PREPAID",
+          "price": 48,
+          "period": 2592000,
+          "resources": {
+            "cpu": 4,
+            "ram": 8192,
+            "disk": 122880,
+            "drive_type": "SSD"
+          },
+          "meta": {},
+          "sorter": 3,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Pro"
+        },
+        "pro-hcpu": {
+          "kind": "PREPAID",
+          "price": 72,
+          "period": 2592000,
+          "resources": {
+            "cpu": 8,
+            "ram": 8192,
+            "disk": 122880,
+            "drive_type": "SSD"
+          },
+          "meta": {
+            "highCPU": true
+          },
+          "sorter": 3,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "Pro"
+        }
+      },
+      "meta": {
+        "auto_start": true,
+        "minDiskSize": {
+          "SSD": 20,
+          "HDD": 50
+        },
+        "maxDiskSize": {
+          "SSD": 480,
+          "HDD": 960
+        }
+      },
+      "addons": [],
+      "properties": {},
+      "fee": null,
+      "uuid": "00000000-0000-4000-8000-000000000306",
+      "title": "Proxmox VPS",
+      "type": "proxmox"
+    },
+    {
+      "public": true,
+      "kind": "STATIC",
+      "resources": [],
+      "products": {
+        "P1M vpn-basic": {
+          "kind": "PREPAID",
+          "price": 5,
+          "period": 2592000,
+          "resources": {
+            "cpu": 1,
+            "ram": 1024,
+            "drive_size": 10240
+          },
+          "meta": {},
+          "sorter": 0,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "VPN"
+        },
+        "P1Y vpn-basic": {
+          "kind": "PREPAID",
+          "price": 50,
+          "period": 31536000,
+          "resources": {
+            "cpu": 1,
+            "ram": 1024,
+            "drive_size": 10240
+          },
+          "meta": {},
+          "sorter": 0,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "VPN"
+        }
+      },
+      "meta": {
+        "auto_start": true
+      },
+      "addons": [],
+      "properties": {},
+      "fee": null,
+      "uuid": "00000000-0000-4000-8000-000000000307",
+      "title": "VPN",
+      "type": "ione-vpn"
+    },
+    {
+      "public": true,
+      "kind": "STATIC",
+      "resources": [],
+      "products": {
+        "kvm1-m": {
+          "kind": "PREPAID",
+          "price": 12,
+          "period": 2592000,
+          "resources": {
+            "cpu": 2,
+            "ram": 4,
+            "disk": 50
+          },
+          "meta": {
+            "keywebId": 101,
+            "description": "<p>KVM 1</p>"
+          },
+          "sorter": 1,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "KVM 1"
+        },
+        "kvm1-y": {
+          "kind": "PREPAID",
+          "price": 120,
+          "period": 31536000,
+          "resources": {
+            "cpu": 2,
+            "ram": 4,
+            "disk": 50
+          },
+          "meta": {
+            "keywebId": 101,
+            "description": "<p>KVM 1</p>"
+          },
+          "sorter": 1,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "KVM 1"
+        },
+        "kvm2-m": {
+          "kind": "PREPAID",
+          "price": 24,
+          "period": 2592000,
+          "resources": {
+            "cpu": 4,
+            "ram": 8,
+            "disk": 100
+          },
+          "meta": {
+            "keywebId": 201,
+            "description": "<p>KVM 2</p>"
+          },
+          "sorter": 2,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "KVM 2"
+        },
+        "kvm2-y": {
+          "kind": "PREPAID",
+          "price": 240,
+          "period": 31536000,
+          "resources": {
+            "cpu": 4,
+            "ram": 8,
+            "disk": 100
+          },
+          "meta": {
+            "keywebId": 201,
+            "description": "<p>KVM 2</p>"
+          },
+          "sorter": 2,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "KVM 2"
+        },
+        "kvm3-m": {
+          "kind": "PREPAID",
+          "price": 48,
+          "period": 2592000,
+          "resources": {
+            "cpu": 8,
+            "ram": 16,
+            "disk": 200
+          },
+          "meta": {
+            "keywebId": 301,
+            "description": "<p>KVM 3</p>"
+          },
+          "sorter": 3,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "KVM 3"
+        },
+        "kvm3-y": {
+          "kind": "PREPAID",
+          "price": 480,
+          "period": 31536000,
+          "resources": {
+            "cpu": 8,
+            "ram": 16,
+            "disk": 200
+          },
+          "meta": {
+            "keywebId": 301,
+            "description": "<p>KVM 3</p>"
+          },
+          "sorter": 3,
+          "public": true,
+          "group": "",
+          "addons": [],
+          "title": "KVM 3"
+        }
+      },
+      "meta": {
+        "auto_start": true
+      },
+      "addons": [
+        "00000000-0000-4000-8000-000000001010",
+        "00000000-0000-4000-8000-000000001011",
+        "00000000-0000-4000-8000-000000001012",
+        "00000000-0000-4000-8000-000000001013",
+        "00000000-0000-4000-8000-000000001014",
+        "00000000-0000-4000-8000-000000001015"
+      ],
+      "properties": {},
+      "fee": null,
+      "uuid": "00000000-0000-4000-8000-000000000308",
+      "title": "Keyweb VPS",
+      "type": "keyweb"
+    },
+    {
+      "public": true,
+      "kind": "STATIC",
+      "resources": [],
+      "products": {
+        "P1M vps-2025-model1": {
+          "kind": "PREPAID",
+          "price": 6.5,
+          "period": 2592000,
+          "resources": {
+            "cpu": 4,
+            "ram": 8192,
+            "drive_size": 76800
+          },
+          "meta": {
+            "datacenter": [
+              "GRA",
+              "WAW"
+            ],
+            "addons": []
+          },
+          "sorter": 0,
+          "public": true,
+          "group": "VPS-1",
+          "addons": [
+            "00000000-0000-4000-8000-000000001020",
+            "00000000-0000-4000-8000-000000001021",
+            "00000000-0000-4000-8000-000000001022",
+            "00000000-0000-4000-8000-000000001023",
+            "00000000-0000-4000-8000-000000001024",
+            "00000000-0000-4000-8000-000000001025",
+            "00000000-0000-4000-8000-000000001026",
+            "00000000-0000-4000-8000-000000001027"
+          ],
+          "title": "VPS-1"
+        },
+        "P1Y vps-2025-model1": {
+          "kind": "PREPAID",
+          "price": 70,
+          "period": 31536000,
+          "resources": {
+            "cpu": 4,
+            "ram": 8192,
+            "drive_size": 76800
+          },
+          "meta": {
+            "datacenter": [
+              "GRA",
+              "WAW"
+            ],
+            "addons": []
+          },
+          "sorter": 0,
+          "public": true,
+          "group": "VPS-1",
+          "addons": [
+            "00000000-0000-4000-8000-000000001020",
+            "00000000-0000-4000-8000-000000001021",
+            "00000000-0000-4000-8000-000000001022",
+            "00000000-0000-4000-8000-000000001023",
+            "00000000-0000-4000-8000-000000001024",
+            "00000000-0000-4000-8000-000000001025",
+            "00000000-0000-4000-8000-000000001026",
+            "00000000-0000-4000-8000-000000001027"
+          ],
+          "title": "VPS-1"
+        },
+        "P1M vps-2025-model2": {
+          "kind": "PREPAID",
+          "price": 12,
+          "period": 2592000,
+          "resources": {
+            "cpu": 6,
+            "ram": 12288,
+            "drive_size": 102400
+          },
+          "meta": {
+            "datacenter": [
+              "GRA",
+              "WAW"
+            ],
+            "addons": []
+          },
+          "sorter": 0,
+          "public": true,
+          "group": "VPS-2",
+          "addons": [
+            "00000000-0000-4000-8000-000000001020",
+            "00000000-0000-4000-8000-000000001021",
+            "00000000-0000-4000-8000-000000001022",
+            "00000000-0000-4000-8000-000000001023",
+            "00000000-0000-4000-8000-000000001024",
+            "00000000-0000-4000-8000-000000001025",
+            "00000000-0000-4000-8000-000000001026",
+            "00000000-0000-4000-8000-000000001027"
+          ],
+          "title": "VPS-2"
+        },
+        "P1Y vps-2025-model2": {
+          "kind": "PREPAID",
+          "price": 130,
+          "period": 31536000,
+          "resources": {
+            "cpu": 6,
+            "ram": 12288,
+            "drive_size": 102400
+          },
+          "meta": {
+            "datacenter": [
+              "GRA",
+              "WAW"
+            ],
+            "addons": []
+          },
+          "sorter": 0,
+          "public": true,
+          "group": "VPS-2",
+          "addons": [
+            "00000000-0000-4000-8000-000000001020",
+            "00000000-0000-4000-8000-000000001021",
+            "00000000-0000-4000-8000-000000001022",
+            "00000000-0000-4000-8000-000000001023",
+            "00000000-0000-4000-8000-000000001024",
+            "00000000-0000-4000-8000-000000001025",
+            "00000000-0000-4000-8000-000000001026",
+            "00000000-0000-4000-8000-000000001027"
+          ],
+          "title": "VPS-2"
+        },
+        "P1M vps-2025-model3": {
+          "kind": "PREPAID",
+          "price": 24,
+          "period": 2592000,
+          "resources": {
+            "cpu": 8,
+            "ram": 24576,
+            "drive_size": 204800
+          },
+          "meta": {
+            "datacenter": [
+              "GRA"
+            ],
+            "addons": []
+          },
+          "sorter": 0,
+          "public": true,
+          "group": "VPS-3",
+          "addons": [
+            "00000000-0000-4000-8000-000000001020",
+            "00000000-0000-4000-8000-000000001021",
+            "00000000-0000-4000-8000-000000001022",
+            "00000000-0000-4000-8000-000000001024",
+            "00000000-0000-4000-8000-000000001025",
+            "00000000-0000-4000-8000-000000001026",
+            "00000000-0000-4000-8000-000000001027"
+          ],
+          "title": "VPS-3"
+        },
+        "P1Y vps-2025-model3": {
+          "kind": "PREPAID",
+          "price": 260,
+          "period": 31536000,
+          "resources": {
+            "cpu": 8,
+            "ram": 24576,
+            "drive_size": 204800
+          },
+          "meta": {
+            "datacenter": [
+              "GRA"
+            ],
+            "addons": []
+          },
+          "sorter": 0,
+          "public": true,
+          "group": "VPS-3",
+          "addons": [
+            "00000000-0000-4000-8000-000000001020",
+            "00000000-0000-4000-8000-000000001021",
+            "00000000-0000-4000-8000-000000001022",
+            "00000000-0000-4000-8000-000000001024",
+            "00000000-0000-4000-8000-000000001025",
+            "00000000-0000-4000-8000-000000001026",
+            "00000000-0000-4000-8000-000000001027"
+          ],
+          "title": "VPS-3"
+        }
+      },
+      "meta": {
+        "auto_start": true
+      },
+      "addons": [
+        "00000000-0000-4000-8000-000000001020",
+        "00000000-0000-4000-8000-000000001021",
+        "00000000-0000-4000-8000-000000001022",
+        "00000000-0000-4000-8000-000000001023",
+        "00000000-0000-4000-8000-000000001024",
+        "00000000-0000-4000-8000-000000001025",
+        "00000000-0000-4000-8000-000000001026",
+        "00000000-0000-4000-8000-000000001027"
+      ],
+      "properties": {},
+      "fee": null,
+      "uuid": "00000000-0000-4000-8000-000000000309",
+      "title": "OVH VPS",
+      "type": "ovh vps"
+    },
+    {
+      "public": true,
+      "kind": "STATIC",
+      "resources": [],
+      "products": {
+        "P1H b3-8": {
+          "kind": "PREPAID",
+          "price": 0.04,
+          "period": 3600,
+          "resources": {
+            "cpu": 2,
+            "ram": 8000,
+            "drive_size": 51200,
+            "gpu_name": "",
+            "gpu_count": 0,
+            "period": "P1H",
+            "traffic": 0,
+            "network": 500
+          },
+          "meta": {
+            "datacenter": [
+              "GRA9"
+            ],
+            "region": "GRA9",
+            "os": [
+              {
+                "name": "Debian 12",
+                "id": "7f1c5b0e-1111-4aaa-8bbb-000000000001"
+              },
+              {
+                "name": "Ubuntu 22.04",
+                "id": "7f1c5b0e-1111-4aaa-8bbb-000000000002"
+              }
+            ],
+            "addons": []
+          },
+          "sorter": 0,
+          "public": true,
+          "group": "B3-8",
+          "addons": [],
+          "title": "B3-8"
+        },
+        "P1M b3-8": {
+          "kind": "PREPAID",
+          "price": 24,
+          "period": 2592000,
+          "resources": {
+            "cpu": 2,
+            "ram": 8000,
+            "drive_size": 51200,
+            "gpu_name": "",
+            "gpu_count": 0,
+            "period": "P1M",
+            "traffic": 0,
+            "network": 500
+          },
+          "meta": {
+            "datacenter": [
+              "GRA9"
+            ],
+            "region": "GRA9",
+            "os": [
+              {
+                "name": "Debian 12",
+                "id": "7f1c5b0e-1111-4aaa-8bbb-000000000001"
+              },
+              {
+                "name": "Ubuntu 22.04",
+                "id": "7f1c5b0e-1111-4aaa-8bbb-000000000002"
+              }
+            ],
+            "addons": []
+          },
+          "sorter": 0,
+          "public": true,
+          "group": "B3-8",
+          "addons": [],
+          "title": "B3-8"
+        },
+        "P1H b3-16": {
+          "kind": "PREPAID",
+          "price": 0.08,
+          "period": 3600,
+          "resources": {
+            "cpu": 4,
+            "ram": 16000,
+            "drive_size": 102400,
+            "gpu_name": "",
+            "gpu_count": 0,
+            "period": "P1H",
+            "traffic": 0,
+            "network": 500
+          },
+          "meta": {
+            "datacenter": [
+              "GRA9"
+            ],
+            "region": "GRA9",
+            "os": [
+              {
+                "name": "Debian 12",
+                "id": "7f1c5b0e-1111-4aaa-8bbb-000000000001"
+              },
+              {
+                "name": "Ubuntu 22.04",
+                "id": "7f1c5b0e-1111-4aaa-8bbb-000000000002"
+              }
+            ],
+            "addons": []
+          },
+          "sorter": 0,
+          "public": true,
+          "group": "B3-16",
+          "addons": [],
+          "title": "B3-16"
+        },
+        "P1M b3-16": {
+          "kind": "PREPAID",
+          "price": 48,
+          "period": 2592000,
+          "resources": {
+            "cpu": 4,
+            "ram": 16000,
+            "drive_size": 102400,
+            "gpu_name": "",
+            "gpu_count": 0,
+            "period": "P1M",
+            "traffic": 0,
+            "network": 500
+          },
+          "meta": {
+            "datacenter": [
+              "GRA9"
+            ],
+            "region": "GRA9",
+            "os": [
+              {
+                "name": "Debian 12",
+                "id": "7f1c5b0e-1111-4aaa-8bbb-000000000001"
+              },
+              {
+                "name": "Ubuntu 22.04",
+                "id": "7f1c5b0e-1111-4aaa-8bbb-000000000002"
+              }
+            ],
+            "addons": []
+          },
+          "sorter": 0,
+          "public": true,
+          "group": "B3-16",
+          "addons": [],
+          "title": "B3-16"
+        },
+        "P1H b3-32": {
+          "kind": "PREPAID",
+          "price": 0.16,
+          "period": 3600,
+          "resources": {
+            "cpu": 8,
+            "ram": 32000,
+            "drive_size": 204800,
+            "gpu_name": "",
+            "gpu_count": 0,
+            "period": "P1H",
+            "traffic": 0,
+            "network": 500
+          },
+          "meta": {
+            "datacenter": [
+              "GRA9"
+            ],
+            "region": "GRA9",
+            "os": [
+              {
+                "name": "Debian 12",
+                "id": "7f1c5b0e-1111-4aaa-8bbb-000000000001"
+              },
+              {
+                "name": "Ubuntu 22.04",
+                "id": "7f1c5b0e-1111-4aaa-8bbb-000000000002"
+              }
+            ],
+            "addons": []
+          },
+          "sorter": 0,
+          "public": true,
+          "group": "B3-32",
+          "addons": [],
+          "title": "B3-32"
+        },
+        "P1M b3-32": {
+          "kind": "PREPAID",
+          "price": 96,
+          "period": 2592000,
+          "resources": {
+            "cpu": 8,
+            "ram": 32000,
+            "drive_size": 204800,
+            "gpu_name": "",
+            "gpu_count": 0,
+            "period": "P1M",
+            "traffic": 0,
+            "network": 500
+          },
+          "meta": {
+            "datacenter": [
+              "GRA9"
+            ],
+            "region": "GRA9",
+            "os": [
+              {
+                "name": "Debian 12",
+                "id": "7f1c5b0e-1111-4aaa-8bbb-000000000001"
+              },
+              {
+                "name": "Ubuntu 22.04",
+                "id": "7f1c5b0e-1111-4aaa-8bbb-000000000002"
+              }
+            ],
+            "addons": []
+          },
+          "sorter": 0,
+          "public": true,
+          "group": "B3-32",
+          "addons": [],
+          "title": "B3-32"
+        },
+        "P1H d2-4": {
+          "kind": "PREPAID",
+          "price": 0.02,
+          "period": 3600,
+          "resources": {
+            "cpu": 2,
+            "ram": 4000,
+            "drive_size": 25600,
+            "gpu_name": "",
+            "gpu_count": 0,
+            "period": "P1H",
+            "traffic": 0,
+            "network": 500
+          },
+          "meta": {
+            "datacenter": [
+              "WAW1"
+            ],
+            "region": "WAW1",
+            "os": [
+              {
+                "name": "Debian 12",
+                "id": "7f1c5b0e-1111-4aaa-8bbb-000000000001"
+              },
+              {
+                "name": "Ubuntu 22.04",
+                "id": "7f1c5b0e-1111-4aaa-8bbb-000000000002"
+              }
+            ],
+            "addons": []
+          },
+          "sorter": 0,
+          "public": true,
+          "group": "D2-4",
+          "addons": [],
+          "title": "D2-4"
+        },
+        "P1M d2-4": {
+          "kind": "PREPAID",
+          "price": 12,
+          "period": 2592000,
+          "resources": {
+            "cpu": 2,
+            "ram": 4000,
+            "drive_size": 25600,
+            "gpu_name": "",
+            "gpu_count": 0,
+            "period": "P1M",
+            "traffic": 0,
+            "network": 500
+          },
+          "meta": {
+            "datacenter": [
+              "WAW1"
+            ],
+            "region": "WAW1",
+            "os": [
+              {
+                "name": "Debian 12",
+                "id": "7f1c5b0e-1111-4aaa-8bbb-000000000001"
+              },
+              {
+                "name": "Ubuntu 22.04",
+                "id": "7f1c5b0e-1111-4aaa-8bbb-000000000002"
+              }
+            ],
+            "addons": []
+          },
+          "sorter": 0,
+          "public": true,
+          "group": "D2-4",
+          "addons": [],
+          "title": "D2-4"
+        }
+      },
+      "meta": {
+        "auto_start": true
+      },
+      "addons": [],
+      "properties": {},
+      "fee": null,
+      "uuid": "00000000-0000-4000-8000-000000000310",
+      "title": "OVH Cloud",
+      "type": "ovh cloud"
+    },
+    {
+      "public": true,
+      "kind": "STATIC",
+      "resources": [
+        {
+          "key": "ram-32g-ecc-2400",
+          "kind": "PREPAID",
+          "price": 0,
+          "period": 2592000
+        },
+        {
+          "key": "softraid-2x480ssd-24ska01",
+          "kind": "PREPAID",
+          "price": 0,
+          "period": 2592000
+        },
+        {
+          "key": "softraid-2x480ssd-24sk20",
+          "kind": "PREPAID",
+          "price": 0,
+          "period": 2592000
+        }
+      ],
+      "products": {
+        "P1M 24ska01": {
+          "kind": "PREPAID",
+          "price": 49,
+          "period": 2592000,
+          "resources": {
+            "cpu": 4
+          },
+          "meta": {
+            "datacenter": [
+              "rbx",
+              "gra"
+            ],
+            "addons": [
+              "ram-32g-ecc-2400",
+              "softraid-2x480ssd-24ska01"
+            ],
+            "os": [
+              "ubuntu2204-server_64",
+              "debian12_64"
+            ],
+            "description": "<p>KS-A</p>"
+          },
+          "sorter": 0,
+          "public": true,
+          "group": "KS-1",
+          "addons": [
+            "00000000-0000-4000-8000-000000001040",
+            "00000000-0000-4000-8000-000000001041",
+            "00000000-0000-4000-8000-000000001042",
+            "00000000-0000-4000-8000-000000001043",
+            "00000000-0000-4000-8000-000000001044",
+            "00000000-0000-4000-8000-000000001045",
+            "00000000-0000-4000-8000-000000001046",
+            "00000000-0000-4000-8000-000000001047",
+            "00000000-0000-4000-8000-000000001048"
+          ],
+          "title": "KS-A",
+          "installationFee": 49
+        },
+        "P1Y 24ska01": {
+          "kind": "PREPAID",
+          "price": 490,
+          "period": 31536000,
+          "resources": {
+            "cpu": 4
+          },
+          "meta": {
+            "datacenter": [
+              "rbx",
+              "gra"
+            ],
+            "addons": [
+              "ram-32g-ecc-2400",
+              "softraid-2x480ssd-24ska01"
+            ],
+            "os": [
+              "ubuntu2204-server_64",
+              "debian12_64"
+            ],
+            "description": "<p>KS-A</p>"
+          },
+          "sorter": 0,
+          "public": true,
+          "group": "KS-1",
+          "addons": [
+            "00000000-0000-4000-8000-000000001058",
+            "00000000-0000-4000-8000-000000001059",
+            "00000000-0000-4000-8000-000000001060",
+            "00000000-0000-4000-8000-000000001061",
+            "00000000-0000-4000-8000-000000001062",
+            "00000000-0000-4000-8000-000000001063",
+            "00000000-0000-4000-8000-000000001064",
+            "00000000-0000-4000-8000-000000001065",
+            "00000000-0000-4000-8000-000000001066"
+          ],
+          "title": "KS-A",
+          "installationFee": 49
+        },
+        "P1M 24sk20": {
+          "kind": "PREPAID",
+          "price": 89,
+          "period": 2592000,
+          "resources": {
+            "cpu": 8
+          },
+          "meta": {
+            "datacenter": [
+              "rbx",
+              "gra"
+            ],
+            "addons": [
+              "ram-32g-ecc-2400",
+              "softraid-2x480ssd-24sk20"
+            ],
+            "os": [
+              "ubuntu2204-server_64",
+              "debian12_64"
+            ],
+            "description": "<p>KS-B</p>"
+          },
+          "sorter": 0,
+          "public": true,
+          "group": "KS-1",
+          "addons": [
+            "00000000-0000-4000-8000-000000001049",
+            "00000000-0000-4000-8000-000000001050",
+            "00000000-0000-4000-8000-000000001051",
+            "00000000-0000-4000-8000-000000001052",
+            "00000000-0000-4000-8000-000000001053",
+            "00000000-0000-4000-8000-000000001054",
+            "00000000-0000-4000-8000-000000001055",
+            "00000000-0000-4000-8000-000000001056",
+            "00000000-0000-4000-8000-000000001057"
+          ],
+          "title": "KS-B",
+          "installationFee": 49
+        },
+        "P1Y 24sk20": {
+          "kind": "PREPAID",
+          "price": 890,
+          "period": 31536000,
+          "resources": {
+            "cpu": 8
+          },
+          "meta": {
+            "datacenter": [
+              "rbx",
+              "gra"
+            ],
+            "addons": [
+              "ram-32g-ecc-2400",
+              "softraid-2x480ssd-24sk20"
+            ],
+            "os": [
+              "ubuntu2204-server_64",
+              "debian12_64"
+            ],
+            "description": "<p>KS-B</p>"
+          },
+          "sorter": 0,
+          "public": true,
+          "group": "KS-1",
+          "addons": [
+            "00000000-0000-4000-8000-000000001067",
+            "00000000-0000-4000-8000-000000001068",
+            "00000000-0000-4000-8000-000000001069",
+            "00000000-0000-4000-8000-000000001070",
+            "00000000-0000-4000-8000-000000001071",
+            "00000000-0000-4000-8000-000000001072",
+            "00000000-0000-4000-8000-000000001073",
+            "00000000-0000-4000-8000-000000001074",
+            "00000000-0000-4000-8000-000000001075"
+          ],
+          "title": "KS-B",
+          "installationFee": 49
+        }
+      },
+      "meta": {
+        "auto_start": true
+      },
+      "addons": [],
+      "properties": {},
+      "fee": null,
+      "uuid": "00000000-0000-4000-8000-000000000311",
+      "title": "OVH Dedicated",
+      "type": "ovh dedicated"
+    }
+  ]
+}

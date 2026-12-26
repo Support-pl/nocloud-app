@@ -1,0 +1,172 @@
+{
+  "scenario": "ovh-cloud-single-plan-location",
+  "description": "ovh cloud: a location with exactly one plan (WAW1) - the old default selection throws",
+  "options": {
+    "logged": true
+  },
+  "query": "service=00000000-0000-4000-8000-000000000207",
+  "preview": {
+    "periodic": 0.04,
+    "installation": 0,
+    "total": 0.04,
+    "totalWithPromo": 0.04,
+    "isSaleApply": false
+  },
+  "previewPeriods": [
+    {
+      "value": "Hourly",
+      "label": "ssl_product.Hourly"
+    },
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly"
+    }
+  ],
+  "panels": [
+    "location",
+    "plan",
+    "os"
+  ],
+  "periods": [
+    {
+      "value": "-",
+      "label": "unknown"
+    }
+  ],
+  "selection": {
+    "showcaseId": "00000000-0000-4000-8000-000000000207",
+    "locationId": "OVH_Cloud-cloud-waw1",
+    "planId": "00000000-0000-4000-8000-000000000310",
+    "productSize": "-",
+    "period": "-",
+    "highCPU": false,
+    "resources": {
+      "cpu": 0,
+      "ram": 0,
+      "disk": {
+        "type": "SSD",
+        "size": 0
+      }
+    },
+    "network": {
+      "public": {
+        "count": 1
+      },
+      "private": {
+        "count": 0
+      }
+    },
+    "os": {
+      "id": -1,
+      "name": ""
+    },
+    "addons": [],
+    "config": {
+      "planCode": "",
+      "duration": "",
+      "pricingMode": "",
+      "configuration": {
+        "cloud_datacenter": "WAW1"
+      },
+      "addons": []
+    },
+    "access": {
+      "vmName": "",
+      "username": "",
+      "hostname": "",
+      "password": "",
+      "sshKey": null
+    },
+    "promocodeUuid": null,
+    "serviceId": null,
+    "namespaceId": "00000000-0000-4000-8000-000000000901"
+  },
+  "prices": {
+    "periodic": 0,
+    "installation": 0,
+    "total": 0,
+    "totalWithPromo": 0,
+    "isSaleApply": false
+  },
+  "oldState": {
+    "tarification": "-",
+    "productSize": "-",
+    "planId": "00000000-0000-4000-8000-000000000310",
+    "locationId": "OVH_Cloud-cloud-waw1",
+    "showcaseId": "00000000-0000-4000-8000-000000000207",
+    "options": {
+      "highCPU": false,
+      "cpu": {
+        "size": 0,
+        "min": 1,
+        "max": 8
+      },
+      "ram": {
+        "size": 0,
+        "min": 1,
+        "max": 12
+      },
+      "disk": {
+        "size": 0,
+        "type": "SSD",
+        "step": 10
+      },
+      "os": {
+        "id": -1,
+        "name": ""
+      },
+      "network": {
+        "public": {
+          "status": true,
+          "count": 1
+        },
+        "private": {
+          "status": false,
+          "count": 0
+        }
+      },
+      "config": {
+        "configuration": {
+          "cloud_datacenter": "WAW1"
+        },
+        "addons": [],
+        "planCode": "",
+        "duration": "",
+        "pricingMode": ""
+      },
+      "addons": []
+    },
+    "priceOVH": {
+      "value": 0,
+      "addons": {}
+    },
+    "product": {
+      "key": "P1H "
+    },
+    "authData": {
+      "vmName": "",
+      "username": "",
+      "hostname": "",
+      "password": "",
+      "password_valid": true,
+      "score": null,
+      "is_username_valid": true
+    },
+    "promocode": null,
+    "prices": {
+      "periodic": 0,
+      "start": 0,
+      "startWithSale": 0,
+      "isSaleApply": false,
+      "minProduct": {}
+    },
+    "namespaceId": "00000000-0000-4000-8000-000000000901",
+    "activeKey": "plan"
+  },
+  "consoleErrors": [
+    "pageerror: [unimplemented] nocloud.billing.BillingService/GetInvoices",
+    "pageerror: Cannot read properties of undefined (reading 'title')"
+  ],
+  "requests": [],
+  "knownBug": "sortedProducts.value[1].title throws when the location has a single plan; the plan is never selected"
+}

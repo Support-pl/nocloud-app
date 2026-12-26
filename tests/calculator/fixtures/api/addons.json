@@ -1,0 +1,818 @@
+{
+  "addons": [
+    {
+      "uuid": "00000000-0000-4000-8000-000000001001",
+      "public": true,
+      "system": false,
+      "group": "Backups",
+      "meta": {
+        "tag": "backup"
+      },
+      "periods": {
+        "2592000": 8,
+        "31536000": 80
+      },
+      "kind": "PREPAID",
+      "title": "Daily backup"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001002",
+      "public": true,
+      "system": false,
+      "group": "Backups",
+      "meta": {
+        "tag": "backup"
+      },
+      "periods": {
+        "2592000": 4,
+        "31536000": 40
+      },
+      "kind": "PREPAID",
+      "title": "Weekly backup"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001003",
+      "public": true,
+      "system": false,
+      "group": "Services",
+      "meta": {
+        "tag": "monitoring"
+      },
+      "periods": {
+        "2592000": 3,
+        "31536000": 30
+      },
+      "kind": "PREPAID",
+      "title": "Monitoring"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001004",
+      "public": true,
+      "system": false,
+      "group": "Services",
+      "meta": {},
+      "periods": {
+        "2592000": 5,
+        "31536000": 50
+      },
+      "kind": "PREPAID",
+      "title": "Extra IPv4"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001010",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000308",
+      "meta": {
+        "key": "os-ubuntu-2204",
+        "type": "Linux OS"
+      },
+      "periods": {
+        "2592000": 0,
+        "31536000": 0
+      },
+      "kind": "PREPAID",
+      "title": "Ubuntu 22.04"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001011",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000308",
+      "meta": {
+        "key": "os-debian-12",
+        "type": "Linux OS"
+      },
+      "periods": {
+        "2592000": 0,
+        "31536000": 0
+      },
+      "kind": "PREPAID",
+      "title": "Debian 12"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001012",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000308",
+      "meta": {
+        "key": "os-windows-2022",
+        "type": "Windows OS"
+      },
+      "periods": {
+        "2592000": 8,
+        "31536000": 88
+      },
+      "kind": "PREPAID",
+      "title": "Windows Server 2022"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001013",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000308",
+      "meta": {
+        "key": "0|No Backup"
+      },
+      "periods": {
+        "2592000": 0,
+        "31536000": 0
+      },
+      "kind": "PREPAID",
+      "title": "No backup"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001014",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000308",
+      "meta": {
+        "key": "1|Backup weekly"
+      },
+      "periods": {
+        "2592000": 4,
+        "31536000": 40
+      },
+      "kind": "PREPAID",
+      "title": "Weekly backup"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001015",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000308",
+      "meta": {
+        "key": "2|Backup daily"
+      },
+      "periods": {
+        "2592000": 9,
+        "31536000": 90
+      },
+      "kind": "PREPAID",
+      "title": "Daily backup"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001020",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000309",
+      "meta": {
+        "key": "vps-os-ubuntu",
+        "type": "os"
+      },
+      "periods": {
+        "2592000": 0,
+        "31536000": 0
+      },
+      "kind": "PREPAID",
+      "title": "Ubuntu 22.04 LTS"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001021",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000309",
+      "meta": {
+        "key": "vps-os-debian",
+        "type": "os"
+      },
+      "periods": {
+        "2592000": 0,
+        "31536000": 0
+      },
+      "kind": "PREPAID",
+      "title": "Debian 12"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001022",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000309",
+      "meta": {
+        "key": "vps-os-win2022",
+        "type": "os"
+      },
+      "periods": {
+        "2592000": 25,
+        "31536000": 275
+      },
+      "kind": "PREPAID",
+      "title": "Windows Server 2022"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001023",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000309",
+      "meta": {
+        "key": "vps-os-win2019",
+        "type": "os"
+      },
+      "periods": {
+        "2592000": 20
+      },
+      "kind": "PREPAID",
+      "title": "Windows Server 2019"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001024",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000309",
+      "meta": {
+        "key": "automatedBackup"
+      },
+      "periods": {
+        "2592000": 3,
+        "31536000": 33
+      },
+      "kind": "PREPAID",
+      "title": "Automated backup"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001025",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000309",
+      "meta": {
+        "key": "snapshot"
+      },
+      "periods": {
+        "2592000": 0,
+        "31536000": 0
+      },
+      "kind": "PREPAID",
+      "title": "Snapshot"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001026",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000309",
+      "meta": {
+        "key": "snapshot-plus"
+      },
+      "periods": {
+        "2592000": 2,
+        "31536000": 22
+      },
+      "kind": "PREPAID",
+      "title": "Snapshot plus"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001027",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000309",
+      "meta": {
+        "key": "additionaldisk-100"
+      },
+      "periods": {
+        "2592000": 10,
+        "31536000": 110
+      },
+      "kind": "PREPAID",
+      "title": "Additional disk 100 GB"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001040",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1M 24ska01 ram-32g-ecc-2400",
+        "key": "ram-32g-ecc-2400"
+      },
+      "periods": {
+        "2592000": 0
+      },
+      "kind": "PREPAID",
+      "title": "32 GB DDR4 ECC"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001041",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1M 24ska01 ram-64g-ecc-2400",
+        "key": "ram-64g-ecc-2400"
+      },
+      "periods": {
+        "2592000": 20
+      },
+      "kind": "PREPAID",
+      "title": "64 GB DDR4 ECC"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001042",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1M 24ska01 ram-128g-ecc-2400",
+        "key": "ram-128g-ecc-2400"
+      },
+      "periods": {
+        "2592000": 60
+      },
+      "kind": "PREPAID",
+      "title": "128 GB DDR4 ECC"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001043",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1M 24ska01 softraid-2x480ssd-24ska01",
+        "key": "softraid-2x480ssd-24ska01"
+      },
+      "periods": {
+        "2592000": 0
+      },
+      "kind": "PREPAID",
+      "title": "2x480 GB SSD"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001044",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1M 24ska01 softraid-2x960ssd-24ska01",
+        "key": "softraid-2x960ssd-24ska01"
+      },
+      "periods": {
+        "2592000": 15
+      },
+      "kind": "PREPAID",
+      "title": "2x960 GB SSD"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001045",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1M 24ska01 softraid-2x2000sa-24ska01",
+        "key": "softraid-2x2000sa-24ska01"
+      },
+      "periods": {
+        "2592000": 10
+      },
+      "kind": "PREPAID",
+      "title": "2x2 TB HDD"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001046",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000311",
+      "meta": {
+        "id": "P1M 24ska01 bandwidth-500-unguaranteed",
+        "key": "bandwidth-500-unguaranteed"
+      },
+      "periods": {
+        "2592000": 0
+      },
+      "kind": "PREPAID",
+      "title": "500 Mbps public"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001047",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000311",
+      "meta": {
+        "id": "P1M 24ska01 bandwidth-1000-unguaranteed",
+        "key": "bandwidth-1000-unguaranteed"
+      },
+      "periods": {
+        "2592000": 10
+      },
+      "kind": "PREPAID",
+      "title": "1 Gbps public"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001048",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000311",
+      "meta": {
+        "id": "P1M 24ska01 vrack-bandwidth-100",
+        "key": "vrack-bandwidth-100"
+      },
+      "periods": {
+        "2592000": 5
+      },
+      "kind": "PREPAID",
+      "title": ""
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001049",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1M 24sk20 ram-32g-ecc-2400",
+        "key": "ram-32g-ecc-2400"
+      },
+      "periods": {
+        "2592000": 0
+      },
+      "kind": "PREPAID",
+      "title": "32 GB DDR4 ECC"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001050",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1M 24sk20 ram-64g-ecc-2400",
+        "key": "ram-64g-ecc-2400"
+      },
+      "periods": {
+        "2592000": 20
+      },
+      "kind": "PREPAID",
+      "title": "64 GB DDR4 ECC"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001051",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1M 24sk20 ram-128g-ecc-2400",
+        "key": "ram-128g-ecc-2400"
+      },
+      "periods": {
+        "2592000": 60
+      },
+      "kind": "PREPAID",
+      "title": "128 GB DDR4 ECC"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001052",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1M 24sk20 softraid-2x480ssd-24sk20",
+        "key": "softraid-2x480ssd-24sk20"
+      },
+      "periods": {
+        "2592000": 0
+      },
+      "kind": "PREPAID",
+      "title": "2x480 GB SSD"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001053",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1M 24sk20 softraid-2x960ssd-24sk20",
+        "key": "softraid-2x960ssd-24sk20"
+      },
+      "periods": {
+        "2592000": 15
+      },
+      "kind": "PREPAID",
+      "title": "2x960 GB SSD"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001054",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1M 24sk20 softraid-2x2000sa-24sk20",
+        "key": "softraid-2x2000sa-24sk20"
+      },
+      "periods": {
+        "2592000": 10
+      },
+      "kind": "PREPAID",
+      "title": "2x2 TB HDD"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001055",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000311",
+      "meta": {
+        "id": "P1M 24sk20 bandwidth-500-unguaranteed",
+        "key": "bandwidth-500-unguaranteed"
+      },
+      "periods": {
+        "2592000": 0
+      },
+      "kind": "PREPAID",
+      "title": "500 Mbps public"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001056",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000311",
+      "meta": {
+        "id": "P1M 24sk20 bandwidth-1000-unguaranteed",
+        "key": "bandwidth-1000-unguaranteed"
+      },
+      "periods": {
+        "2592000": 10
+      },
+      "kind": "PREPAID",
+      "title": "1 Gbps public"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001057",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000311",
+      "meta": {
+        "id": "P1M 24sk20 vrack-bandwidth-100",
+        "key": "vrack-bandwidth-100"
+      },
+      "periods": {
+        "2592000": 5
+      },
+      "kind": "PREPAID",
+      "title": ""
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001058",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1Y 24ska01 ram-32g-ecc-2400",
+        "key": "ram-32g-ecc-2400"
+      },
+      "periods": {
+        "31536000": 0
+      },
+      "kind": "PREPAID",
+      "title": "32 GB DDR4 ECC"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001059",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1Y 24ska01 ram-64g-ecc-2400",
+        "key": "ram-64g-ecc-2400"
+      },
+      "periods": {
+        "31536000": 220
+      },
+      "kind": "PREPAID",
+      "title": "64 GB DDR4 ECC"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001060",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1Y 24ska01 ram-128g-ecc-2400",
+        "key": "ram-128g-ecc-2400"
+      },
+      "periods": {
+        "31536000": 660
+      },
+      "kind": "PREPAID",
+      "title": "128 GB DDR4 ECC"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001061",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1Y 24ska01 softraid-2x480ssd-24ska01",
+        "key": "softraid-2x480ssd-24ska01"
+      },
+      "periods": {
+        "31536000": 0
+      },
+      "kind": "PREPAID",
+      "title": "2x480 GB SSD"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001062",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1Y 24ska01 softraid-2x960ssd-24ska01",
+        "key": "softraid-2x960ssd-24ska01"
+      },
+      "periods": {
+        "31536000": 165
+      },
+      "kind": "PREPAID",
+      "title": "2x960 GB SSD"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001063",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1Y 24ska01 softraid-2x2000sa-24ska01",
+        "key": "softraid-2x2000sa-24ska01"
+      },
+      "periods": {
+        "31536000": 110
+      },
+      "kind": "PREPAID",
+      "title": "2x2 TB HDD"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001064",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000311",
+      "meta": {
+        "id": "P1Y 24ska01 bandwidth-500-unguaranteed",
+        "key": "bandwidth-500-unguaranteed"
+      },
+      "periods": {
+        "31536000": 0
+      },
+      "kind": "PREPAID",
+      "title": "500 Mbps public"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001065",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000311",
+      "meta": {
+        "id": "P1Y 24ska01 bandwidth-1000-unguaranteed",
+        "key": "bandwidth-1000-unguaranteed"
+      },
+      "periods": {
+        "31536000": 110
+      },
+      "kind": "PREPAID",
+      "title": "1 Gbps public"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001066",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000311",
+      "meta": {
+        "id": "P1Y 24ska01 vrack-bandwidth-100",
+        "key": "vrack-bandwidth-100"
+      },
+      "periods": {
+        "31536000": 55
+      },
+      "kind": "PREPAID",
+      "title": ""
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001067",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1Y 24sk20 ram-32g-ecc-2400",
+        "key": "ram-32g-ecc-2400"
+      },
+      "periods": {
+        "31536000": 0
+      },
+      "kind": "PREPAID",
+      "title": "32 GB DDR4 ECC"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001068",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1Y 24sk20 ram-64g-ecc-2400",
+        "key": "ram-64g-ecc-2400"
+      },
+      "periods": {
+        "31536000": 220
+      },
+      "kind": "PREPAID",
+      "title": "64 GB DDR4 ECC"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001069",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1Y 24sk20 ram-128g-ecc-2400",
+        "key": "ram-128g-ecc-2400"
+      },
+      "periods": {
+        "31536000": 660
+      },
+      "kind": "PREPAID",
+      "title": "128 GB DDR4 ECC"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001070",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1Y 24sk20 softraid-2x480ssd-24sk20",
+        "key": "softraid-2x480ssd-24sk20"
+      },
+      "periods": {
+        "31536000": 0
+      },
+      "kind": "PREPAID",
+      "title": "2x480 GB SSD"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001071",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1Y 24sk20 softraid-2x960ssd-24sk20",
+        "key": "softraid-2x960ssd-24sk20"
+      },
+      "periods": {
+        "31536000": 165
+      },
+      "kind": "PREPAID",
+      "title": "2x960 GB SSD"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001072",
+      "public": true,
+      "system": false,
+      "group": "",
+      "meta": {
+        "id": "P1Y 24sk20 softraid-2x2000sa-24sk20",
+        "key": "softraid-2x2000sa-24sk20"
+      },
+      "periods": {
+        "31536000": 110
+      },
+      "kind": "PREPAID",
+      "title": "2x2 TB HDD"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001073",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000311",
+      "meta": {
+        "id": "P1Y 24sk20 bandwidth-500-unguaranteed",
+        "key": "bandwidth-500-unguaranteed"
+      },
+      "periods": {
+        "31536000": 0
+      },
+      "kind": "PREPAID",
+      "title": "500 Mbps public"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001074",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000311",
+      "meta": {
+        "id": "P1Y 24sk20 bandwidth-1000-unguaranteed",
+        "key": "bandwidth-1000-unguaranteed"
+      },
+      "periods": {
+        "31536000": 110
+      },
+      "kind": "PREPAID",
+      "title": "1 Gbps public"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000001075",
+      "public": true,
+      "system": true,
+      "group": "00000000-0000-4000-8000-000000000311",
+      "meta": {
+        "id": "P1Y 24sk20 vrack-bandwidth-100",
+        "key": "vrack-bandwidth-100"
+      },
+      "periods": {
+        "31536000": 55
+      },
+      "kind": "PREPAID",
+      "title": ""
+    }
+  ]
+}

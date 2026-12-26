@@ -1,0 +1,252 @@
+{
+  "scenario": "ione-dynamic-hcpu",
+  "description": "ione DYNAMIC hourly with the highCPU switch on (plan-level highCPU), Medium",
+  "options": {
+    "logged": true
+  },
+  "query": "service=00000000-0000-4000-8000-000000000202",
+  "preview": {
+    "periodic": 0.042499999999999996,
+    "installation": 0,
+    "total": 0.042499999999999996,
+    "totalWithPromo": 0.042499999999999996,
+    "isSaleApply": false
+  },
+  "previewPeriods": [
+    {
+      "value": "Hourly",
+      "label": "ssl_product.Hourly"
+    },
+    {
+      "value": "Hourly",
+      "label": "ssl_product.Hourly"
+    }
+  ],
+  "panels": [
+    "location",
+    "plan",
+    "os"
+  ],
+  "periods": [
+    {
+      "value": "Hourly",
+      "label": "ssl_product.Hourly"
+    },
+    {
+      "value": "Hourly",
+      "label": "ssl_product.Hourly"
+    }
+  ],
+  "selection": {
+    "showcaseId": "00000000-0000-4000-8000-000000000202",
+    "locationId": "VDC-minsk",
+    "planId": "00000000-0000-4000-8000-000000000303",
+    "productSize": "Medium",
+    "period": "Hourly",
+    "highCPU": true,
+    "resources": {
+      "cpu": 8,
+      "ram": 8,
+      "disk": {
+        "type": "SSD",
+        "size": 81920
+      }
+    },
+    "network": {
+      "public": {
+        "count": 1
+      },
+      "private": {
+        "count": 0
+      }
+    },
+    "os": {
+      "id": 2,
+      "name": "Ubuntu_22.04"
+    },
+    "addons": [],
+    "config": {},
+    "access": {
+      "vmName": "web-1",
+      "username": "root",
+      "hostname": "",
+      "password": "Xk9-vQ2_mP7+zLw4Rt",
+      "sshKey": null
+    },
+    "promocodeUuid": null,
+    "serviceId": null,
+    "namespaceId": "00000000-0000-4000-8000-000000000901"
+  },
+  "prices": {
+    "periodic": 0.4475,
+    "installation": 0,
+    "total": 0.4475,
+    "totalWithPromo": 0.4475,
+    "isSaleApply": false
+  },
+  "oldState": {
+    "tarification": "Hourly",
+    "productSize": "Medium",
+    "planId": "00000000-0000-4000-8000-000000000303",
+    "locationId": "VDC-minsk",
+    "showcaseId": "00000000-0000-4000-8000-000000000202",
+    "options": {
+      "highCPU": true,
+      "cpu": {
+        "size": 8,
+        "min": 1,
+        "max": 8
+      },
+      "ram": {
+        "size": 8,
+        "min": 1,
+        "max": 12
+      },
+      "disk": {
+        "type": "SSD",
+        "step": 10,
+        "size": 81920,
+        "min": 20,
+        "max": 480
+      },
+      "os": {
+        "id": 2,
+        "name": "Ubuntu_22.04"
+      },
+      "network": {
+        "public": {
+          "status": true,
+          "count": 1
+        },
+        "private": {
+          "status": false,
+          "count": 0
+        }
+      },
+      "config": {
+        "configuration": {},
+        "addons": []
+      },
+      "addons": []
+    },
+    "priceOVH": {
+      "value": 0,
+      "addons": {}
+    },
+    "product": {
+      "kind": "PREPAID",
+      "price": 0.2,
+      "period": 3600,
+      "resources": {
+        "cpu": 8,
+        "ram": 8192,
+        "disk": 81920
+      },
+      "meta": {},
+      "sorter": 4,
+      "public": true,
+      "group": "",
+      "addons": [],
+      "title": "Medium",
+      "key": "medium"
+    },
+    "authData": {
+      "vmName": "web-1",
+      "username": "root",
+      "hostname": "",
+      "password": "Xk9-vQ2_mP7+zLw4Rt",
+      "password_valid": true,
+      "score": 4,
+      "is_username_valid": true
+    },
+    "promocode": null,
+    "prices": {
+      "periodic": 0.4475,
+      "start": 0.4475,
+      "startWithSale": 0.4475,
+      "isSaleApply": false,
+      "minProduct": {
+        "kind": "PREPAID",
+        "price": 0.2,
+        "period": 3600,
+        "resources": {
+          "cpu": 8,
+          "ram": 8192,
+          "disk": 81920
+        },
+        "meta": {},
+        "sorter": 4,
+        "public": true,
+        "group": "",
+        "addons": [],
+        "title": "Medium",
+        "key": "medium"
+      }
+    },
+    "namespaceId": "00000000-0000-4000-8000-000000000901",
+    "activeKey": "os"
+  },
+  "consoleErrors": [
+    "pageerror: [unimplemented] nocloud.billing.BillingService/GetInvoices"
+  ],
+  "redirect": "/billing",
+  "requests": [
+    {
+      "kind": "services.create",
+      "body": {
+        "service": {
+          "title": "Test User",
+          "context": {},
+          "version": "1",
+          "instancesGroups": [
+            {
+              "title": "Test User<ts>",
+              "type": "ione",
+              "sp": "00000000-0000-4000-8000-000000000101",
+              "instances": [],
+              "resources": {
+                "ips_private": 0,
+                "ips_public": 1
+              }
+            }
+          ]
+        },
+        "namespace": "00000000-0000-4000-8000-000000000901"
+      }
+    },
+    {
+      "kind": "instances.create",
+      "body": {
+        "ig": "00000000-0000-4000-8000-00000000b000",
+        "instance": {
+          "title": "web-1",
+          "config": {
+            "location": "Minsk",
+            "template_id": 2,
+            "username": "root",
+            "password": "Xk9-vQ2_mP7+zLw4Rt",
+            "auto_start": true
+          },
+          "resources": {
+            "cpu": 8,
+            "ram": 8192,
+            "drive_type": "SSD",
+            "drive_size": 81920,
+            "ips_private": 0,
+            "ips_public": 1
+          },
+          "billingPlan": {
+            "uuid": "00000000-0000-4000-8000-000000000303"
+          },
+          "meta": {
+            "autoRenew": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "services.up",
+      "body": {}
+    }
+  ]
+}

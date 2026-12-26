@@ -1,0 +1,254 @@
+{
+  "scenario": "ione-vpn-annual",
+  "description": "ione-vpn annually",
+  "options": {
+    "logged": true
+  },
+  "query": "service=00000000-0000-4000-8000-000000000204",
+  "preview": {
+    "periodic": 0,
+    "installation": 0,
+    "total": 0,
+    "totalWithPromo": 0,
+    "isSaleApply": false
+  },
+  "previewPeriods": [
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly",
+      "period": 2592000
+    },
+    {
+      "value": "Annually",
+      "label": "annually",
+      "period": 31536000
+    }
+  ],
+  "panels": [
+    "location"
+  ],
+  "periods": [
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly",
+      "period": 2592000
+    },
+    {
+      "value": "Annually",
+      "label": "annually",
+      "period": 31536000
+    }
+  ],
+  "selection": {
+    "showcaseId": "00000000-0000-4000-8000-000000000204",
+    "locationId": "VPN-nl",
+    "planId": "00000000-0000-4000-8000-000000000307",
+    "productSize": "VPN",
+    "period": "Annually",
+    "highCPU": false,
+    "resources": {
+      "cpu": 1,
+      "ram": 1,
+      "disk": {
+        "type": "SSD",
+        "size": 5120
+      }
+    },
+    "network": {
+      "public": {
+        "count": 1
+      },
+      "private": {
+        "count": 0
+      }
+    },
+    "os": {
+      "id": 11,
+      "name": "Ubuntu_22.04"
+    },
+    "addons": [],
+    "config": {},
+    "access": {
+      "vmName": "VPN Server Ubuntu_22.04",
+      "username": "root",
+      "hostname": "",
+      "password": "mF9DyF6FRlLI5J8StjU71B4wMsL32rD0",
+      "sshKey": null
+    },
+    "promocodeUuid": null,
+    "serviceId": null,
+    "namespaceId": "00000000-0000-4000-8000-000000000901"
+  },
+  "prices": {
+    "periodic": 50,
+    "installation": 0,
+    "total": 50,
+    "totalWithPromo": 50,
+    "isSaleApply": false
+  },
+  "oldState": {
+    "tarification": "Annually",
+    "productSize": "VPN",
+    "planId": "00000000-0000-4000-8000-000000000307",
+    "locationId": "VPN-nl",
+    "showcaseId": "00000000-0000-4000-8000-000000000204",
+    "options": {
+      "highCPU": false,
+      "cpu": {
+        "size": 1,
+        "min": 1,
+        "max": 8
+      },
+      "ram": {
+        "size": 1,
+        "min": 1,
+        "max": 12
+      },
+      "disk": {
+        "type": "SSD",
+        "step": 10,
+        "size": 5120,
+        "min": 5,
+        "max": 5
+      },
+      "os": {
+        "id": 11,
+        "name": "Ubuntu_22.04"
+      },
+      "network": {
+        "public": {
+          "status": true,
+          "count": 1
+        },
+        "private": {
+          "status": false,
+          "count": 0
+        }
+      },
+      "config": {
+        "configuration": {},
+        "addons": []
+      },
+      "addons": []
+    },
+    "priceOVH": {
+      "value": 0,
+      "addons": {}
+    },
+    "product": {
+      "kind": "PREPAID",
+      "price": 50,
+      "period": 31536000,
+      "resources": {
+        "cpu": 1,
+        "ram": 1024,
+        "drive_size": 10240,
+        "disk": 10240,
+        "drive_type": "HDD"
+      },
+      "meta": {},
+      "sorter": 0,
+      "public": true,
+      "group": "",
+      "addons": [],
+      "title": "VPN",
+      "key": "P1Y vpn-basic"
+    },
+    "authData": {
+      "vmName": "VPN Server Ubuntu_22.04",
+      "username": "root",
+      "hostname": "",
+      "password": "mF9DyF6FRlLI5J8StjU71B4wMsL32rD0",
+      "password_valid": true,
+      "score": null,
+      "is_username_valid": true
+    },
+    "promocode": null,
+    "prices": {
+      "periodic": 50,
+      "start": 50,
+      "startWithSale": 50,
+      "isSaleApply": false,
+      "minProduct": {
+        "kind": "PREPAID",
+        "price": 50,
+        "period": 31536000,
+        "resources": {
+          "cpu": 1,
+          "ram": 1024,
+          "drive_size": 10240,
+          "disk": 10240,
+          "drive_type": "HDD"
+        },
+        "meta": {},
+        "sorter": 0,
+        "public": true,
+        "group": "",
+        "addons": [],
+        "title": "VPN"
+      }
+    },
+    "namespaceId": "00000000-0000-4000-8000-000000000901",
+    "activeKey": "location"
+  },
+  "consoleErrors": [
+    "pageerror: [unimplemented] nocloud.billing.BillingService/GetInvoices"
+  ],
+  "redirect": "/billing",
+  "requests": [
+    {
+      "kind": "services.create",
+      "body": {
+        "service": {
+          "title": "Test User",
+          "context": {},
+          "version": "1",
+          "instancesGroups": [
+            {
+              "title": "Test User<ts>",
+              "type": "ione-vpn",
+              "sp": "00000000-0000-4000-8000-000000000103",
+              "instances": []
+            }
+          ]
+        },
+        "namespace": "00000000-0000-4000-8000-000000000901"
+      }
+    },
+    {
+      "kind": "instances.create",
+      "body": {
+        "ig": "00000000-0000-4000-8000-00000000b000",
+        "instance": {
+          "title": "VPN Server Ubuntu_22.04",
+          "config": {
+            "location": "Netherlands",
+            "template_id": 11,
+            "username": "root",
+            "password": "mF9DyF6FRlLI5J8StjU71B4wMsL32rD0",
+            "auto_start": true
+          },
+          "resources": {
+            "cpu": 1,
+            "ram": 1024,
+            "drive_type": "SSD",
+            "drive_size": 5120,
+            "ips_private": 0,
+            "ips_public": 1
+          },
+          "billingPlan": {
+            "uuid": "00000000-0000-4000-8000-000000000307"
+          },
+          "product": "P1Y vpn-basic",
+          "meta": {
+            "autoRenew": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "services.up",
+      "body": {}
+    }
+  ]
+}

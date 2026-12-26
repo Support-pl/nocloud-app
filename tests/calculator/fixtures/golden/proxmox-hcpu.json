@@ -1,0 +1,253 @@
+{
+  "scenario": "proxmox-hcpu",
+  "description": "proxmox (aliased to ione in the UI), Basic with the product-level highCPU variant, monthly",
+  "options": {
+    "logged": true
+  },
+  "query": "service=00000000-0000-4000-8000-000000000203",
+  "preview": {
+    "periodic": 12,
+    "installation": 0,
+    "total": 12,
+    "totalWithPromo": 12,
+    "isSaleApply": false
+  },
+  "previewPeriods": [
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly",
+      "period": 2592000
+    }
+  ],
+  "panels": [
+    "location",
+    "plan",
+    "os"
+  ],
+  "periods": [
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly",
+      "period": 2592000
+    }
+  ],
+  "selection": {
+    "showcaseId": "00000000-0000-4000-8000-000000000203",
+    "locationId": "Proxmox-warsaw",
+    "planId": "00000000-0000-4000-8000-000000000306",
+    "productSize": "Basic",
+    "period": "Monthly",
+    "highCPU": true,
+    "resources": {
+      "cpu": 4,
+      "ram": 4,
+      "disk": {
+        "type": "SSD",
+        "size": 61440
+      }
+    },
+    "network": {
+      "public": {
+        "count": 1
+      },
+      "private": {
+        "count": 0
+      }
+    },
+    "os": {
+      "id": 9001,
+      "name": "Ubuntu_22.04"
+    },
+    "addons": [],
+    "config": {},
+    "access": {
+      "vmName": "web-1",
+      "username": "root",
+      "hostname": "",
+      "password": "Xk9-vQ2_mP7+zLw4Rt",
+      "sshKey": null
+    },
+    "promocodeUuid": null,
+    "serviceId": null,
+    "namespaceId": "00000000-0000-4000-8000-000000000901"
+  },
+  "prices": {
+    "periodic": 36.00000000000001,
+    "installation": 0,
+    "total": 36.00000000000001,
+    "totalWithPromo": 36.00000000000001,
+    "isSaleApply": false
+  },
+  "oldState": {
+    "tarification": "Monthly",
+    "productSize": "Basic",
+    "planId": "00000000-0000-4000-8000-000000000306",
+    "locationId": "Proxmox-warsaw",
+    "showcaseId": "00000000-0000-4000-8000-000000000203",
+    "options": {
+      "highCPU": true,
+      "cpu": {
+        "size": 4,
+        "min": 1,
+        "max": 8
+      },
+      "ram": {
+        "size": 4,
+        "min": 1,
+        "max": 12
+      },
+      "disk": {
+        "type": "SSD",
+        "step": 10,
+        "size": 61440,
+        "min": 20,
+        "max": 480
+      },
+      "os": {
+        "id": 9001,
+        "name": "Ubuntu_22.04"
+      },
+      "network": {
+        "public": {
+          "status": true,
+          "count": 1
+        },
+        "private": {
+          "status": false,
+          "count": 0
+        }
+      },
+      "config": {
+        "configuration": {},
+        "addons": []
+      },
+      "addons": []
+    },
+    "priceOVH": {
+      "value": 0,
+      "addons": {}
+    },
+    "product": {
+      "kind": "PREPAID",
+      "price": 36,
+      "period": 2592000,
+      "resources": {
+        "cpu": 4,
+        "ram": 4096,
+        "disk": 61440,
+        "drive_type": "SSD"
+      },
+      "meta": {
+        "highCPU": true
+      },
+      "sorter": 2,
+      "public": true,
+      "group": "",
+      "addons": [],
+      "title": "Basic",
+      "key": "basic-hcpu"
+    },
+    "authData": {
+      "vmName": "web-1",
+      "username": "root",
+      "hostname": "",
+      "password": "Xk9-vQ2_mP7+zLw4Rt",
+      "password_valid": true,
+      "score": 4,
+      "is_username_valid": true
+    },
+    "promocode": null,
+    "prices": {
+      "periodic": 36.00000000000001,
+      "start": 36.00000000000001,
+      "startWithSale": 36.00000000000001,
+      "isSaleApply": false,
+      "minProduct": {
+        "kind": "PREPAID",
+        "price": 36,
+        "period": 2592000,
+        "resources": {
+          "cpu": 4,
+          "ram": 4096,
+          "disk": 61440,
+          "drive_type": "SSD"
+        },
+        "meta": {
+          "highCPU": true
+        },
+        "sorter": 2,
+        "public": true,
+        "group": "",
+        "addons": [],
+        "title": "Basic",
+        "key": "basic-hcpu"
+      }
+    },
+    "namespaceId": "00000000-0000-4000-8000-000000000901",
+    "activeKey": "os"
+  },
+  "consoleErrors": [
+    "pageerror: [unimplemented] nocloud.billing.BillingService/GetInvoices"
+  ],
+  "redirect": "/billing",
+  "requests": [
+    {
+      "kind": "services.create",
+      "body": {
+        "service": {
+          "title": "Test User",
+          "context": {},
+          "version": "1",
+          "instancesGroups": [
+            {
+              "title": "Test User<ts>",
+              "type": "proxmox",
+              "sp": "00000000-0000-4000-8000-000000000102",
+              "instances": [],
+              "resources": {
+                "ips_private": 0,
+                "ips_public": 1
+              }
+            }
+          ]
+        },
+        "namespace": "00000000-0000-4000-8000-000000000901"
+      }
+    },
+    {
+      "kind": "instances.create",
+      "body": {
+        "ig": "00000000-0000-4000-8000-00000000b000",
+        "instance": {
+          "title": "web-1",
+          "config": {
+            "location": "Warsaw",
+            "template_id": 9001,
+            "username": "root",
+            "password": "Xk9-vQ2_mP7+zLw4Rt",
+            "auto_start": true
+          },
+          "resources": {
+            "cpu": 4,
+            "ram": 4096,
+            "drive_type": "SSD",
+            "drive_size": 61440,
+            "ips_private": 0,
+            "ips_public": 1
+          },
+          "billingPlan": {
+            "uuid": "00000000-0000-4000-8000-000000000306"
+          },
+          "product": "basic-hcpu",
+          "meta": {
+            "autoRenew": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "services.up",
+      "body": {}
+    }
+  ]
+}

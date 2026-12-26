@@ -1,0 +1,428 @@
+{
+  "showcases": [
+    {
+      "uuid": "00000000-0000-4000-8000-000000000201",
+      "title": "VDS",
+      "icon": "",
+      "locations": [
+        {
+          "id": "VDS-minsk",
+          "title": "Minsk",
+          "type": "ione",
+          "extra": {
+            "region": "minsk"
+          },
+          "x": 520,
+          "y": 150
+        },
+        {
+          "id": "VDS-brest",
+          "title": "Brest",
+          "type": "ione",
+          "extra": {
+            "region": "brest"
+          },
+          "x": 520,
+          "y": 150
+        }
+      ],
+      "items": [
+        {
+          "plan": "00000000-0000-4000-8000-000000000301",
+          "servicesProvider": "00000000-0000-4000-8000-000000000101",
+          "locations": [
+            "VDS-minsk",
+            "VDS-brest"
+          ]
+        }
+      ],
+      "main": {
+        "default": "minsk"
+      },
+      "meta": {},
+      "promo": {
+        "en": {
+          "title": "VDS",
+          "previewEnable": false,
+          "service": {
+            "description": "<p>VDS: location description</p>"
+          }
+        },
+        "ru": {
+          "title": "VDS",
+          "previewEnable": false,
+          "service": {
+            "description": "<p>VDS: location description</p>"
+          }
+        }
+      }
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000202",
+      "title": "VDC",
+      "icon": "",
+      "locations": [
+        {
+          "id": "VDC-minsk",
+          "title": "Minsk",
+          "type": "ione",
+          "extra": {
+            "region": "minsk"
+          },
+          "x": 520,
+          "y": 150
+        }
+      ],
+      "items": [
+        {
+          "plan": "00000000-0000-4000-8000-000000000302",
+          "servicesProvider": "00000000-0000-4000-8000-000000000101",
+          "locations": [
+            "VDC-minsk"
+          ]
+        },
+        {
+          "plan": "00000000-0000-4000-8000-000000000303",
+          "servicesProvider": "00000000-0000-4000-8000-000000000101",
+          "locations": [
+            "VDC-minsk"
+          ]
+        },
+        {
+          "plan": "00000000-0000-4000-8000-000000000304",
+          "servicesProvider": "00000000-0000-4000-8000-000000000101",
+          "locations": [
+            "VDC-minsk"
+          ]
+        },
+        {
+          "plan": "00000000-0000-4000-8000-000000000305",
+          "servicesProvider": "00000000-0000-4000-8000-000000000101",
+          "locations": [
+            "VDC-minsk"
+          ]
+        }
+      ],
+      "main": {
+        "default": "minsk"
+      },
+      "meta": {},
+      "promo": {
+        "en": {
+          "title": "VDC",
+          "previewEnable": false,
+          "service": {
+            "description": "<p>VDC: location description</p>"
+          }
+        },
+        "ru": {
+          "title": "VDC",
+          "previewEnable": false,
+          "service": {
+            "description": "<p>VDC: location description</p>"
+          }
+        }
+      }
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000203",
+      "title": "Proxmox",
+      "icon": "",
+      "locations": [
+        {
+          "id": "Proxmox-warsaw",
+          "title": "Warsaw",
+          "type": "proxmox",
+          "extra": {
+            "region": "warsaw"
+          },
+          "x": 520,
+          "y": 150
+        }
+      ],
+      "items": [
+        {
+          "plan": "00000000-0000-4000-8000-000000000306",
+          "servicesProvider": "00000000-0000-4000-8000-000000000102",
+          "locations": [
+            "Proxmox-warsaw"
+          ]
+        }
+      ],
+      "main": {
+        "default": "warsaw"
+      },
+      "meta": {},
+      "promo": {
+        "en": {
+          "title": "Proxmox",
+          "previewEnable": false,
+          "service": {
+            "description": "<p>Proxmox: location description</p>"
+          }
+        },
+        "ru": {
+          "title": "Proxmox",
+          "previewEnable": false,
+          "service": {
+            "description": "<p>Proxmox: location description</p>"
+          }
+        }
+      }
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000204",
+      "title": "VPN",
+      "icon": "",
+      "locations": [
+        {
+          "id": "VPN-nl",
+          "title": "Netherlands",
+          "type": "ione",
+          "extra": {
+            "region": "nl"
+          },
+          "x": 520,
+          "y": 150
+        }
+      ],
+      "items": [
+        {
+          "plan": "00000000-0000-4000-8000-000000000307",
+          "servicesProvider": "00000000-0000-4000-8000-000000000103",
+          "locations": [
+            "VPN-nl"
+          ]
+        }
+      ],
+      "main": {
+        "default": "nl"
+      },
+      "meta": {
+        "type": "ione-vpn"
+      },
+      "promo": {
+        "en": {
+          "title": "VPN",
+          "previewEnable": false,
+          "service": {
+            "description": "<p>VPN: location description</p>"
+          }
+        },
+        "ru": {
+          "title": "VPN",
+          "previewEnable": false,
+          "service": {
+            "description": "<p>VPN: location description</p>"
+          }
+        }
+      }
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000205",
+      "title": "Keyweb",
+      "icon": "",
+      "locations": [
+        {
+          "id": "Keyweb-de",
+          "title": "Germany",
+          "type": "keyweb",
+          "extra": {
+            "region": "de"
+          },
+          "x": 520,
+          "y": 150
+        }
+      ],
+      "items": [
+        {
+          "plan": "00000000-0000-4000-8000-000000000308",
+          "servicesProvider": "00000000-0000-4000-8000-000000000104",
+          "locations": [
+            "Keyweb-de"
+          ]
+        }
+      ],
+      "main": {
+        "default": "de"
+      },
+      "meta": {},
+      "promo": {
+        "en": {
+          "title": "Keyweb",
+          "previewEnable": false,
+          "service": {
+            "description": "<p>Keyweb: location description</p>"
+          }
+        },
+        "ru": {
+          "title": "Keyweb",
+          "previewEnable": false,
+          "service": {
+            "description": "<p>Keyweb: location description</p>"
+          }
+        }
+      }
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000206",
+      "title": "OVH VPS",
+      "icon": "",
+      "locations": [
+        {
+          "id": "OVH_VPS-vps-gra",
+          "title": "Gravelines",
+          "type": "ovh vps",
+          "extra": {
+            "region": "GRA"
+          },
+          "x": 520,
+          "y": 150
+        },
+        {
+          "id": "OVH_VPS-vps-waw",
+          "title": "Warsaw",
+          "type": "ovh vps",
+          "extra": {
+            "region": "WAW"
+          },
+          "x": 520,
+          "y": 150
+        }
+      ],
+      "items": [
+        {
+          "plan": "00000000-0000-4000-8000-000000000309",
+          "servicesProvider": "00000000-0000-4000-8000-000000000105",
+          "locations": [
+            "OVH_VPS-vps-gra",
+            "OVH_VPS-vps-waw"
+          ]
+        }
+      ],
+      "main": {
+        "default": "vps-gra"
+      },
+      "meta": {},
+      "promo": {
+        "en": {
+          "title": "OVH VPS",
+          "previewEnable": false,
+          "service": {
+            "description": "<p>OVH VPS: location description</p>"
+          }
+        },
+        "ru": {
+          "title": "OVH VPS",
+          "previewEnable": false,
+          "service": {
+            "description": "<p>OVH VPS: location description</p>"
+          }
+        }
+      }
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000207",
+      "title": "OVH Cloud",
+      "icon": "",
+      "locations": [
+        {
+          "id": "OVH_Cloud-cloud-gra9",
+          "title": "Gravelines (cloud)",
+          "type": "ovh cloud",
+          "extra": {
+            "region": "GRA9"
+          },
+          "x": 520,
+          "y": 150
+        },
+        {
+          "id": "OVH_Cloud-cloud-waw1",
+          "title": "Warsaw (cloud)",
+          "type": "ovh cloud",
+          "extra": {
+            "region": "WAW1"
+          },
+          "x": 520,
+          "y": 150
+        }
+      ],
+      "items": [
+        {
+          "plan": "00000000-0000-4000-8000-000000000310",
+          "servicesProvider": "00000000-0000-4000-8000-000000000105",
+          "locations": [
+            "OVH_Cloud-cloud-gra9",
+            "OVH_Cloud-cloud-waw1"
+          ]
+        }
+      ],
+      "main": {
+        "default": "cloud-gra9"
+      },
+      "meta": {},
+      "promo": {
+        "en": {
+          "title": "OVH Cloud",
+          "previewEnable": false,
+          "service": {
+            "description": "<p>OVH Cloud: location description</p>"
+          }
+        },
+        "ru": {
+          "title": "OVH Cloud",
+          "previewEnable": false,
+          "service": {
+            "description": "<p>OVH Cloud: location description</p>"
+          }
+        }
+      }
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000208",
+      "title": "OVH Dedicated",
+      "icon": "",
+      "locations": [
+        {
+          "id": "OVH_Dedicated-ded-rbx",
+          "title": "Roubaix",
+          "type": "ovh dedicated",
+          "extra": {
+            "region": "rbx"
+          },
+          "x": 520,
+          "y": 150
+        }
+      ],
+      "items": [
+        {
+          "plan": "00000000-0000-4000-8000-000000000311",
+          "servicesProvider": "00000000-0000-4000-8000-000000000105",
+          "locations": [
+            "OVH_Dedicated-ded-rbx"
+          ]
+        }
+      ],
+      "main": {
+        "default": "ded-rbx"
+      },
+      "meta": {},
+      "promo": {
+        "en": {
+          "title": "OVH Dedicated",
+          "previewEnable": false,
+          "service": {
+            "description": "<p>OVH Dedicated: location description</p>"
+          }
+        },
+        "ru": {
+          "title": "OVH Dedicated",
+          "previewEnable": false,
+          "service": {
+            "description": "<p>OVH Dedicated: location description</p>"
+          }
+        }
+      }
+    }
+  ]
+}
