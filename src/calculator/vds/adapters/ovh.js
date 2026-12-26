@@ -517,9 +517,8 @@ export function createOvhAdapter(type) {
             else r.resets.push({ field: "addons", reason: "unavailable", details: uuid });
           });
           const next = adapter.mandatoryDefaults(ctx, r.sel, [...new Set(kept)]);
-          const withOs = next;
 
-          if (withOs.length !== r.sel.addons.length || withOs.some((uuid, i) => uuid !== r.sel.addons[i])) r.set("addons", withOs);
+          if (next.length !== r.sel.addons.length || next.some((uuid, i) => uuid !== r.sel.addons[i])) r.set("addons", next);
         }
       } else if (r.sel.addons.length > 0) {
         r.set("addons", []);
