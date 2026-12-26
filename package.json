@@ -7,6 +7,7 @@
     "serve": "vite --host localhost --port 8080",
     "preview": "vite preview --host localhost --port 8080",
     "build": "vite build --out-dir dist",
+    "test": "node --test \"tests/**/*.test.mjs\"",
     "lint": "eslint src",
     "lint:fix": "eslint src --fix"
   },
