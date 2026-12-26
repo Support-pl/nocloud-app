@@ -496,18 +496,30 @@ export function createOvhAdapter(type) {
         }
       }
 
-      // addons: offered ones, plus the mandatory defaults
+      // addons: offered ones, plus the mandatory defaults. The addon uuids belong to one duration of the product:
+      // after a period change the same addon (same meta.key) of the new duration takes the place of the old one.
       if (kind !== "cloud") {
         const groups = adapter.addonGroups(ctx, r.sel);
-        const offered = new Set(Object.values(groups).flatMap((group) => Object.keys(group)));
-        const osUuids = new Set(kind === "vps" ? images.map(({ uuid }) => uuid) : []);
-        const kept = r.sel.addons.filter((uuid) => offered.has(uuid) || osUuids.has(uuid));
+        const offered = Object.values(groups).flatMap((group) => Object.values(group));
+        const offeredIds = new Set(offered.map(({ uuid }) => uuid));
+        const isOsAddon = (uuid) => ctx.addons.find((a) => a.uuid === uuid)?.meta?.type === "os";
+        const kept = [];
 
         if (ctx.addons.length > 0) {
-          r.sel.addons.filter((uuid) => !kept.includes(uuid)).forEach((uuid) => r.resets.push({ field: "addons", reason: "unavailable", details: uuid }));
-          const next = adapter.mandatoryDefaults(ctx, r.sel, kept);
+          r.sel.addons.forEach((uuid) => {
+            if (offeredIds.has(uuid)) return kept.push(uuid);
+            // the os addon is derived from the chosen image
+            if (kind === "vps" && isOsAddon(uuid)) return;
+            const old = ctx.addons.find((a) => a.uuid === uuid);
+            const twin = old && offered.find((item) => ctx.addons.find((a) => a.uuid === item.uuid)?.meta?.key === old.meta?.key);
 
-          if (next.length !== r.sel.addons.length || next.some((uuid, i) => uuid !== r.sel.addons[i])) r.set("addons", next);
+            if (twin) kept.push(twin.uuid);
+            else r.resets.push({ field: "addons", reason: "unavailable", details: uuid });
+          });
+          const next = adapter.mandatoryDefaults(ctx, r.sel, [...new Set(kept)]);
+          const withOs = next;
+
+          if (withOs.length !== r.sel.addons.length || withOs.some((uuid, i) => uuid !== r.sel.addons[i])) r.set("addons", withOs);
         }
       } else if (r.sel.addons.length > 0) {
         r.set("addons", []);

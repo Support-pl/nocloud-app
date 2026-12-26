@@ -8,6 +8,7 @@ import {
 } from "../lib.js";
 import { defaultPlanId } from "../context.js";
 import * as rules from "../rules.js";
+import { merge } from "../selection.js";
 import {
   PERIOD_NAME,
   addonOf,
@@ -210,7 +211,8 @@ export function createIoneAdapter({ vpn = false } = {}) {
         if (key) next("access.sshKey", key);
       }
 
-      return patch;
+      // the sizes and the account follow from what was just chosen
+      return merge(patch, adapter.reconcile(ctx, merge(sel, patch), { changed: ["productSize"] }).patch);
     },
 
     // ---- keep what is valid, reset (and report) what is not
