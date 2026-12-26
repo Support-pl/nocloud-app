@@ -1,0 +1,263 @@
+{
+  "scenario": "ione-static-promocode",
+  "description": "ione STATIC, Standard monthly with promocode SAVE20 (-20% on plan prices)",
+  "options": {
+    "logged": true
+  },
+  "query": "service=00000000-0000-4000-8000-000000000201",
+  "preview": {
+    "periodic": 13.600000000000001,
+    "installation": 0,
+    "total": 13.600000000000001,
+    "totalWithPromo": 13.600000000000001,
+    "isSaleApply": false
+  },
+  "previewPeriods": [
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly",
+      "period": 2592000
+    },
+    {
+      "value": "Annually",
+      "label": "annually",
+      "period": 31536000
+    }
+  ],
+  "panels": [
+    "location",
+    "plan",
+    "os",
+    "addons"
+  ],
+  "periods": [
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly",
+      "period": 2592000
+    },
+    {
+      "value": "Annually",
+      "label": "annually",
+      "period": 31536000
+    }
+  ],
+  "selection": {
+    "showcaseId": "00000000-0000-4000-8000-000000000201",
+    "locationId": "VDS-minsk",
+    "planId": "00000000-0000-4000-8000-000000000301",
+    "productSize": "Standard",
+    "period": "Monthly",
+    "highCPU": false,
+    "resources": {
+      "cpu": 2,
+      "ram": 4,
+      "disk": {
+        "type": "SSD",
+        "size": 61440
+      }
+    },
+    "network": {
+      "public": {
+        "count": 1
+      },
+      "private": {
+        "count": 0
+      }
+    },
+    "os": {
+      "id": 2,
+      "name": "Ubuntu_22.04"
+    },
+    "addons": [],
+    "config": {},
+    "access": {
+      "vmName": "web-1",
+      "username": "root",
+      "hostname": "",
+      "password": "Xk9-vQ2_mP7+zLw4Rt",
+      "sshKey": null
+    },
+    "promocodeUuid": "00000000-0000-4000-8000-000000000950",
+    "serviceId": null,
+    "namespaceId": "00000000-0000-4000-8000-000000000901"
+  },
+  "prices": {
+    "periodic": 38.6,
+    "installation": 0,
+    "total": 38.6,
+    "totalWithPromo": 30.88,
+    "isSaleApply": true
+  },
+  "oldState": {
+    "tarification": "Monthly",
+    "productSize": "Standard",
+    "planId": "00000000-0000-4000-8000-000000000301",
+    "locationId": "VDS-minsk",
+    "showcaseId": "00000000-0000-4000-8000-000000000201",
+    "options": {
+      "highCPU": false,
+      "cpu": {
+        "size": 2,
+        "min": 1,
+        "max": 8
+      },
+      "ram": {
+        "size": 4,
+        "min": 1,
+        "max": 12
+      },
+      "disk": {
+        "type": "SSD",
+        "step": 10,
+        "size": 61440,
+        "min": 20,
+        "max": 480
+      },
+      "os": {
+        "id": 2,
+        "name": "Ubuntu_22.04"
+      },
+      "network": {
+        "public": {
+          "status": true,
+          "count": 1
+        },
+        "private": {
+          "status": false,
+          "count": 0
+        }
+      },
+      "config": {
+        "configuration": {},
+        "addons": []
+      },
+      "addons": []
+    },
+    "priceOVH": {
+      "value": 0,
+      "addons": {}
+    },
+    "product": {
+      "kind": "PREPAID",
+      "price": 35,
+      "period": 2592000,
+      "resources": {
+        "cpu": 2,
+        "ram": 4096,
+        "disk": 61440,
+        "drive_type": "SSD"
+      },
+      "meta": {},
+      "sorter": 3,
+      "public": true,
+      "group": "",
+      "addons": [],
+      "title": "Standard",
+      "key": "standard-m"
+    },
+    "authData": {
+      "vmName": "web-1",
+      "username": "root",
+      "hostname": "",
+      "password": "Xk9-vQ2_mP7+zLw4Rt",
+      "password_valid": true,
+      "score": 4,
+      "is_username_valid": true
+    },
+    "promocode": {
+      "uuid": "00000000-0000-4000-8000-000000000950"
+    },
+    "prices": {
+      "periodic": 38.6,
+      "start": 38.6,
+      "startWithSale": 30.88,
+      "isSaleApply": true,
+      "minProduct": {
+        "kind": "PREPAID",
+        "price": 35,
+        "period": 2592000,
+        "resources": {
+          "cpu": 2,
+          "ram": 4096,
+          "disk": 61440,
+          "drive_type": "SSD"
+        },
+        "meta": {},
+        "sorter": 3,
+        "public": true,
+        "group": "",
+        "addons": [],
+        "title": "Standard",
+        "key": "standard-m"
+      }
+    },
+    "namespaceId": "00000000-0000-4000-8000-000000000901",
+    "activeKey": "addons"
+  },
+  "consoleErrors": [
+    "pageerror: [unimplemented] nocloud.billing.BillingService/GetInvoices"
+  ],
+  "redirect": "/billing",
+  "requests": [
+    {
+      "kind": "services.create",
+      "body": {
+        "service": {
+          "title": "Test User",
+          "context": {},
+          "version": "1",
+          "instancesGroups": [
+            {
+              "title": "Test User<ts>",
+              "type": "ione",
+              "sp": "00000000-0000-4000-8000-000000000101",
+              "instances": [],
+              "resources": {
+                "ips_private": 0,
+                "ips_public": 1
+              }
+            }
+          ]
+        },
+        "namespace": "00000000-0000-4000-8000-000000000901"
+      }
+    },
+    {
+      "kind": "instances.create",
+      "body": {
+        "ig": "00000000-0000-4000-8000-00000000b000",
+        "instance": {
+          "title": "web-1",
+          "config": {
+            "location": "Minsk",
+            "template_id": 2,
+            "username": "root",
+            "password": "Xk9-vQ2_mP7+zLw4Rt",
+            "auto_start": true
+          },
+          "resources": {
+            "cpu": 2,
+            "ram": 4096,
+            "drive_type": "SSD",
+            "drive_size": 61440,
+            "ips_private": 0,
+            "ips_public": 1
+          },
+          "billingPlan": {
+            "uuid": "00000000-0000-4000-8000-000000000301"
+          },
+          "product": "standard-m",
+          "meta": {
+            "autoRenew": false
+          }
+        },
+        "promocode": "00000000-0000-4000-8000-000000000950"
+      }
+    },
+    {
+      "kind": "services.up",
+      "body": {}
+    }
+  ]
+}

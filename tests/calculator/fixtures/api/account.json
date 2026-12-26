@@ -1,0 +1,22 @@
+{
+  "uuid": "00000000-0000-4000-8000-000000000900",
+  "title": "Test User",
+  "currency": {
+    "id": 1,
+    "title": "BYN",
+    "code": "BYN",
+    "precision": 2,
+    "rounding": "ROUND_HALF",
+    "default": true,
+    "public": true
+  },
+  "balance": 1000,
+  "data": {
+    "ssh_keys": [
+      {
+        "title": "laptop",
+        "value": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAItestkey laptop"
+      }
+    ]
+  }
+}

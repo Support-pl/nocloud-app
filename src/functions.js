@@ -1,43 +1,29 @@
 import api from "@/api.js";
 import { capitalize } from "vue";
+import {
+  aliasEntity,
+  aliasType,
+  checkPayg,
+  driverType,
+  getDisk,
+  getPeriods,
+  getTarification,
+  hasHighCPU,
+  isHighCPUProduct,
+} from "@/calculator/vds/lib.js";
 
-// ponytail: proxmox == ione data-wise — resources (cpu/ram/drive_type/
-// drive_size/ips_public/ips_private), config.template_id, sp.publicData.templates,
-// plan.meta.minDiskSize/maxDiskSize. The type is aliased when read from the API;
-// the real driver is kept in _driver and read back via driverType() when writing
-// to the API. Ceiling: breaks once proxmox grows its own resources schema — then
-// branch on driverType() at that specific spot, as done for VNC.
-const TYPE_ALIASES = { proxmox: "ione" };
-
-export const aliasType = (type) => TYPE_ALIASES[type] ?? type;
-
-export const aliasEntity = (entity) =>
-  TYPE_ALIASES[entity?.type]
-    ? { ...entity, type: TYPE_ALIASES[entity.type], _driver: entity.type }
-    : entity;
-
-export const driverType = (entity) => entity?._driver ?? entity?.type;
-
-// highCPU lives either on the product (proxmox: both variants in one plan) or on
-// the plan (ione: variants split across two plans). The toggle is needed for both.
-export const hasHighCPU = (plans = []) =>
-  plans.some(
-    (plan) =>
-      plan.meta?.highCPU ||
-      Object.values(plan.products ?? {}).some((p) => p.meta?.highCPU),
-  );
-
-// The two modes never mix: once any product carries the highCPU key, the
-// plan-level flag is ignored entirely and a missing key on the remaining products
-// reads as false. Otherwise a plan-level flag would mark every product as high-CPU
-// at once and the pair would never be found.
-export function isHighCPUProduct(product, plan) {
-  const byProduct = Object.values(plan?.products ?? {}).some(
-    (p) => p?.meta?.highCPU !== undefined,
-  );
-
-  return byProduct ? !!product?.meta?.highCPU : !!plan?.meta?.highCPU;
-}
+// the pure helpers live in the calculator layer; other pages keep importing them from here
+export {
+  aliasEntity,
+  aliasType,
+  checkPayg,
+  driverType,
+  getDisk,
+  getPeriods,
+  getTarification,
+  hasHighCPU,
+  isHighCPUProduct,
+};
 
 export function isInstanceDeleted(instance) {
   return instance?.status === "DEL" || instance?.state?.state === "DELETED";
@@ -59,16 +45,6 @@ export function debounce(func, ms) {
     clearTimeout(timeout);
     timeout = setTimeout(() => func.apply(this, arguments), ms);
   };
-}
-
-export function getDisk(key) {
-  const keys = key?.match(/[0-9]{1,}x[0-9]{1,}/g) ?? [];
-
-  return keys.reduce((sum, key) => {
-    const [count, size] = key.split("x");
-
-    return sum + count * size;
-  }, 0);
 }
 
 export function downloadFile(url, filename) {
@@ -123,76 +99,6 @@ export function setValue(path, value, result) {
     if (i === array.length - 1) result[key] = value;
     else result = result[key];
   });
-}
-
-export function getTarification(timestamp) {
-  const day = 3600 * 24;
-  const month = day * 30;
-  const year = day * 365;
-
-  switch (+timestamp) {
-    case 3600:
-      return "Hourly";
-    case day:
-      return "Daily";
-    case month:
-      return "Monthly";
-    case year:
-      return "Annually";
-    case year * 2:
-      return "Biennially";
-  }
-}
-
-export function getPeriods(productSize, plans) {
-  const value = [];
-  const types = new Set();
-  const day = 3600 * 24;
-  const month = day * 30;
-  const year = day * 365;
-
-  plans.forEach((plan) => {
-    types.add(plan.type);
-
-    if (plan.kind === "DYNAMIC") {
-      value.push({ value: "Hourly", label: "ssl_product.Hourly" });
-    }
-
-    if (plan.kind !== "STATIC") return;
-    const periods = Object.values(plan.products)
-      .filter(({ title }) => title === productSize)
-      .map((el) => +el.period);
-
-    if (value.find(({ period }) => periods.includes(period))) return;
-    if (periods.includes(day)) {
-      value.push({ value: "Daily", label: "daily", period: day });
-    }
-
-    if (periods.includes(month)) {
-      value.push({
-        value: "Monthly",
-        label: "ssl_product.Monthly",
-        period: month,
-      });
-    }
-
-    if (periods.includes(year)) {
-      value.push({ value: "Annually", label: "annually", period: year });
-    }
-
-    if (periods.includes(year * 2)) {
-      value.push({
-        value: "Biennially",
-        label: "biennially",
-        period: year * 2,
-      });
-    }
-  });
-
-  if (types.size > 1) return;
-  value.sort((a, b) => (a.value === "Hourly" ? 1 : a.period - b.period));
-
-  return value;
 }
 
 export function getInstStatusColor(status) {
@@ -364,15 +270,6 @@ function setIoneInst(inst, result) {
       return prev;
     }, 0)
     ?.toFixed(2);
-}
-
-export function checkPayg(instance) {
-  const { config } = instance ?? {};
-  const { type, kind } = instance.billingPlan ?? instance.billing_plan ?? {};
-
-  if (type === "openai") return true;
-  if (config.duration === "P1H") return true;
-  return type === "ione" && kind === "DYNAMIC";
 }
 
 export function generateUuid() {

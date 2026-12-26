@@ -1,0 +1,270 @@
+{
+  "scenario": "restore-query-product",
+  "description": "ovh dedicated opened with ?product=KS-B (the configuration view of that product)",
+  "options": {
+    "logged": true
+  },
+  "query": "service=00000000-0000-4000-8000-000000000208&product=KS-B",
+  "preview": {
+    "periodic": 49,
+    "installation": 49,
+    "total": 98,
+    "totalWithPromo": 98,
+    "isSaleApply": false
+  },
+  "previewPeriods": [
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly"
+    },
+    {
+      "value": "Annually",
+      "label": "annually"
+    }
+  ],
+  "panels": [
+    "location",
+    "plan",
+    "os",
+    "addons"
+  ],
+  "periods": [
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly"
+    },
+    {
+      "value": "Annually",
+      "label": "annually"
+    }
+  ],
+  "selection": {
+    "showcaseId": "00000000-0000-4000-8000-000000000208",
+    "locationId": "OVH_Dedicated-ded-rbx",
+    "planId": "00000000-0000-4000-8000-000000000311",
+    "productSize": "KS-B",
+    "period": "Monthly",
+    "highCPU": false,
+    "resources": {
+      "cpu": 8,
+      "ram": 32,
+      "disk": {
+        "type": "SSD",
+        "size": 983040
+      }
+    },
+    "network": {
+      "public": {
+        "count": 1
+      },
+      "private": {
+        "count": 0
+      }
+    },
+    "os": {
+      "id": 0,
+      "name": "debian12_64"
+    },
+    "addons": [
+      "00000000-0000-4000-8000-000000001055",
+      "00000000-0000-4000-8000-000000001049"
+    ],
+    "config": {
+      "planCode": "24sk20",
+      "duration": "P1M",
+      "pricingMode": "default",
+      "configuration": {
+        "dedicated_datacenter": "rbx",
+        "dedicated_os": "debian12_64"
+      },
+      "addons": []
+    },
+    "access": {
+      "vmName": "",
+      "username": "",
+      "hostname": "",
+      "password": "",
+      "sshKey": null
+    },
+    "promocodeUuid": null,
+    "serviceId": null,
+    "namespaceId": "00000000-0000-4000-8000-000000000901"
+  },
+  "prices": {
+    "periodic": 49,
+    "installation": 49,
+    "total": 98,
+    "totalWithPromo": 98,
+    "isSaleApply": false
+  },
+  "oldState": {
+    "tarification": "Monthly",
+    "productSize": "KS-B",
+    "planId": "00000000-0000-4000-8000-000000000311",
+    "locationId": "OVH_Dedicated-ded-rbx",
+    "showcaseId": "00000000-0000-4000-8000-000000000208",
+    "options": {
+      "highCPU": false,
+      "cpu": {
+        "size": 8,
+        "min": 1,
+        "max": 8
+      },
+      "ram": {
+        "size": 32,
+        "min": 1,
+        "max": 12
+      },
+      "disk": {
+        "type": "SSD",
+        "step": 10,
+        "size": 983040,
+        "min": 20,
+        "max": 480
+      },
+      "os": {
+        "id": 0,
+        "name": "debian12_64"
+      },
+      "network": {
+        "public": {
+          "status": true,
+          "count": 1
+        },
+        "private": {
+          "status": false,
+          "count": 0
+        }
+      },
+      "config": {
+        "configuration": {
+          "dedicated_datacenter": "rbx",
+          "dedicated_os": "debian12_64"
+        },
+        "addons": [],
+        "planCode": "24sk20",
+        "duration": "P1M",
+        "pricingMode": "default"
+      },
+      "addons": [
+        "00000000-0000-4000-8000-000000001055",
+        "00000000-0000-4000-8000-000000001049"
+      ]
+    },
+    "priceOVH": {
+      "value": 89,
+      "addons": {
+        "ram": 0,
+        "disk": 0,
+        "os": 0,
+        "Public network": 0,
+        "": 0
+      }
+    },
+    "product": {
+      "kind": "PREPAID",
+      "price": 89,
+      "period": 2592000,
+      "resources": {
+        "cpu": 8
+      },
+      "meta": {
+        "datacenter": [
+          "rbx",
+          "gra"
+        ],
+        "addons": [
+          "ram-32g-ecc-2400",
+          "softraid-2x480ssd-24sk20"
+        ],
+        "os": [
+          "debian12_64",
+          "ubuntu2204-server_64"
+        ],
+        "description": "<p>KS-B</p>"
+      },
+      "sorter": 0,
+      "public": true,
+      "group": "KS-1",
+      "addons": [
+        "00000000-0000-4000-8000-000000001049",
+        "00000000-0000-4000-8000-000000001050",
+        "00000000-0000-4000-8000-000000001051",
+        "00000000-0000-4000-8000-000000001052",
+        "00000000-0000-4000-8000-000000001053",
+        "00000000-0000-4000-8000-000000001054",
+        "00000000-0000-4000-8000-000000001055",
+        "00000000-0000-4000-8000-000000001056",
+        "00000000-0000-4000-8000-000000001057"
+      ],
+      "title": "KS-B",
+      "installationFee": 49,
+      "key": "P1M 24sk20"
+    },
+    "authData": {
+      "vmName": "",
+      "username": "",
+      "hostname": "",
+      "password": "",
+      "password_valid": true,
+      "score": null,
+      "is_username_valid": true
+    },
+    "promocode": null,
+    "prices": {
+      "periodic": 49,
+      "start": 98,
+      "startWithSale": 98,
+      "isSaleApply": false,
+      "minProduct": {
+        "kind": "PREPAID",
+        "price": 49,
+        "period": 2592000,
+        "resources": {
+          "cpu": 4,
+          "disk": 983040,
+          "ram": 32,
+          "drive_type": "SSD",
+          "drive_size": 983040
+        },
+        "meta": {
+          "datacenter": [
+            "rbx",
+            "gra"
+          ],
+          "addons": [
+            "ram-32g-ecc-2400",
+            "softraid-2x480ssd-24ska01"
+          ],
+          "os": [
+            "ubuntu2204-server_64",
+            "debian12_64"
+          ],
+          "description": "<p>KS-A</p>"
+        },
+        "sorter": 0,
+        "public": true,
+        "group": "KS-1",
+        "addons": [
+          "00000000-0000-4000-8000-000000001040",
+          "00000000-0000-4000-8000-000000001041",
+          "00000000-0000-4000-8000-000000001042",
+          "00000000-0000-4000-8000-000000001043",
+          "00000000-0000-4000-8000-000000001044",
+          "00000000-0000-4000-8000-000000001045",
+          "00000000-0000-4000-8000-000000001046",
+          "00000000-0000-4000-8000-000000001047",
+          "00000000-0000-4000-8000-000000001048"
+        ],
+        "title": "KS-A",
+        "installationFee": 49
+      }
+    },
+    "namespaceId": "00000000-0000-4000-8000-000000000901",
+    "activeKey": "location"
+  },
+  "consoleErrors": [
+    "pageerror: [unimplemented] nocloud.billing.BillingService/GetInvoices"
+  ],
+  "requests": []
+}

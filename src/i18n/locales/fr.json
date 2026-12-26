@@ -1016,6 +1016,168 @@
       "Безлимит, от  100Мбит/сек": "Illimité, à partir de 100Mbps",
       "Безлимит, от  200Мбит/сек": "Illimité, à partir de 200Mbps",
       "Безлимит, от  1 Гбит/сек": "Illimité, à partir de 1 Gbps"
+    },
+    "calculator": {
+      "vds": {
+        "loading": "Chargement…",
+        "loadError": "Échec du chargement des données",
+        "retry": "Réessayer",
+        "emptyPlans": "Aucun tarif dans cet emplacement",
+        "emptyImages": "Aucun système d'exploitation n'est disponible pour ce tarif",
+        "noAddons": "Ce tarif n'a pas d'options supplémentaires",
+        "unsupported": "Ce type de tarif ne peut pas être commandé ici",
+        "customSizes": "Ce plan n'a pas de tailles prédéfinies : définissez les ressources vous-même",
+        "stepsLabel": "Étapes de la commande",
+        "total": "Total",
+        "from": "à partir de",
+        "free": "Gratuit",
+        "version": "Version",
+        "none": "Aucun",
+        "highCPU": "Processeur haute fréquence",
+        "generatePassword": "Générer un mot de passe",
+        "selectShowcase": "Choisissez un service",
+        "selectLocation": "Choisissez un emplacement",
+        "addonsCount": "{count} sélectionnée(s)",
+        "fields": {
+          "showcase": "Service",
+          "locationId": "Emplacement",
+          "planId": "Tarif",
+          "productSize": "Taille",
+          "period": "Période de facturation",
+          "highCPU": "Processeur haute fréquence",
+          "os": "Système d'exploitation",
+          "addons": "Options",
+          "config_planCode": "Tarif",
+          "resources_ram": "RAM",
+          "resources_disk": "Disque",
+          "disk": "Taille du disque",
+          "drive": "Disque",
+          "vmName": "Nom du serveur",
+          "username": "Nom d'utilisateur",
+          "password": "Mot de passe",
+          "sshKey": "Clé SSH"
+        },
+        "steps": {
+          "location": "Emplacement",
+          "plan": "Tarif",
+          "os": "Système et accès",
+          "addons": "Options"
+        },
+        "actions": {
+          "next": "Suivant",
+          "back": "Retour",
+          "order": "Commander",
+          "loginToOrder": "Se connecter pour commander",
+          "cancel": "Annuler"
+        },
+        "periods": {
+          "Hourly": "Horaire",
+          "Daily": "Quotidien",
+          "Monthly": "Mensuel",
+          "Annually": "Annuel",
+          "Biennially": "Tous les 2 ans"
+        },
+        "blocked": {
+          "loading": {
+            "catalog": "Chargement du catalogue…",
+            "plans": "Chargement des tarifs…",
+            "addons": "Chargement des options…",
+            "availability": "Vérification du stock…"
+          },
+          "error": {
+            "catalog": "Le catalogue n'a pas été chargé : cliquez sur « Réessayer »",
+            "plans": "Les tarifs n'ont pas été chargés : cliquez sur « Réessayer »",
+            "addons": "Les options n'ont pas été chargées : cliquez sur « Réessayer »"
+          },
+          "submitting": "Création de la commande…"
+        },
+        "reset": {
+          "unavailable": "« {field} » a été réinitialisé : cette valeur n'est pas disponible",
+          "outOfStock": "« {field} » a été réinitialisé : en rupture de stock",
+          "conflict": "« {field} » a été retiré : une autre option du même type a été choisie",
+          "provider": "L'emplacement appartient à un autre fournisseur : le tarif, le système et les options ont été réinitialisés",
+          "promocode": "Le code promo a été retiré : il avait été appliqué à un autre tarif"
+        },
+        "summary": {
+          "title": "Votre commande",
+          "resources": "Ressources",
+          "discount": "Remise du code promo",
+          "recurring": "Paiement récurrent",
+          "installation": "Installation"
+        },
+        "confirm": {
+          "title": "Confirmer la commande",
+          "ok": "Passer la commande",
+          "okCharge": "Payer et commander",
+          "retry": "Réessayer",
+          "failed": "La commande n'a pas été créée",
+          "charge": "Le montant sera débité de votre solde maintenant et le serveur démarrera tout de suite.",
+          "invoice": "Une facture sera émise. Le serveur sera disponible après son paiement.",
+          "sshSet": "ajoutée"
+        },
+        "guest": {
+          "after": "Après la connexion, vous reprendrez à cet endroit.",
+          "login": "Se connecter",
+          "copyLink": "Copier le lien"
+        },
+        "leave": {
+          "title": "Voulez-vous continuer ?",
+          "content": "Les données seront perdues",
+          "ok": "Oui"
+        },
+        "errors": {
+          "location": {
+            "required": "Choisissez un emplacement"
+          },
+          "plan": {
+            "empty": "Aucun tarif dans cet emplacement",
+            "outOfStock": "Temporairement en rupture de stock"
+          },
+          "productSize": {
+            "required": "Choisissez une taille"
+          },
+          "period": {
+            "unavailable": "Cette taille n'est pas vendue pour la période choisie : choisissez une autre période"
+          },
+          "os": {
+            "required": "Choisissez un système d'exploitation",
+            "outOfStock": "Ce système est en rupture de stock : choisissez-en un autre"
+          },
+          "vmName": {
+            "min": "Saisissez un nom de serveur d'au moins {min} caractères"
+          },
+          "username": {
+            "required": "Saisissez un nom d'utilisateur d'au moins 2 caractères",
+            "special": "Le nom d'utilisateur ne peut contenir que des lettres et des chiffres"
+          },
+          "hostname": {
+            "min": "Le nom du serveur doit contenir au moins {min} lettres ou chiffres",
+            "special": "Le nom d'hôte ne peut contenir que des lettres et des chiffres"
+          },
+          "password": {
+            "required": "Saisissez un mot de passe",
+            "length": "Le mot de passe doit contenir de {min} à {max} caractères",
+            "chars": "Le mot de passe ne peut contenir que des lettres, des chiffres et {allowed}",
+            "digit": "Ajoutez un chiffre au mot de passe",
+            "lower": "Ajoutez une minuscule au mot de passe",
+            "upper": "Ajoutez une majuscule au mot de passe",
+            "lastSpecial": "Le dernier caractère du mot de passe doit être une lettre ou un chiffre",
+            "weak": "Le mot de passe est trop faible : ajoutez des majuscules, des chiffres et des symboles"
+          },
+          "ssh": {
+            "required": "Choisissez une clé SSH"
+          },
+          "namespace": {
+            "required": "Aucun compte pour commander : rechargez la page"
+          }
+        }
+      },
+      "addons": {
+        "backup": "Sauvegarde automatique",
+        "snapshot": "Instantané",
+        "disk": "Stockage supplémentaire",
+        "storage": "Type de stockage"
+      }
     }
   }
 }

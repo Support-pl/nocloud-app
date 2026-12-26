@@ -1,0 +1,324 @@
+{
+  "scenario": "ovh-cloud-monthly",
+  "description": "ovh cloud B3-32 monthly",
+  "options": {
+    "logged": true
+  },
+  "query": "service=00000000-0000-4000-8000-000000000207",
+  "preview": {
+    "periodic": 0.04,
+    "installation": 0,
+    "total": 0.04,
+    "totalWithPromo": 0.04,
+    "isSaleApply": false
+  },
+  "previewPeriods": [
+    {
+      "value": "Hourly",
+      "label": "ssl_product.Hourly"
+    },
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly"
+    }
+  ],
+  "panels": [
+    "location",
+    "plan",
+    "os"
+  ],
+  "periods": [
+    {
+      "value": "Hourly",
+      "label": "ssl_product.Hourly"
+    },
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly"
+    }
+  ],
+  "selection": {
+    "showcaseId": "00000000-0000-4000-8000-000000000207",
+    "locationId": "OVH_Cloud-cloud-gra9",
+    "planId": "00000000-0000-4000-8000-000000000310",
+    "productSize": "B3-32",
+    "period": "Monthly",
+    "highCPU": false,
+    "resources": {
+      "cpu": 8,
+      "ram": 32,
+      "disk": {
+        "type": "SSD",
+        "size": 204800
+      }
+    },
+    "network": {
+      "public": {
+        "count": 1
+      },
+      "private": {
+        "count": 0
+      }
+    },
+    "os": {
+      "id": 0,
+      "name": "Debian 12"
+    },
+    "addons": [],
+    "config": {
+      "planCode": "b3-32",
+      "duration": "P1M",
+      "pricingMode": "default",
+      "monthlyBilling": true,
+      "configuration": {
+        "cloud_datacenter": "GRA9",
+        "cloud_os": "7f1c5b0e-1111-4aaa-8bbb-000000000001"
+      },
+      "addons": []
+    },
+    "access": {
+      "vmName": "cloud-2",
+      "username": "",
+      "hostname": "",
+      "password": "",
+      "sshKey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAItestkey laptop"
+    },
+    "promocodeUuid": null,
+    "serviceId": null,
+    "namespaceId": "00000000-0000-4000-8000-000000000901"
+  },
+  "prices": {
+    "periodic": 96,
+    "installation": 0,
+    "total": 96,
+    "totalWithPromo": 96,
+    "isSaleApply": false
+  },
+  "oldState": {
+    "tarification": "Monthly",
+    "productSize": "B3-32",
+    "planId": "00000000-0000-4000-8000-000000000310",
+    "locationId": "OVH_Cloud-cloud-gra9",
+    "showcaseId": "00000000-0000-4000-8000-000000000207",
+    "options": {
+      "highCPU": false,
+      "cpu": {
+        "size": 8,
+        "min": 1,
+        "max": 8
+      },
+      "ram": {
+        "size": 32,
+        "min": 1,
+        "max": 12
+      },
+      "disk": {
+        "size": 204800,
+        "type": "SSD"
+      },
+      "os": {
+        "id": 0,
+        "name": "Debian 12"
+      },
+      "network": {
+        "public": {
+          "status": true,
+          "count": 1
+        },
+        "private": {
+          "status": false,
+          "count": 0
+        }
+      },
+      "config": {
+        "configuration": {
+          "cloud_datacenter": "GRA9",
+          "cloud_os": "7f1c5b0e-1111-4aaa-8bbb-000000000001"
+        },
+        "addons": [],
+        "planCode": "b3-32",
+        "monthlyBilling": true,
+        "duration": "P1M",
+        "pricingMode": "default",
+        "ssh": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAItestkey laptop"
+      },
+      "addons": []
+    },
+    "priceOVH": {
+      "value": 96,
+      "addons": {}
+    },
+    "product": {
+      "kind": "PREPAID",
+      "price": 96,
+      "period": 2592000,
+      "resources": {
+        "cpu": 8,
+        "ram": 32000,
+        "drive_size": 204800,
+        "gpu_name": "",
+        "gpu_count": 0,
+        "period": "P1M",
+        "traffic": 0,
+        "network": 500,
+        "disk": 204800
+      },
+      "meta": {
+        "datacenter": [
+          "GRA9"
+        ],
+        "region": "GRA9",
+        "os": [
+          {
+            "name": "Debian 12",
+            "id": "7f1c5b0e-1111-4aaa-8bbb-000000000001"
+          },
+          {
+            "name": "Ubuntu 22.04",
+            "id": "7f1c5b0e-1111-4aaa-8bbb-000000000002"
+          }
+        ],
+        "addons": []
+      },
+      "sorter": 0,
+      "public": true,
+      "group": "B3-32",
+      "addons": [],
+      "title": "B3-32",
+      "key": "P1M b3-32"
+    },
+    "authData": {
+      "vmName": "cloud-2",
+      "username": "",
+      "hostname": "",
+      "password": "",
+      "password_valid": true,
+      "score": null,
+      "is_username_valid": true
+    },
+    "promocode": null,
+    "prices": {
+      "periodic": 96,
+      "start": 96,
+      "startWithSale": 96,
+      "isSaleApply": false,
+      "minProduct": {
+        "kind": "PREPAID",
+        "price": 96,
+        "period": 2592000,
+        "resources": {
+          "cpu": 8,
+          "ram": 32000,
+          "drive_size": 204800,
+          "gpu_name": "",
+          "gpu_count": 0,
+          "period": "P1M",
+          "traffic": 0,
+          "network": 500,
+          "disk": 204800
+        },
+        "meta": {
+          "datacenter": [
+            "GRA9"
+          ],
+          "region": "GRA9",
+          "os": [
+            {
+              "name": "Debian 12",
+              "id": "7f1c5b0e-1111-4aaa-8bbb-000000000001"
+            },
+            {
+              "name": "Ubuntu 22.04",
+              "id": "7f1c5b0e-1111-4aaa-8bbb-000000000002"
+            }
+          ],
+          "addons": []
+        },
+        "sorter": 0,
+        "public": true,
+        "group": "B3-32",
+        "addons": [],
+        "title": "B3-32",
+        "key": "P1M b3-32"
+      }
+    },
+    "namespaceId": "00000000-0000-4000-8000-000000000901",
+    "activeKey": "os"
+  },
+  "consoleErrors": [
+    "pageerror: [unimplemented] nocloud.billing.BillingService/GetInvoices"
+  ],
+  "redirect": "/billing",
+  "requests": [
+    {
+      "kind": "services.create",
+      "body": {
+        "service": {
+          "title": "Test User",
+          "context": {},
+          "version": "1",
+          "instancesGroups": [
+            {
+              "title": "Test User<ts>",
+              "type": "ovh",
+              "sp": "00000000-0000-4000-8000-000000000105",
+              "instances": []
+            }
+          ]
+        },
+        "namespace": "00000000-0000-4000-8000-000000000901"
+      }
+    },
+    {
+      "kind": "instances.create",
+      "body": {
+        "ig": "00000000-0000-4000-8000-00000000b000",
+        "instance": {
+          "title": "cloud-2",
+          "config": {
+            "location": "Gravelines (cloud)",
+            "template_id": 0,
+            "username": "",
+            "password": "",
+            "auto_start": true,
+            "configuration": {
+              "cloud_datacenter": "GRA9",
+              "cloud_os": "7f1c5b0e-1111-4aaa-8bbb-000000000001"
+            },
+            "addons": [],
+            "planCode": "b3-32",
+            "monthlyBilling": true,
+            "duration": "P1M",
+            "pricingMode": "default",
+            "ssh": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAItestkey laptop",
+            "type": "cloud"
+          },
+          "resources": {
+            "cpu": 8,
+            "ram": 32000,
+            "drive_size": 204800,
+            "gpu_name": "",
+            "gpu_count": 0,
+            "period": "P1M",
+            "traffic": 0,
+            "network": 500,
+            "disk": 204800,
+            "ips_private": 0,
+            "ips_public": 1
+          },
+          "billingPlan": {
+            "uuid": "00000000-0000-4000-8000-000000000310"
+          },
+          "product": "P1M b3-32",
+          "meta": {
+            "autoRenew": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "services.up",
+      "body": {}
+    }
+  ]
+}

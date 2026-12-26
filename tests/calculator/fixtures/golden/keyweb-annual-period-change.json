@@ -1,0 +1,263 @@
+{
+  "scenario": "keyweb-annual-period-change",
+  "description": "keyweb KVM 3: os/name chosen on monthly, then the period is switched to yearly (old code wipes the hostname)",
+  "options": {
+    "logged": true
+  },
+  "query": "service=00000000-0000-4000-8000-000000000205",
+  "preview": {
+    "periodic": 0,
+    "installation": 0,
+    "total": 0,
+    "totalWithPromo": 0,
+    "isSaleApply": false
+  },
+  "previewPeriods": [],
+  "panels": [
+    "location",
+    "plan",
+    "os",
+    "addons"
+  ],
+  "periods": [
+    {
+      "value": "Monthly",
+      "label": "ssl_product.Monthly",
+      "period": 2592000
+    },
+    {
+      "value": "Annually",
+      "label": "annually",
+      "period": 31536000
+    }
+  ],
+  "selection": {
+    "showcaseId": "00000000-0000-4000-8000-000000000205",
+    "locationId": "Keyweb-de",
+    "planId": "00000000-0000-4000-8000-000000000308",
+    "productSize": "KVM 3",
+    "period": "Annually",
+    "highCPU": false,
+    "resources": {
+      "cpu": 8,
+      "ram": 16,
+      "disk": {
+        "type": "SSD",
+        "size": 204800
+      }
+    },
+    "network": {
+      "public": {
+        "count": 1
+      },
+      "private": {
+        "count": 0
+      }
+    },
+    "os": {
+      "id": 0,
+      "name": "Ubuntu 22.04"
+    },
+    "addons": [
+      "00000000-0000-4000-8000-000000001010",
+      "00000000-0000-4000-8000-000000001015"
+    ],
+    "config": {
+      "id": 301,
+      "cycle": "annually",
+      "configurations": {}
+    },
+    "access": {
+      "vmName": "kw-2",
+      "username": "root",
+      "hostname": "kw2",
+      "password": "Xk9-vQ2_mP7+zLw4Rt",
+      "sshKey": null
+    },
+    "promocodeUuid": null,
+    "serviceId": null,
+    "namespaceId": "00000000-0000-4000-8000-000000000901"
+  },
+  "prices": {
+    "periodic": 570,
+    "installation": 0,
+    "total": 570,
+    "totalWithPromo": 570,
+    "isSaleApply": false
+  },
+  "oldState": {
+    "tarification": "Annually",
+    "productSize": "KVM 3",
+    "planId": "00000000-0000-4000-8000-000000000308",
+    "locationId": "Keyweb-de",
+    "showcaseId": "00000000-0000-4000-8000-000000000205",
+    "options": {
+      "highCPU": false,
+      "cpu": {
+        "size": 8,
+        "min": 1,
+        "max": 8
+      },
+      "ram": {
+        "size": 16,
+        "min": 1,
+        "max": 12
+      },
+      "disk": {
+        "type": "SSD",
+        "step": 10,
+        "size": 204800,
+        "min": 20,
+        "max": 480
+      },
+      "os": {
+        "id": 0,
+        "name": "Ubuntu 22.04"
+      },
+      "network": {
+        "public": {
+          "status": true,
+          "count": 1
+        },
+        "private": {
+          "status": false,
+          "count": 0
+        }
+      },
+      "config": {
+        "configurations": {},
+        "id": 301,
+        "cycle": "annually"
+      },
+      "addons": [
+        "00000000-0000-4000-8000-000000001010",
+        "00000000-0000-4000-8000-000000001015"
+      ]
+    },
+    "priceOVH": {
+      "value": 480,
+      "addons": {
+        "os": 0,
+        "backup": 90
+      }
+    },
+    "product": {
+      "kind": "PREPAID",
+      "price": 480,
+      "period": 31536000,
+      "resources": {
+        "cpu": 8,
+        "ram": 16,
+        "disk": 200
+      },
+      "meta": {
+        "keywebId": 301,
+        "description": "<p>KVM 3</p>"
+      },
+      "sorter": 3,
+      "public": true,
+      "group": "",
+      "addons": [],
+      "title": "KVM 3",
+      "key": "kvm3-y"
+    },
+    "authData": {
+      "vmName": "kw-2",
+      "username": "root",
+      "hostname": "kw2",
+      "password": "Xk9-vQ2_mP7+zLw4Rt",
+      "password_valid": true,
+      "score": 4,
+      "is_username_valid": true
+    },
+    "promocode": null,
+    "prices": {
+      "periodic": 570,
+      "start": 570,
+      "startWithSale": 570,
+      "isSaleApply": false,
+      "minProduct": {
+        "kind": "PREPAID",
+        "price": 480,
+        "period": 31536000,
+        "resources": {
+          "cpu": 8,
+          "ram": 16,
+          "disk": 200
+        },
+        "meta": {
+          "keywebId": 301,
+          "description": "<p>KVM 3</p>"
+        },
+        "sorter": 3,
+        "public": true,
+        "group": "",
+        "addons": [],
+        "title": "KVM 3",
+        "key": "kvm3-y"
+      }
+    },
+    "namespaceId": "00000000-0000-4000-8000-000000000901",
+    "activeKey": "addons"
+  },
+  "consoleErrors": [
+    "pageerror: [unimplemented] nocloud.billing.BillingService/GetInvoices"
+  ],
+  "redirect": "/billing",
+  "requests": [
+    {
+      "kind": "services.create",
+      "body": {
+        "service": {
+          "title": "Test User",
+          "context": {},
+          "version": "1",
+          "instancesGroups": [
+            {
+              "title": "Test User<ts>",
+              "type": "keyweb",
+              "sp": "00000000-0000-4000-8000-000000000104",
+              "instances": []
+            }
+          ]
+        },
+        "namespace": "00000000-0000-4000-8000-000000000901"
+      }
+    },
+    {
+      "kind": "instances.create",
+      "body": {
+        "ig": "00000000-0000-4000-8000-00000000b000",
+        "instance": {
+          "title": "kw-2",
+          "config": {
+            "configurations": {},
+            "id": 301,
+            "cycle": "annually",
+            "location": "Germany",
+            "template_id": 0,
+            "username": "root",
+            "password": "Xk9-vQ2_mP7+zLw4Rt",
+            "auto_start": true
+          },
+          "billingPlan": {
+            "uuid": "00000000-0000-4000-8000-000000000308"
+          },
+          "product": "kvm3-y",
+          "addons": [
+            "00000000-0000-4000-8000-000000001010",
+            "00000000-0000-4000-8000-000000001015"
+          ],
+          "meta": {
+            "autoRenew": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "services.up",
+      "body": {}
+    }
+  ],
+  "knownBug": "config.hostname is lost when the period (or tariff) changes after the name was typed"
+}

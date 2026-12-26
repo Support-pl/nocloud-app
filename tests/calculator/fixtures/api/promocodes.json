@@ -1,0 +1,11 @@
+{
+  "code": "SAVE20",
+  "factor": 0.8,
+  "promocode": {
+    "uuid": "00000000-0000-4000-8000-000000000950",
+    "title": "Save 20",
+    "code": "SAVE20",
+    "status": "ACTIVE",
+    "condition": "USABLE"
+  }
+}
