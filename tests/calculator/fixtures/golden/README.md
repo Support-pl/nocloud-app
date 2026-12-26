@@ -53,3 +53,20 @@ Marked **OLD BUG** above, plus bugs that are visible only in code, not in a capt
 - `button.vue`/`createActions.vue`: weak password does not block OK; `createOrder()` rejection not caught (endless loading).
 - `createPaas.vue`: `router.beforeEach` added on every visit.
 - `plans.js`: addons are not loaded when `planId` changes together with a different period.
+
+## Notes for reading the data
+- `preview` / `previewPeriods` is the state right after the page loaded and depends on request timing in the old page (a second capture gave
+  other numbers), so no test relies on it; the "from" price rule is covered by a unit test instead.
+- `restore-*` scenarios record the selection the old page restored; the old price shown after `?product=` restore was stale (49 for a
+  tariff that costs 89), so only the restored selection is compared.
+
+## Intended differences of the new layer (S2 repeats them in the PR)
+Payload and prices are identical to the old calculator for the same selection, except:
+1. `ione-static-annual-fee`: the installation fee is no longer multiplied by the yearly period (old total 856.3, new 688.8).
+2. `ione-static-nonnumeric-os`: no `template_id` for a non numeric template id (the old page re-sent the previous numeric one).
+3. `keyweb-annual-period-change`: `config.hostname` is kept when the size / period changes.
+4. `ovh-vps-annual-windows`: the chosen OS (Windows) is ordered; the old re-check silently replaced it by the cheapest OS.
+5. `ovh-cloud-single-plan-location`: the only tariff of a location is selected (the old page threw).
+6. ovh dedicated: ram / disk are kept when only the period changes (the old page reset them to the first option).
+7. Saved orders (`localStorage.data` / `?data=`) of keyweb no longer contain `username` / `password` in `ovhConfig`.
+8. ovh addon uuids belong to one duration: after a period change the same addon (same `meta.key`) of the new duration is selected.
