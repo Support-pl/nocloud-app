@@ -250,6 +250,14 @@ export function createOvhAdapter(type) {
       return os.map(({ name, id }) => ({ id, name, price: 0, unavailable: false }));
     },
 
+    // the os the customer clicked: the old page kept the index of the image as os.id and sent it as template_id
+    // (vps images that were only defaulted keep -1)
+    pickOs(ctx, sel, name) {
+      const index = adapter.images(ctx, sel).findIndex((image) => image.name === name);
+
+      return { id: index, name };
+    },
+
     // ---- dedicated: ram / disk of the product
     resourceOptions(ctx, sel) {
       const plan = planOf(ctx, sel);
@@ -477,11 +485,11 @@ export function createOvhAdapter(type) {
         } else if (!isEmpty(osName)) {
           const next = pick();
 
-          r.reset("os", current ? "outOfStock" : "unavailable", { id: kind === "vps" ? -1 : "", name: next?.name ?? "" });
+          r.reset("os", current ? "outOfStock" : "unavailable", { id: kind === "vps" ? -1 : next ? images.indexOf(next) : "", name: next?.name ?? "" });
         } else {
           const next = pick();
 
-          if (next) r.set("os", { id: kind === "vps" ? -1 : "", name: next.name });
+          if (next) r.set("os", { id: kind === "vps" ? -1 : images.indexOf(next), name: next.name });
         }
       }
 
@@ -617,9 +625,8 @@ export function createOvhAdapter(type) {
       const resolved = adapter.resolveProduct(ctx, sel);
       const plan = planOf(ctx, sel);
       const images = adapter.images(ctx, sel);
-      const osIndex = kind === "vps" ? -1 : images.findIndex(({ name }) => name === sel.os.name);
       const image = images.find(({ name }) => name === sel.os.name);
-      const instance = baseInstance(ctx, { ...sel, os: { ...sel.os, id: osIndex } }, plan, {
+      const instance = baseInstance(ctx, sel, plan, {
         username: sel.access.username,
         password: sel.access.password,
         hostname: undefined,

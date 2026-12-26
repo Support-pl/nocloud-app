@@ -87,6 +87,11 @@ export const keyweb = {
   products: (ctx, sel) => titles(planOf(ctx, sel)),
   resolveProduct: (ctx, sel) => findProduct(ctx, sel),
 
+  // the os the customer clicked: the old page kept the index of the image as os.id and sent it as template_id
+  pickOs(ctx, sel, name) {
+    return { id: keyweb.images(ctx, sel).findIndex((image) => image.name === name), name };
+  },
+
   images(ctx, sel) {
     const resolved = keyweb.resolveProduct(ctx, sel);
 
@@ -298,11 +303,10 @@ export const keyweb = {
     const resolved = keyweb.resolveProduct(ctx, sel);
     const plan = resolved?.plan ?? planOf(ctx, sel);
     const images = resolved ? osImages(ctx, plan, resolved.product) : [];
-    const osIndex = images.findIndex(({ name }) => name === sel.os.name);
-    const osImage = images[osIndex];
+    const osImage = images.find(({ name }) => name === sel.os.name);
     const hostname = sel.access.hostname || generateHostname(sel.access.vmName);
     const username = usernameByOs(sel.os.name);
-    const instance = baseInstance(ctx, { ...sel, os: { ...sel.os, id: osIndex } }, plan, {
+    const instance = baseInstance(ctx, sel, plan, {
       username,
       password: sel.access.password,
       hostname,
