@@ -31,7 +31,7 @@
       @update:promocode="store.setPromocode"
     />
 
-    <div v-if="discount" class="vds-summary__line vds-summary__line--discount">
+    <div v-if="discount && !isPreview" class="vds-summary__line vds-summary__line--discount">
       <span>{{ $t("calculator.vds.summary.discount") }}</span>
       <span>-{{ discount }} {{ store.currency.title }}</span>
     </div>
