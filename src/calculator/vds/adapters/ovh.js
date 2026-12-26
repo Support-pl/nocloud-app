@@ -4,6 +4,7 @@ import { formatPrice, getDisk } from "../lib.js";
 import { defaultPlanId } from "../context.js";
 import * as rules from "../rules.js";
 import { isCodeOrderable, isOsAvailable } from "../vpsAvailability.js";
+import { merge } from "../selection.js";
 import {
   addonUuids,
   baseInstance,
@@ -360,7 +361,8 @@ export function createOvhAdapter(type) {
       return next;
     },
 
-    // ---- defaults
+    // ---- defaults: everything that is still empty (the plan of the showcase, the tariff, the period, the
+    // cheapest orderable os of a vps...). Fields the customer already filled are never touched.
     defaults(ctx, sel) {
       const patch = {};
 
@@ -369,8 +371,9 @@ export function createOvhAdapter(type) {
 
         if (planId) patch.planId = planId;
       }
+      const filled = merge(sel, patch);
 
-      return patch;
+      return merge(patch, adapter.reconcile(ctx, filled).patch);
     },
 
     // the tariff the page starts with

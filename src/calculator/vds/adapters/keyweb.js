@@ -2,6 +2,7 @@
 import { formatPrice, generateHostname, getPeriods, usernameByOs } from "../lib.js";
 import { defaultPlanId } from "../context.js";
 import * as rules from "../rules.js";
+import { merge } from "../selection.js";
 import {
   addonOf,
   addonUuids,
@@ -104,6 +105,7 @@ export const keyweb = {
     return resolved ? addonGroups(ctx, resolved.plan, resolved.product) : {};
   },
 
+  // everything that is still empty: the plan of the showcase, the size, the period (nothing the customer chose)
   defaults(ctx, sel) {
     const patch = {};
 
@@ -118,7 +120,7 @@ export const keyweb = {
       if (planId) patch.planId = planId;
     }
 
-    return patch;
+    return merge(patch, keyweb.reconcile(ctx, merge(sel, patch)).patch);
   },
 
   reconcile(ctx, sel) {
