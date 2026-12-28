@@ -4,8 +4,6 @@ import { useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
 import cookies from "js-cookie";
 
-import { useSpStore } from "./sp.js";
-import { useInstancesStore } from "./instances.js";
 import api, { addApiInterceptors } from "@/api.js";
 import config from "@/appconfig.js";
 import { useProductsStore } from "./products.js";
@@ -14,11 +12,11 @@ import { debounce } from "@/functions.js";
 
 const COOKIES_NAME = "noCloudinApp-token";
 
+let loggingOut = false;
+
 export const useAuthStore = defineStore("auth", () => {
   const router = useRouter();
   const i18n = useI18n();
-  const sp = useSpStore();
-  const instances = useInstancesStore();
   const products = useProductsStore();
   const currenciesStore = useCurrenciesStore();
 
@@ -124,32 +122,40 @@ export const useAuthStore = defineStore("auth", () => {
       }
     },
 
-    async logout() {
-      if (!isLogged.value) return;
+    async logout({ query } = {}) {
+      if (!isLogged.value || loggingOut) return;
+      loggingOut = true;
 
-      await api.axios.post(
-        "/logout",
-        {},
-        {
-          withCredentials: true,
-        },
-      );
+      try {
+        await api.axios.post("/logout", {}, { withCredentials: true });
+      } catch (error) {
+        // An expired token is the usual reason to be here: clean up anyway.
+        console.error(error);
+      }
 
-      const config = localStorage.getItem("globalConfig");
-      const lang = localStorage.getItem("lang") ?? i18n.locale.value;
+      const keep = {
+        globalConfig: localStorage.getItem("globalConfig"),
+        lang: localStorage.getItem("lang") ?? i18n.locale.value,
+        theme: localStorage.getItem("theme"),
+        consent_decision: localStorage.getItem("consent_decision"),
+      };
 
       localStorage.clear();
-      localStorage.setItem("globalConfig", config);
-      localStorage.setItem("lang", lang);
-      instances.$reset();
+      sessionStorage.clear();
+      Object.entries(keep).forEach(([key, value]) => {
+        if (value !== null) localStorage.setItem(key, value);
+      });
+
       products.resetProducts();
-      sp.$reset();
 
       token.value = "";
       billingUser.value = { data: {} };
       userdata.value = {};
       cookies.remove(COOKIES_NAME);
-      router.push("/login");
+      delete api.axios.defaults.headers.common.Authorization;
+
+      // A full page load drops every store, stream and socket of the previous account.
+      window.location.replace(router.resolve({ name: "login", query }).href);
     },
 
     load() {
