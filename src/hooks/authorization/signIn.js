@@ -76,7 +76,8 @@ function useSignIn() {
 
     const destination = getDestination();
     isReturning.value = !!destination;
-    await router.replace(destination ?? { name: "root" });
+    const { open } = route.query;
+    await router.replace(destination ?? { name: "root", query: open ? { open } : {} });
     await billing;
   }
 
