@@ -1,3 +1,5 @@
+// First: it takes the chat's one-time code out of the address the router then reads.
+import { signInFromChat } from '@/chatSignIn.js'
 import { createApp } from 'vue'
 import Antd from 'ant-design-vue'
 import { createPinia } from 'pinia'
@@ -18,14 +20,6 @@ import maintanance from '@/components/ui/maintanance.vue'
 
 const app = createApp(App)
 const pinia = createPinia()
-
-app.use(Antd)
-  .use(VueGoogleCharts)
-  .use(i18n)
-  .use(router)
-  .use(pinia)
-
-registerGtagTargets(app, router)
 
 // Google Analytics stays off until the visitor consents (or the cookie banner
 // is disabled via config) — see consentBanner.vue for the ACCEPT/DECLINE flow.
@@ -56,4 +50,13 @@ app.config.globalProperties.dateFormat = (value,withTime=false) => {
 }
 
 app.component('MaintananceMode', maintanance)
-app.mount('#app')
+signInFromChat().finally(() => {
+  app.use(Antd)
+    .use(VueGoogleCharts)
+    .use(i18n)
+    .use(router)
+    .use(pinia)
+
+  registerGtagTargets(app, router)
+  app.mount('#app')
+})

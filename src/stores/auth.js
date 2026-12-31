@@ -2,15 +2,13 @@ import { computed, ref, watch } from "vue";
 import { defineStore, storeToRefs } from "pinia";
 import { useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
-import cookies from "js-cookie";
 
 import api, { addApiInterceptors } from "@/api.js";
 import config from "@/appconfig.js";
+import { clearSession, readToken, saveToken } from "@/session.js";
 import { useProductsStore } from "./products.js";
 import { useCurrenciesStore } from "./currencies.js";
 import { debounce } from "@/functions.js";
-
-const COOKIES_NAME = "noCloudinApp-token";
 
 let loggingOut = false;
 
@@ -67,10 +65,8 @@ export const useAuthStore = defineStore("auth", () => {
   }
 
   function setToken(value) {
-    const expires = new Date(Date.now() + 7776e6);
-
     token.value = value;
-    cookies.set(COOKIES_NAME, value, { expires });
+    saveToken(value);
   }
 
   const changeLangaugeCodeDebounced = debounce((newLocale) => {
@@ -133,25 +129,13 @@ export const useAuthStore = defineStore("auth", () => {
         console.error(error);
       }
 
-      const keep = {
-        globalConfig: localStorage.getItem("globalConfig"),
-        lang: localStorage.getItem("lang") ?? i18n.locale.value,
-        theme: localStorage.getItem("theme"),
-        consent_decision: localStorage.getItem("consent_decision"),
-      };
-
-      localStorage.clear();
-      sessionStorage.clear();
-      Object.entries(keep).forEach(([key, value]) => {
-        if (value !== null) localStorage.setItem(key, value);
-      });
+      clearSession({ lang: i18n.locale.value });
 
       products.resetProducts();
 
       token.value = "";
       billingUser.value = { data: {} };
       userdata.value = {};
-      cookies.remove(COOKIES_NAME);
       delete api.axios.defaults.headers.common.Authorization;
 
       // A full page load drops every store, stream and socket of the previous account.
@@ -159,7 +143,7 @@ export const useAuthStore = defineStore("auth", () => {
     },
 
     load() {
-      const getToken = cookies.get(COOKIES_NAME);
+      const getToken = readToken();
       if (getToken) {
         api.axios.defaults.headers.common.Authorization = "Bearer " + getToken;
         token.value = getToken;
