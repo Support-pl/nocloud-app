@@ -202,6 +202,7 @@ const props = defineProps({
   products: { type: Object, required: true },
   selected: { type: String, default: "" },
   loading: { type: Boolean, default: false },
+  resume: { type: String, default: "" },
 });
 const emit = defineEmits(["order"]);
 
@@ -378,8 +379,12 @@ watch(
  * A code this user cannot use (spent, expired) just leaves the package at its price.
  */
 const deals = ref({});
+const dealsLoaded = ref(false);
+let dealsRequest = 0;
 const loadDeals = async () => {
+  const current = ++dealsRequest;
   const next = {};
+  dealsLoaded.value = false;
 
   await Promise.all(
     offers.value.map(async (offer) => {
@@ -411,7 +416,10 @@ const loadDeals = async () => {
       }
     }),
   );
+  // offers change while the page loads: only the latest request counts
+  if (current !== dealsRequest) return;
   deals.value = next;
+  dealsLoaded.value = true;
 };
 watch(() => [offers.value, currency.value.code], loadDeals, { immediate: true });
 
@@ -424,6 +432,16 @@ const choose = (offer) => {
     free: (deal?.price ?? offer.price) === 0,
   });
 };
+
+/** An order started before signing in goes on with the price this user gets. */
+watch(
+  [() => props.resume, dealsLoaded],
+  ([key, loaded]) => {
+    const offer = key && loaded && offers.value.find((o) => o.key === key);
+    if (offer) choose(offer);
+  },
+  { immediate: true },
+);
 
 const shownModels = (offer) =>
   expanded.value[offer.key] ? offer.models : offer.models.slice(0, MODELS_SHOWN);

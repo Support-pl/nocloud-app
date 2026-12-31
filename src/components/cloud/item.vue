@@ -100,7 +100,7 @@
 </template>
 
 <script setup>
-import { computed, defineAsyncComponent, ref } from "vue";
+import { capitalize, computed, defineAsyncComponent, ref } from "vue";
 import { useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
 import { useSpStore } from "@/stores/sp.js";
@@ -195,13 +195,18 @@ const isExpired = computed(() => {
   return timestamp < days;
 });
 
+const hasNoDate = computed(() => {
+  const { date } = props.instance;
+
+  return !date || date === "0000-00-00" || new Date(date).getTime() === 0;
+});
+
 const localDate = computed(() => {
   const productDate = new Date(props.instance.date ?? 0);
 
   if (props.instance.data?.blocked) return t("filterHeader.In Progress");
   if (isPayg.value) return t("PayG");
-  if (productDate.getTime() === 0) return "none";
-  if (props.instance.date === "0000-00-00") return "none";
+  if (hasNoDate.value) return hasUnpaidInvoice.value ? capitalize(t("unpaid")) : "—";
   // if (props.instance.groupname === 'Domains') {
   //   const date = productDate.getTime();
 
@@ -218,7 +223,7 @@ const localDate = computed(() => {
 const dateColor = computed(() => {
   if (isPayg.value) return "var(--main)";
   if (isExpired.value) return "var(--err)";
-  if (localDate.value === "none") return "var(--gray)";
+  if (hasNoDate.value) return "var(--gray)";
   return null;
 });
 

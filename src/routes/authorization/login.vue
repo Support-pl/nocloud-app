@@ -67,6 +67,7 @@
             <template v-if="resetToken">
               <a-input-password
                 v-model:value="password"
+                autocomplete="new-password"
                 :placeholder="$t('Enter new password')"
                 style="
                   padding: 6px 15px;
@@ -77,6 +78,7 @@
               <span class="login__horisontal-line" />
               <a-input-password
                 v-model:value="password2"
+                autocomplete="new-password"
                 :placeholder="$t('Repeat new password')"
                 style="
                   padding: 6px 15px;
@@ -86,11 +88,18 @@
               />
             </template>
             <template v-else>
-              <input v-model="email" type="text" placeholder="Email" />
+              <input
+                v-model="email"
+                type="text"
+                name="email"
+                autocomplete="username"
+                placeholder="Email"
+              />
               <template v-if="remember">
                 <span class="login__horisontal-line" />
                 <a-input-password
                   v-model:value="password"
+                  autocomplete="current-password"
                   placeholder="Password"
                   style="
                     padding: 6px 15px;
@@ -199,6 +208,7 @@ import api from "@/api.js";
 
 import { useAppStore } from "@/stores/app.js";
 import { useAuthStore } from "@/stores/auth.js";
+import useSignIn from "@/hooks/authorization/signIn.js";
 
 const router = useRouter();
 const route = useRoute();
@@ -220,7 +230,7 @@ const remember = ref(true);
 const password = ref("");
 const password2 = ref("");
 const email = ref("");
-const redirect = ref(false);
+const { signIn, isReturning } = useSignIn();
 const resetToken = computed(() =>
   typeof route.query.reset === "string" ? route.query.reset : "",
 );
@@ -243,60 +253,7 @@ async function send() {
 
   tryingLogin.value = true;
   try {
-    const formatedEmail = `${email.value[0].toLowerCase()}${email.value.slice(
-      1,
-    )}`;
-
-    try {
-      await authStore.login({
-        login: formatedEmail.trim(),
-        password: password.value,
-        type: "whmcs",
-      });
-    } catch {
-      await authStore.login({
-        login: formatedEmail.trim(),
-        password: password.value,
-        type: "standard",
-      });
-    }
-
-    if (route.query.next) {
-      window.location.href = decodeURIComponent(route.query.next);
-      return;
-    }
-
-    if (localStorage.getItem("data")) {
-      redirect.value = true;
-      try {
-        const data = JSON.parse(localStorage.getItem("data"));
-        router.push({ path: data.path, query: data.query });
-      } catch {
-        localStorage.removeItem("data");
-      }
-    } else if (appStore.onLogin.redirect) {
-      redirect.value = true;
-      const name = appStore.onLogin.redirect;
-      const service =
-        appStore.onLogin.redirectQuery?.service || appStore.onLogin.info.title;
-
-      router.replace({ name, query: { service } });
-    } else {
-      router.push({ name: "root" });
-    }
-
-    await Promise.all([
-      authStore.fetchUserData(true),
-      authStore.fetchBillingData(true),
-    ]);
-
-    if (
-      authStore.userdata.languageCode &&
-      i18n.locale.value !== authStore.userdata.languageCode
-    ) {
-      i18n.locale.value = authStore.userdata.languageCode;
-      localStorage.setItem("lang", authStore.userdata.languageCode);
-    }
+    await signIn({ email: email.value, password: password.value });
   } catch (error) {
     if (error.response && error.response.status === 401) {
       notification.error({
@@ -432,7 +389,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-  if (!redirect.value && authStore.token) {
+  if (!isReturning.value && authStore.token) {
     appStore.onLogin = {};
     localStorage.removeItem("data");
   }

@@ -154,6 +154,20 @@ export const useInstancesStore = defineStore("instances", () => {
     addonsStore.fetchCached(missedAddons);
   });
 
+  /**
+   * Prices are converted to the account's currency as instances arrive, and the filter needs the
+   * account itself: instances loaded before both keep prices in the default currency.
+   */
+  async function ensureAccount() {
+    const requests = [];
+
+    if (authStore.isLogged) requests.push(authStore.fetchUserData());
+    if (currenciesStore.currencies.length < 1) {
+      requests.push(currenciesStore.fetchCurrencies());
+    }
+    await Promise.allSettled(requests);
+  }
+
   return {
     services,
     instances,
@@ -171,6 +185,7 @@ export const useInstancesStore = defineStore("instances", () => {
     async fetch(silent, options = {}) {
       try {
         isLoading.value = !silent;
+        await ensureAccount();
         const response = await api.post("/services", {
           showDeleted: true,
           filters: {
@@ -213,6 +228,7 @@ export const useInstancesStore = defineStore("instances", () => {
 
     async fetchAll() {
       try {
+        await ensureAccount();
         // List is POST with body "*": the flag is read from the body only, a query param is ignored.
         const response = await api.post("/services", {
           showDeleted: true,

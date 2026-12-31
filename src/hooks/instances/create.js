@@ -31,6 +31,25 @@ function useCreateInstance() {
     }
   }
 
+  /** An AI package bought again is told apart by its date, other services by their number. */
+  function getUniqueTitle({ title, billing_plan, product }) {
+    const { meta } = billing_plan?.products?.[product] ?? {};
+    const titles = instancesStore.getInstances.map((inst) => inst.title);
+    const countOf = (prefix) =>
+      titles.filter((item) => item.startsWith(prefix)).length;
+
+    if (+meta?.ai_credit > 0) {
+      if (!titles.includes(title)) return title;
+
+      const dated = `${title} ${new Date().toLocaleDateString(i18n.locale.value)}`;
+      const same = countOf(dated);
+      return same > 0 ? `${dated} (${same + 1})` : dated;
+    }
+
+    const same = countOf(title);
+    return same > 0 ? `${title} ${same + 1}` : title;
+  }
+
   async function createInstance(
     instance,
     { provider, instancesGroupType, promocode }
@@ -39,14 +58,7 @@ function useCreateInstance() {
     const service = services.value.filter((s) => s.status !== "DEL")[0];
     const namespace = namespasesStore.namespaces[0];
 
-    //Instance title make unique
-    const same = instancesStore.getInstances.filter((inst) =>
-      inst.title.startsWith(instance.title)
-    );
-
-    if (same.length > 0) {
-      instance.title = `${instance.title} ${same.length + 1}`;
-    }
+    instance.title = getUniqueTitle(instance);
 
     //Add some base data as AutoRenew & AutoStart
     if (instance.billing_plan?.meta) {

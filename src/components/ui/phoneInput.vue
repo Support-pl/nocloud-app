@@ -17,6 +17,7 @@
       style="padding: 5px;"
       @update:value="emits('update:number', $event)"
       name="phone"
+      autocomplete="tel-national"
       :placeholder="`${capitalize($t('clientinfo.phone number'))} *`"
       maxlength="18"
     />
