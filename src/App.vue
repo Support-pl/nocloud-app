@@ -357,7 +357,7 @@ const token = computed(() => {
   };
 });
 
-document.title = "Cloud";
+document.title = appStore.domainInfo.name ?? (config.appTitle || "Cloud");
 if (localStorage.getItem("theme")) {
   isDarkTheme.value = localStorage.getItem("theme") === "dark";
 }
@@ -368,11 +368,11 @@ async function firstLoad() {
 
     isInitLoading.value = true;
 
-    await currenciesStore.fetchCurrencies();
-
-    if (authStore.isLogged) {
-      await authStore.fetchUserData();
-    }
+    // without the rates the account is still needed, and the other way round
+    await Promise.allSettled([
+      currenciesStore.fetchCurrencies(),
+      authStore.isLogged && authStore.fetchUserData(),
+    ]);
 
     await spStore.fetchShowcases(!authStore.isLogged);
   } finally {

@@ -17,7 +17,7 @@ function useCurrency() {
 
     return {
       rate: rate,
-      title,
+      title: title || code || "",
       code,
       rounding,
       precision: precision || 0,

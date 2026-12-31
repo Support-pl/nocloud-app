@@ -201,7 +201,7 @@
           <div v-if="lastInvoice && !isMondoo" class="service-page__info">
             <div
               class="service-page__info-title"
-              :style="{ display: 'inline-block', width: '50%' }"
+              :style="{ display: 'inline-block', width: '50%', verticalAlign: 'top' }"
             >
               {{ capitalize(t("invoice status")) }}:
               <a-tag :color="getInvoiceStatusColor">
@@ -214,7 +214,7 @@
 
             <div
               class="service-page__info-title"
-              :style="{ display: 'inline-block', width: '50%' }"
+              :style="{ display: 'inline-block', width: '50%', verticalAlign: 'top' }"
             >
               {{ capitalize(t("userService.auto renew")) }}:
 
@@ -223,6 +223,9 @@
                 :checked="service.meta?.autoRenew"
                 @update:checked="updateInstanceAutoRenew"
               ></a-switch>
+              <div class="service-page__info-hint">
+                {{ t("userService.auto renew hint") }}
+              </div>
             </div>
           </div>
 
@@ -969,6 +972,12 @@ export default {
 
 .service-page__info-title {
   font-weight: bold;
+}
+
+.service-page__info-hint {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--gray);
 }
 
 .service-page__info-value {

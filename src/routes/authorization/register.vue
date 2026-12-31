@@ -74,6 +74,7 @@
                 v-model="userinfo.firstname"
                 type="text"
                 name="firstname"
+                autocomplete="given-name"
                 :placeholder="`${capitalize($t('clientinfo.firstname'))} *`"
                 readonly
                 onfocus="this.removeAttribute('readonly')"
@@ -83,6 +84,7 @@
                 v-model="userinfo.lastname"
                 type="text"
                 name="lastname"
+                autocomplete="family-name"
                 :placeholder="`${capitalize($t('clientinfo.lastname'))} *`"
                 readonly
                 onfocus="this.removeAttribute('readonly')"
@@ -97,6 +99,7 @@
                 v-model="userinfo.email"
                 type="email"
                 name="email"
+                autocomplete="username"
                 :placeholder="`${capitalize($t('clientinfo.email'))} *`"
                 readonly
                 onfocus="this.removeAttribute('readonly')"
@@ -136,6 +139,7 @@
               <a-input-password
                 v-if="fields.password"
                 v-model:value="userinfo.password"
+                autocomplete="new-password"
                 :placeholder="`${$t('register.password')} *`"
                 style="padding: 4px 15px; border: none"
               />
@@ -312,12 +316,14 @@ import { useI18n } from "vue-i18n";
 
 import api from "@/api.js";
 import config from "@/appconfig.js";
+import { trackSignUp } from "@/gtag.js";
 import LegalCheckboxes from "@/components/ui/legalCheckboxes.vue";
 import CompanyFooter from "@/components/ui/companyFooter.vue";
 
 import { useAppStore } from "@/stores/app.js";
 import { useAuthStore } from "@/stores/auth.js";
 import { useCurrenciesStore } from "@/stores/currencies.js";
+import useSignIn from "@/hooks/authorization/signIn.js";
 import countries from "@/assets/countries.json";
 import PhoneInput from "@/components/ui/phoneInput.vue";
 import appconfig from "@/appconfig.js";
@@ -329,6 +335,8 @@ const i18n = useI18n();
 const appStore = useAppStore();
 const authStore = useAuthStore();
 const currenciesStore = useCurrenciesStore();
+
+const { signIn } = useSignIn();
 
 const closeIcon = defineAsyncComponent(
   () => import("@ant-design/icons-vue/CloseOutlined"),
@@ -520,7 +528,8 @@ async function submitHandler() {
       throw new Error(`[Error]: ${i18n.t("failed to create user")}`);
     if (response.result === "error") throw response;
     else message.success(i18n.t("account created successfully"));
-    router.push({ name: "new-user", query: route.query });
+    trackSignUp();
+    await enterAccount(temp);
   } catch (error) {
     const message = error.response?.data?.message ?? error.message ?? error;
 
@@ -528,6 +537,16 @@ async function submitHandler() {
     console.error(error);
   } finally {
     registerLoading.value = false;
+  }
+}
+
+/** A new client goes straight on with their order; the login page is for when signing in fails. */
+async function enterAccount({ email, password }) {
+  try {
+    await signIn({ email, password });
+  } catch (error) {
+    console.error(error);
+    router.push({ name: "login", query: route.query });
   }
 }
 

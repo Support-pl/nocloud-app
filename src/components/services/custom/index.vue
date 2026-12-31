@@ -7,6 +7,7 @@
       :products="products"
       :selected="route.query.product ?? ''"
       :loading="fetchLoading"
+      :resume="resumedPackage"
       @order="orderPackage"
     />
     <div v-else class="order">
@@ -341,6 +342,7 @@ import {
   defineAsyncComponent,
   inject,
   nextTick,
+  onUnmounted,
   watch,
 } from "vue";
 import useCreateInstance from "@/hooks/instances/create.js";
@@ -866,7 +868,9 @@ const orderClickHandler = () => {
 
   if (!userdata.value.uuid) {
     onLogin.value.redirect = route.name;
-    onLogin.value.redirectQuery = route.query;
+    onLogin.value.redirectQuery = showcase.value.meta?.ai_packages
+      ? { ...route.query, product: options.value.size }
+      : route.query;
     onLogin.value.info = {
       type: "custom",
       title: [
@@ -881,7 +885,12 @@ const orderClickHandler = () => {
       goToInvoice: modal.value.goToInvoice,
     };
     onLogin.value.action = () => {
-      return { ...options.value, plan: plan.value };
+      return {
+        ...options.value,
+        plan: plan.value,
+        domain: domain.value,
+        promocode: promocode.value,
+      };
     };
 
     router.push({ name: "login" });
@@ -906,14 +915,23 @@ const createVirtual = async (instance) => {
     } else {
       router.push({ path: "/billing" });
     }
-  } catch {
+  } catch (error) {
     console.error(error);
+    notification.openNotification("error", {
+      message: t("order_services.failed"),
+      description: error.response?.data?.message ?? error.message,
+    });
+  } finally {
+    modal.value.confirmLoading = false;
   }
 };
+/** The AI package a guest chose before signing in: its card orders it once the deals are known. */
+const resumedPackage = ref("");
 /** Whether the order goes to the new instance instead of billing: a free AI package. */
 const openCreated = ref(false);
 /** An AI package picked on its card: selected with its period, then ordered as any product. */
 const orderPackage = async ({ key, period, promocode: uuid, free }) => {
+  resumedPackage.value = "";
   promocode.value = uuid ? { uuid } : null;
   openCreated.value = free;
   options.value.period = period;
@@ -937,6 +955,40 @@ const orderConfirm = () => {
 
   if (isPayg && !checkBalance(price)) return;
   modal.value.confirmCreate = true;
+};
+
+let resumeTimer;
+let isUnmounted = false;
+onUnmounted(() => {
+  isUnmounted = true;
+  clearTimeout(resumeTimer);
+});
+
+/** Takes a guest who has signed in back to the confirmation of the order they started. */
+const resumeOrder = async () => {
+  const { action } = onLogin.value;
+  if (typeof action !== "function" || !isLogged.value) return;
+
+  const order = action();
+  if (!products.value[order.size]) return;
+
+  onLogin.value = {};
+  if (showcase.value.meta?.ai_packages) {
+    resumedPackage.value = order.size;
+    return;
+  }
+
+  // the period picks a size and the size picks its addons, so each goes after the one before it
+  options.value.period = order.period;
+  await nextTick();
+  options.value.size = order.size;
+  await nextTick();
+  options.value.addons = order.addons;
+  plan.value = order.plan;
+  domain.value = order.domain;
+  promocode.value = order.promocode;
+  activeCollapseKey.value = [];
+  orderConfirm();
 };
 
 const fetchPlans = async (provider) => {
@@ -973,21 +1025,8 @@ const fetchPlans = async (provider) => {
   } finally {
     fetchLoading.value = false;
 
-    setTimeout(async () => {
-      const { action } = onLogin.value;
-      if (typeof action !== "function") return;
-
-      const oldOptions = action();
-
-      plan.value = oldOptions.plan;
-
-      options.value.size = oldOptions.size;
-      options.value.addons = oldOptions.addons;
-      options.value.period = oldOptions.period;
-      activeCollapseKey.value = [];
-
-      onLogin.value = {};
-    }, 1000);
+    clearTimeout(resumeTimer);
+    if (!isUnmounted) resumeTimer = setTimeout(resumeOrder, 1000);
   }
 };
 

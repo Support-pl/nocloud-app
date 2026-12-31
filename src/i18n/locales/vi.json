@@ -314,6 +314,7 @@
       "year": "năm"
     },
     "userService": {
+      "auto renew hint": "Vào ngày gia hạn, chi phí được trừ từ số dư tài khoản, không trừ từ thẻ ngân hàng. Nếu số dư không đủ, sẽ không trừ gì và bạn có thể tự thanh toán hóa đơn.",
       "billing cycle": "chu kỳ thanh toán",
       "renewal amount": "số tiền gia hạn",
       "registration date": "ngày đăng kí",
@@ -326,6 +327,7 @@
       "all": "tất cả"
     },
     "order_services": {
+      "failed": "Không thể tạo đơn hàng",
       "Do you want to order": "Bạn có muốn đặt hàng"
     },
     "IaaS": {

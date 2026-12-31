@@ -371,6 +371,7 @@
       "year": "an"
     },
     "userService": {
+      "auto renew hint": "Le jour du renouvellement, le montant est prélevé sur le solde du compte, jamais sur une carte bancaire. Si le solde est insuffisant, rien n'est prélevé et vous pouvez régler la facture vous-même.",
       "billing cycle": "cycle de facturation",
       "renewal amount": "montant du renouvellement (netto)",
       "registration date": "Date d'inscription",
@@ -383,6 +384,7 @@
       "all": "tout"
     },
     "order_services": {
+      "failed": "La commande n'a pas pu être créée",
       "Do you want to order": "Voulez-vous commander"
     },
     "IaaS": {
