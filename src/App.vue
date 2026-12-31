@@ -159,7 +159,15 @@ function redirectByType(data) {
   router.replace(routeByType(data));
 }
 
+/** `?open=top_up`, the chat's "Top up": a guest signs in first and gets the same window after. */
 function handleOpenQuery(param) {
+  if (param === "top_up" && !authStore.isLogged) {
+    if (!["login", "register"].includes(route.name)) {
+      router.replace({ name: "login", query: { open: param } });
+    }
+    return;
+  }
+
   if (param === "top_up") {
     setTimeout(() => {
       if (authStore.isLogged) {
@@ -260,9 +268,13 @@ onMounted(async () => {
     appStore.isButtonsVisible = false;
   }
 
-  if (route.query.open) {
-    handleOpenQuery(route.query.open);
-  }
+  watch(
+    () => ["login", "register"].includes(route.name) ? undefined : route.query.open,
+    (param) => {
+      if (param) handleOpenQuery(param);
+    },
+    { immediate: true },
+  );
 
   if (
     route.meta?.mustBeLoggined &&
@@ -357,7 +369,7 @@ const token = computed(() => {
   };
 });
 
-document.title = "Cloud";
+document.title = appStore.domainInfo.name ?? (config.appTitle || "Cloud");
 if (localStorage.getItem("theme")) {
   isDarkTheme.value = localStorage.getItem("theme") === "dark";
 }
@@ -368,11 +380,11 @@ async function firstLoad() {
 
     isInitLoading.value = true;
 
-    await currenciesStore.fetchCurrencies();
-
-    if (authStore.isLogged) {
-      await authStore.fetchUserData();
-    }
+    // without the rates the account is still needed, and the other way round
+    await Promise.allSettled([
+      currenciesStore.fetchCurrencies(),
+      authStore.isLogged && authStore.fetchUserData(),
+    ]);
 
     await spStore.fetchShowcases(!authStore.isLogged);
   } finally {

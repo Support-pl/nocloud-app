@@ -562,6 +562,7 @@
       "year": "rok"
     },
     "userService": {
+      "auto renew hint": "W dniu odnowienia kwota zostanie pobrana z salda konta, nie z karty bankowej. Jeśli środków zabraknie, nic nie zostanie pobrane, a fakturę można opłacić samodzielnie.",
       "billing cycle": "cykl rozliczeniowy",
       "renewal amount": "kwota odnowienia (netto)",
       "registration date": "data rejestracji",
@@ -579,6 +580,7 @@
       }
     },
     "order_services": {
+      "failed": "Nie udało się złożyć zamówienia",
       "Do you want to order": "Czy chcesz zamówić?",
       "Do you want to install": "Czy chcesz zainstalować?",
       "Do you want to activate": "Czy chcesz aktywować"
